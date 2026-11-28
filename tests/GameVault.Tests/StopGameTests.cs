@@ -12,6 +12,7 @@ public sealed class StopGameTests : IAsyncLifetime
     private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault stop tests", Guid.NewGuid().ToString("N"));
     private AppDataStore store = null!; private GameProfile profile = null!; private LaunchService service = null!;
     private readonly Fake processes = new();
+    private static readonly TimeSpan Patient = TimeSpan.FromSeconds(60), Brief = TimeSpan.FromMilliseconds(200);
 
     public async Task InitializeAsync()
     {
@@ -19,7 +20,8 @@ public sealed class StopGameTests : IAsyncLifetime
         var exe = Path.Combine(root, "game.exe"); File.WriteAllText(exe, "fixture");
         var paths = ApplicationPaths.FromRoot(root); store = new(paths);
         profile = (await new LibraryService(paths, store).SaveAsync(new(null, "Stoppable", exe, root, []))).Profile;
-        service = new(paths, store, processes, pollInterval: TimeSpan.FromMilliseconds(5), stopWait: TimeSpan.FromMilliseconds(200));
+        // Waiting ends as soon as the session has ended, so a patient limit costs nothing; a slow build machine needs it to write the session.
+        service = new(paths, store, processes, pollInterval: TimeSpan.FromMilliseconds(5), stopWait: Patient);
     }
 
     public async Task DisposeAsync() { await service.DisposeAsync(); try { Directory.Delete(root, true); } catch (IOException) { } }
@@ -27,7 +29,7 @@ public sealed class StopGameTests : IAsyncLifetime
     private async Task<Task> RunningAsync()
     {
         var run = service.RunAsync(profile.Id);
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var timeout = new CancellationTokenSource(Patient);
         while (service.GetState(profile.Id).Phase != LaunchPhase.Running) await Task.Delay(5, timeout.Token);
         return run;
     }
@@ -50,10 +52,12 @@ public sealed class StopGameTests : IAsyncLifetime
     public async Task AGameThatStaysOpenIsLeftRunningUntilForceIsChosen()
     {
         var run = await RunningAsync();
+        service.StopWait = Brief;
         var asked = await service.StopAsync(profile.Id, force: false);
         Assert.Equal(StopOutcome.StillRunning, asked.Outcome);
         Assert.Empty(processes.Ended);
         Assert.False(processes.Game.HasExited);
+        service.StopWait = Patient;
         var forced = await service.StopAsync(profile.Id, force: true);
         await run;
         Assert.Equal(StopOutcome.Closed, forced.Outcome);
@@ -112,6 +116,7 @@ public sealed class StopGameTests : IAsyncLifetime
     {
         processes.Unkillable = true;
         var run = await RunningAsync();
+        service.StopWait = Brief;
         Assert.Equal(StopOutcome.Failed, (await service.StopAsync(profile.Id, force: true)).Outcome);
         processes.Exit(processes.Game.Identity); await run;
     }

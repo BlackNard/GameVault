@@ -38,7 +38,7 @@ public sealed partial class LaunchService : IAsyncDisposable, IGameSessionSignal
         this.startupTimeout = startupTimeout ?? TimeSpan.FromSeconds(30);
         this.storeStartupTimeout = storeStartupTimeout ?? TimeSpan.FromMinutes(2);
         this.storeLauncher = storeLauncher ?? new StoreGameLauncher();
-        this.stopWait = stopWait ?? TimeSpan.FromSeconds(10);
+        StopWait = stopWait ?? TimeSpan.FromSeconds(10);
         this.pollInterval = pollInterval ?? TimeSpan.FromMilliseconds(250);
         recorder = new(store, clock ?? new PlaytimeClock());
     }

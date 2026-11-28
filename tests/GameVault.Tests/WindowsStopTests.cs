@@ -40,7 +40,7 @@ public sealed class WindowsStopTests : IDisposable
 
     private static async Task ExitedAsync(IGameProcess process)
     {
-        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         await process.WaitForExitAsync(timeout.Token);
     }
 

@@ -9,7 +9,8 @@ public sealed partial class LaunchService
     private const int AccessDenied = 5, PermissionDeclined = 1223;
     private readonly Dictionary<Guid, (string TargetPath, IGameProcess Starter)> tracked = [];
     private readonly HashSet<Guid> stopping = [];
-    private readonly TimeSpan stopWait;
+    /// <summary>How long a stop waits for the session to end.</summary>
+    internal TimeSpan StopWait { get; set; }
 
     /// <summary>Asks a tracked game to close (<paramref name="force"/> false) or ends it, with the programs it started. The session then ends the
     /// usual way, so playtime is recorded and the save backup runs.</summary>
@@ -41,7 +42,7 @@ public sealed partial class LaunchService
                 }
                 if (denied.Count > 0) { await control.EndElevatedAsync(force, [.. denied], token).ConfigureAwait(false); asked += denied.Count; }
                 if (asked == 0 && !force) return new(StopOutcome.StillRunning, "The game has no window that can be asked to close.");
-                if (await Task.WhenAny(finished, Task.Delay(stopWait, token)).ConfigureAwait(false) == finished) break;
+                if (await Task.WhenAny(finished, Task.Delay(StopWait, token)).ConfigureAwait(false) == finished) break;
                 token.ThrowIfCancellationRequested();
             }
             if (finished.IsCompleted) return new(StopOutcome.Closed, "Game stopped.");
