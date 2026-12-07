@@ -25,9 +25,9 @@
       },
       "xunit.runner.visualstudio": {
         "type": "Direct",
-        "requested": "[4.0.1, )",
-        "resolved": "4.0.1",
-        "contentHash": "8CoAaZkniVekR1ycJyxn+hOz+6ZQCDPcoIsIs6ujd4WyFcBMlxGNU15Qb8Uxd4iO4UmOuETb0M6vzBbwX/mfLA=="
+        "requested": "[4.0.2, )",
+        "resolved": "4.0.2",
+        "contentHash": "zRaPcOvd5MTEJlYqRVf4J3zgr2yNL/QDUV13hNJAumjHOwEXvAnSBqSoWTkILdFXbWyQ+VJki7eTWoLJwv5AhQ=="
       },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
@@ -153,9 +153,9 @@
       "GameVault": {
         "type": "Project",
         "dependencies": {
-          "GameVault.Capture": "[0.1.0, )",
-          "GameVault.Core": "[0.1.0, )",
-          "GameVault.Infrastructure": "[0.1.0, )",
+          "GameVault.Capture": "[0.1.2, )",
+          "GameVault.Core": "[0.1.2, )",
+          "GameVault.Infrastructure": "[0.1.2, )",
           "Microsoft.Web.WebView2": "[1.0.4370.26, )",
           "PDFsharp": "[6.2.3, )"
         }
@@ -163,7 +163,7 @@
       "gamevault.capture": {
         "type": "Project",
         "dependencies": {
-          "GameVault.Infrastructure": "[0.1.0, )",
+          "GameVault.Infrastructure": "[0.1.2, )",
           "ScreenRecorderLib": "[7.0.1, 7.0.1]"
         }
       },
@@ -173,7 +173,7 @@
       "gamevault.infrastructure": {
         "type": "Project",
         "dependencies": {
-          "GameVault.Core": "[0.1.0, )"
+          "GameVault.Core": "[0.1.2, )"
         }
       }
     },
