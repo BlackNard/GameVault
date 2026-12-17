@@ -64,6 +64,9 @@ public sealed partial class StatisticsView
         AutomationProperties.SetName(reviewYear, "Year to review");
         reviewYear.SelectionChanged += (_, _) => { if (!filling) RenderReview(); };
         year.Children.Add(reviewYear);
+        var slidesButton = new Button { Content = "Open as slides", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 10), ToolTip = "Shows this year as slides you page through." };
+        slidesButton.Click += (_, _) => { if (reviewYear.SelectedItem is int chosen) RecapRequested?.Invoke(this, chosen); };
+        year.Children.Add(slidesButton);
         year.Children.Add(review);
         body.Children.Add(Section("Year in review", year));
     }

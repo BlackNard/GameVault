@@ -104,6 +104,7 @@ public partial class MainWindow : Window
         {
             recoveryNotices = await launches.RecoverAsync(); await RefreshLibrary(); _ = RefreshSteamHoursAtStartAsync(); _ = LoadListsAsync();
             _ = StartupInfoAsync();
+            _ = CheckRecapNoticeAsync();
             // Discovery follows session signals; games with no save folder yet are looked at afterwards, in the background.
             _ = ScanGamesWithoutSavesAsync();
         }

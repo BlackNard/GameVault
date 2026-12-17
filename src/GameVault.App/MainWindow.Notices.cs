@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using GameVault.Core;
+using GameVault.Infrastructure.Library;
 using GameVault.Infrastructure.Updates;
 
 namespace GameVault.App;
@@ -96,6 +97,7 @@ public partial class MainWindow
     private void DismissNotice(string id)
     {
         if (id.StartsWith(UpdateIdPrefix, StringComparison.Ordinal)) UpdateNoticeCache.Dismiss(paths.Root, id[UpdateIdPrefix.Length..]);
+        else if (id.StartsWith(RecapIdPrefix, StringComparison.Ordinal) && int.TryParse(id[RecapIdPrefix.Length..], out var recapYear)) RecapSeen.Write(paths.Root, recapYear);
         else if (id.StartsWith(BackupIdPrefix, StringComparison.Ordinal) && Guid.TryParse(id[BackupIdPrefix.Length..], out var game)) { backupAlerts.Acknowledge(game); UpdateTray(); }
         noticeActions.Remove(id);
         notices.Remove(id);
