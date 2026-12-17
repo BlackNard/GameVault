@@ -22,6 +22,7 @@ public partial class MainWindow
         {
             statisticsView = new StatisticsView();
             statisticsView.GameRequested += async (_, id) => await NavigateToAsync(NavRoute.Game(id, "Overview"));
+            statisticsView.RecapRequested += async (_, year) => await ShowRecapAsync(year);
             StatisticsPanel.Content = statisticsView;
         }
         libraryVisible = false;

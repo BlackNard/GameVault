@@ -39,12 +39,19 @@ public sealed partial class StatisticsView : UserControl
     /// <summary>A game in "Most played" was chosen.</summary>
     public event EventHandler<Guid>? GameRequested;
 
+    /// <summary>The player asked for the recap slides of a year.</summary>
+    public event EventHandler<int>? RecapRequested;
+    private readonly Button recapButton = new() { HorizontalAlignment = HorizontalAlignment.Left, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 0, 0, 14), ToolTip = "Opens your year in games as slides." };
+
     public StatisticsView()
     {
         var page = new StackPanel { MaxWidth = 960, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 32) };
         page.Children.Add(new TextBlock { Text = "Statistics", FontSize = 30, FontWeight = FontWeights.SemiBold });
         notice.Margin = new Thickness(0, 6, 0, 16);
         page.Children.Add(notice);
+        recapButton.SetResourceReference(StyleProperty, "PrimaryButton");
+        recapButton.Click += (_, _) => { if (recapButton.Tag is int year) RecapRequested?.Invoke(this, year); };
+        page.Children.Add(recapButton);
         page.Children.Add(empty);
 
         foreach (var (value, label) in new[] { (StatsPeriod.Today, "Today"), (StatsPeriod.Week, "This week"), (StatsPeriod.Month, "This month"), (StatsPeriod.Year, "This year"), (StatsPeriod.AllTime, "All time") })
@@ -115,6 +122,9 @@ public sealed partial class StatisticsView : UserControl
         empty.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
         empty.Text = "Nothing recorded yet. Play a game from GameVault and it appears here.";
         body.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
+        var years = YearRecap.Years(games, today);
+        recapButton.Visibility = years.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        if (years.Length > 0) { recapButton.Content = $"Your {years[0]} recap"; recapButton.Tag = years[0]; }
         if (!any) return;
         RenderPeriod();
         RenderStreaks();

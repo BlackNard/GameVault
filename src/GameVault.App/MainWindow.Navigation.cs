@@ -112,6 +112,7 @@ public partial class MainWindow
    ThemePickerView editor=>editor.CanLeaveAsync,
    WelcomeView editor=>editor.CanLeaveAsync,
    WhatsNewView editor=>editor.CanLeaveAsync,
+   RecapView editor=>editor.CanLeaveAsync,
    ProfileImportView editor=>editor.CanLeaveAsync,
    FormView editor=>editor.CanLeaveAsync,
    CapturePreviewView editor=>editor.CanLeaveAsync,
@@ -120,7 +121,7 @@ public partial class MainWindow
   activeInlineEditor=session;
   void Completed(object? sender,bool saved)=>session.Complete(saved);
   subscribe(Completed);
-  SetDrawerFullWidth(view is GameEditor or ThemePickerView or CapturePreviewView);DrawerLayer.Visibility=Visibility.Visible;ContentRoot.IsEnabled=false;
+  SetDrawerFullWidth(view is GameEditor or ThemePickerView or CapturePreviewView or RecapView);DrawerLayer.Visibility=Visibility.Visible;ContentRoot.IsEnabled=false;
   EditorHost.Content=view;EditorHost.Visibility=Visibility.Visible;
   try{return await session.Completion;}
   finally

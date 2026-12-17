@@ -271,6 +271,7 @@ public partial class MainWindow
         yield return new PaletteEntry("Go to", "Journal", "", Go(NavRoute.Journal));
         yield return new PaletteEntry("Go to", "Lists", "", Go(NavRoute.Lists));
         yield return new PaletteEntry("Action", "Add game", "", (Func<Task>)(() => { AddGame(this, new RoutedEventArgs()); return Task.CompletedTask; }));
+        yield return new PaletteEntry("Action", "Open your year recap", "Slides looking back at your year in games", (Func<Task>)(() => ShowRecapAsync()));
         foreach (var item in visibleGames.Where(i => i.Game is { IsReadOnly: false, Profile.IsArchived: false }))
         {
             var id = item.Game.Id;

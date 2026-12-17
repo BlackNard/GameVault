@@ -265,6 +265,7 @@ Same setup as 8f. Use a library that has some games, saves and backups.
 - [ ] On **Statistics**, open **Sessions and completions**, **Where the time went** and **When you play**; they follow the chosen period and their figures are believable.
 - [ ] Set a game to **Completed**: it counts as completed today. Set it back: it no longer counts.
 - [ ] The **Activity calendar** (hover a day) and **Year in review** read correctly, also in a narrow window and another theme.
+- [ ] **Year recap** (Statistics > Your recap, Year in review > Open as slides, the command palette, and the December/January notice): the slides page with the arrow keys, Back/Next and Esc; slides with nothing to say are skipped; Reduce motion turns off the transitions; the covers, charts and long game names look right in a narrow window and another theme.
 - [ ] A game's Overview has a **Statistics** section once it has recorded play.
 
 ## 8x. Less text in Settings (issue #77)
