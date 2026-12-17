@@ -11,6 +11,12 @@ public static class ReleaseNotes
 {
     public static IReadOnlyList<ReleaseNote> All { get; } =
     [
+        new("0.1.3",
+            [
+                "Year recap: slides looking back at your year in games, with your most played game, busiest month, longest streak and more.",
+                "Open it from Statistics or the command palette; in December and January a notice tells you it is ready."
+            ],
+            []),
         new("0.1.2",
             [
                 "Stop a running game from GameVault, on its page or beside the running game at the top.",
