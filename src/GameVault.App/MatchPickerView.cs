@@ -99,7 +99,7 @@ public sealed class MatchPickerView : UserControl
 
     private void AddRow(MatchCandidate candidate)
     {
-        var panel = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) };
+        var panel = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) }.Rounded();
         panel.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var row = new DockPanel();
         var choose = new Button { Content = "Use this game", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };

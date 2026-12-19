@@ -156,6 +156,7 @@ public partial class MainWindow : Window
         GameList.SelectedItem = visible.FirstOrDefault(i => i.Game.Id == selected) ?? visible.FirstOrDefault();
         LibrarySummary.Text = $"{visible.Length} {(removed ? "removed profiles" : "games")} · stored on your device";
         EmptyState.Visibility = visible.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyGeemo.Say(removed ? "Nobody has left. Good." : items.Length == 0 ? "Let's fill these shelves." : "I looked everywhere. No match.");
         EmptyHeading.Text = removed ? "No removed profiles here" : items.Length == 0 ? "Make room for your favorites" : "No matching games";
         EmptyDescription.Text = removed ? "Removed games keep their data here so you can restore them." : items.Length == 0 ? "Choose Add game and browse to its executable to start your library." : "Try another search or status. You can also check Removed profiles.";
         UpdateWelcome(removed);

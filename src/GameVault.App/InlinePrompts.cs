@@ -60,7 +60,14 @@ internal static class InlinePrompts
         AutomationProperties.SetLiveSetting(body, AutomationLiveSetting.Assertive);
         AutomationProperties.SetName(overlay, title);
         AutomationProperties.SetName(body, message);
-        panel.Children.Add(heading);
+        var face = new Image { Width = 40, Height = 46, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center };
+        face.SetResourceReference(Image.SourceProperty, GeemoArt.Key(GameVault.Core.GeemoMood.Idle));
+        DockPanel.SetDock(face, Dock.Left);
+        var top = new DockPanel();
+        top.Children.Add(face);
+        heading.VerticalAlignment = VerticalAlignment.Center;
+        top.Children.Add(heading.AsTitle());
+        panel.Children.Add(top);
         panel.Children.Add(body);
         var actions = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right };
         var choices = Choices(buttons);

@@ -25,6 +25,9 @@ public sealed class WhatsNewView : UserControl
         var heading = new TextBlock { Text = "What's new", FontSize = 26, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12) }.AsTitle();
         DockPanel.SetDock(heading, Dock.Top);
         root.Children.Add(heading);
+        var hello = GeemoScreen.Saying("Here's what I picked up since last time.", 8);
+        DockPanel.SetDock(hello, Dock.Top);
+        root.Children.Add(hello);
         closeButton.SetResourceReference(StyleProperty, "PrimaryButton");
         DockPanel.SetDock(closeButton, Dock.Bottom);
         root.Children.Add(closeButton);

@@ -133,7 +133,7 @@
         <Button Grid.Column="4" Content="Play" Style="{StaticResource PrimaryButton}" Click="CardPlayClicked" Height="34" MinHeight="34" Width="86" Padding="0" Margin="12,0,0,0" AutomationProperties.Name="Play"/></Grid></Button></DataTemplate>
       </ListBox.Resources>
       <ListBox.ItemTemplate><StaticResource ResourceKey="CardTemplate"/></ListBox.ItemTemplate>
-     </ListBox><StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="350" Visibility="Collapsed"><TextBlock FontFamily="{DynamicResource AppTitleFont}" x:Name="EmptyHeading" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Name="EmptyDescription" TextWrapping="Wrap" Foreground="{DynamicResource AppMuted}" Margin="0,12,0,0"/></StackPanel><ContentControl x:Name="WelcomeHost" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Focusable="False"/></Grid>
+     </ListBox><StackPanel x:Name="EmptyState" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="350" Visibility="Collapsed"><local:GeemoScreen x:Name="EmptyGeemo" Margin="0,0,0,20"/><TextBlock FontFamily="{DynamicResource AppTitleFont}" x:Name="EmptyHeading" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock x:Name="EmptyDescription" TextWrapping="Wrap" Foreground="{DynamicResource AppMuted}" Margin="0,12,0,0"/></StackPanel><ContentControl x:Name="WelcomeHost" Visibility="Collapsed" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Focusable="False"/></Grid>
      <Border x:Name="DropOverlay" Grid.RowSpan="4" Visibility="Collapsed" IsHitTestVisible="False" Margin="4" CornerRadius="{DynamicResource AppRadius}" BorderThickness="2" BorderBrush="{DynamicResource AppAccent}" Background="{DynamicResource AppSurface}" Opacity="0.92">
       <TextBlock FontFamily="{DynamicResource AppTitleFont}" Text="Drop a game here to add it" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource AppText}"/>
      </Border>
@@ -292,7 +292,7 @@
          </Button>
         </DataTemplate></ItemsControl.ItemTemplate>
        </ItemsControl>
-       <StackPanel x:Name="OverviewEmpty" Visibility="Collapsed" Margin="0,40,0,0" HorizontalAlignment="Left"><TextBlock x:Name="OverviewEmptyText" Foreground="{DynamicResource AppMuted}" TextWrapping="Wrap" MaxWidth="480"/></StackPanel>
+       <StackPanel x:Name="OverviewEmpty" Visibility="Collapsed" Margin="0,40,0,0" HorizontalAlignment="Left"><local:GeemoScreen x:Name="OverviewGeemo" Margin="0,0,0,16" MaxWidth="420" HorizontalAlignment="Left"/><TextBlock x:Name="OverviewEmptyText" Foreground="{DynamicResource AppMuted}" TextWrapping="Wrap" MaxWidth="480"/></StackPanel>
       </StackPanel>
      </ScrollViewer>
     </Grid>

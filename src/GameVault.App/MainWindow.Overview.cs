@@ -101,6 +101,7 @@ public partial class MainWindow
         OverviewEmpty.Visibility = empty ? Visibility.Visible : Visibility.Collapsed;
         OverviewScroll.Visibility = cards.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
         CaptureGalleryPage.Visibility = cards.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        OverviewGeemo.Say(kind == NavKind.Backups ? "Nothing to guard yet." : "No photos in my album yet.");
         OverviewEmptyText.Text = kind == NavKind.Backups ? "No games to back up yet. Add a game from the Library." : "No captures yet. Screenshots and recordings you take while playing will appear here.";
     }
 

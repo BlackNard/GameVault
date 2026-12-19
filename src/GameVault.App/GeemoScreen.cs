@@ -40,6 +40,14 @@ public sealed class GeemoScreen : UserControl
 
     public GeemoScreen() : this(true) { }
 
+    /// <summary>A screen that already has its line: for welcome and empty pages built in code.</summary>
+    public static GeemoScreen Saying(string words, double bottom = 16)
+    {
+        var screen = new GeemoScreen { Lines = 3, MaxWidth = 420, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, bottom) };
+        screen.Say(words);
+        return screen;
+    }
+
     public GeemoScreen(bool mascot)
     {
         Focusable = false;

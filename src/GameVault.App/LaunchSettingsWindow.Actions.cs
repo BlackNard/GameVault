@@ -75,7 +75,7 @@ public partial class LaunchSettingsWindow
         var row = new ActionRow
         {
             Id = action?.Id ?? Guid.NewGuid(),
-            Panel = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 12) },
+            Panel = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 12) }.Rounded(),
             Name = Box("Play action name", action?.Name ?? "", LaunchRules.MaxNameLength),
             Executable = Box("Play action program", action?.ExecutablePath ?? ""),
             Arguments = Box("Play action arguments", action?.Arguments ?? "", LaunchRules.MaxArgumentLength),
