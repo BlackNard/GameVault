@@ -8,7 +8,7 @@ namespace GameVault.Tests;
 
 public sealed class SessionTests : IAsyncLifetime
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault sessions", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo sessions", Guid.NewGuid().ToString("N"));
     private AppDataStore store = null!;
     private SessionRecorder recorder = null!;
     private GameProfile game = null!;

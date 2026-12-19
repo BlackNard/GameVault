@@ -76,7 +76,7 @@ internal sealed class NativeCaptureBackend : ICaptureBackend, ICaptureBackendLif
    }
    catch{recorder.Dispose();throw;}
    recorder.OnStatusChanged+=(_,e)=>{if(e.Status==RecorderStatus.Recording)started.TrySetResult();};
-   // Only a counter: lets GameVault notice when the picture stops while audio continues. No frame data is read.
+   // Only a counter: lets Geemo notice when the picture stops while audio continues. No frame data is read.
    recorder.OnFrameRecorded+=(_,_)=>Interlocked.Increment(ref frames);
    recorder.OnRecordingComplete+=(_,_)=>{started.TrySetResult();completed.TrySetResult();};
    recorder.OnRecordingFailed+=(_,e)=>

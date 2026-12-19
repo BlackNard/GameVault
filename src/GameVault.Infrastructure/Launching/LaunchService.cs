@@ -327,7 +327,7 @@ public sealed partial class LaunchService : IAsyncDisposable, IGameSessionSignal
                         if (process is null)
                         { warnings.Add($"{game.Profile.Value.Name}: interrupted session recovered through its last saved checkpoint; unobserved time was excluded."); continue; }
                         if (!StartRecovered(journal, process, game.Profile.Value)) continue;
-                        warnings.Add($"{game.Profile.Value.Name}: resumed a verified running game; time while GameVault was absent was excluded.");
+                        warnings.Add($"{game.Profile.Value.Name}: resumed a verified running game; time while Geemo was absent was excluded.");
                     }
                     catch (Exception error) when (error is IOException or UnauthorizedAccessException or Win32Exception or InvalidOperationException)
                     { warnings.Add("Session recovery needs attention. " + error.Message); }

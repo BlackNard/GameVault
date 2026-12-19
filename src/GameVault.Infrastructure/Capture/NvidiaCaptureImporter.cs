@@ -65,7 +65,7 @@ public sealed class NvidiaCaptureImporter(ApplicationPaths paths, CaptureMediaSt
                     var length = input.Length;
                     var root = Path.GetPathRoot(paths.Profiles);
                     if (!string.IsNullOrEmpty(root) && new DriveInfo(root).AvailableFreeSpace < length + FreeSpaceMargin)
-                        throw new IOException("Not enough free space in the GameVault folder to copy " + Path.GetFileName(path) + ".");
+                        throw new IOException("Not enough free space in the Geemo folder to copy " + Path.GetFileName(path) + ".");
                     media = await store.BeginImportAsync(profileId, session.Id, kind.Value, written, fingerprint);
                     using (var output = new FileStream(media.FilePath, FileMode.Open, FileAccess.Write, FileShare.None))
                     {

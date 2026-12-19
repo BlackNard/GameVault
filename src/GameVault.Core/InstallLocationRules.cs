@@ -6,7 +6,7 @@ namespace GameVault.Core;
 /// </summary>
 public static class InstallLocationRules
 {
-    /// <param name="runningFolder">The folder GameVault.exe runs from.</param>
+    /// <param name="runningFolder">The folder Geemo.exe runs from.</param>
     /// <param name="registeredInstallLocation">The InstallLocation the installer registered for the current user (null when none).</param>
     public static bool IsInstalledCopy(string? runningFolder, string? registeredInstallLocation)
     {

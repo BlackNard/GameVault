@@ -1,12 +1,12 @@
-# GameVault
+# Geemo
 
 A Windows desktop game launcher for manually added games, tracking playing time, automatically discovering saves, and preserving dated local backups. The first versions have no store or cloud synchronization.
 
 ## Project status
 
-The Windows app supports a local game library, native executable browsing, key-free in-app portrait cover search, reversible removal, launching/exit detection, live playtime, and checkpoint-based interrupted-session recovery. Sleep/hibernate and unobserved downtime are excluded from recorded durations. Versioned local storage includes safe previous copies, diagnostics, and a remembered colour theme chosen on a preview page (Midnight, Crimson, Vice City, Witcher 3, Cyberpunk 2077, Mass Effect, Silent Hill 2, Resident Evil 7, Bloodborne, Disco Elysium, Resident Evil 9, Clair Obscur: Expedition 33, Tekken 4, Claude, ChatGPT). Session history now includes date/time, longest-session navigation, date-grouped activity and audited manual corrections. Bounded automatic save-source discovery is available, including first-session retries and confirmation for ambiguous candidates. Changed saves now receive verified dated backups after confirmed exit, and Back up now is available while the game is closed. Backup history supports pins and per-game retention: keep the latest 20 unpinned copies by default, plus every pinned copy, or keep everything. Restore now supports reviewed destinations, verified pre-restore recovery, rollback and undo. GameVault can stay in the system tray while tracking and backups continue, with configurable close behavior and quiet backup alerts. A development setup wizard and clean portable package are available through the private review workflow. The repository remains private. Session notes and game reviews now support Read/Edit modes and offline Markdown/PDF exports; see the [notes test checklist](docs/design/notes-manual-tests.md).
+The Windows app supports a local game library, native executable browsing, key-free in-app portrait cover search, reversible removal, launching/exit detection, live playtime, and checkpoint-based interrupted-session recovery. Sleep/hibernate and unobserved downtime are excluded from recorded durations. Versioned local storage includes safe previous copies, diagnostics, and a remembered colour theme chosen on a preview page (Midnight, Crimson, Vice City, Witcher 3, Cyberpunk 2077, Mass Effect, Silent Hill 2, Resident Evil 7, Bloodborne, Disco Elysium, Resident Evil 9, Clair Obscur: Expedition 33, Tekken 4, Claude, ChatGPT). Session history now includes date/time, longest-session navigation, date-grouped activity and audited manual corrections. Bounded automatic save-source discovery is available, including first-session retries and confirmation for ambiguous candidates. Changed saves now receive verified dated backups after confirmed exit, and Back up now is available while the game is closed. Backup history supports pins and per-game retention: keep the latest 20 unpinned copies by default, plus every pinned copy, or keep everything. Restore now supports reviewed destinations, verified pre-restore recovery, rollback and undo. Geemo can stay in the system tray while tracking and backups continue, with configurable close behavior and quiet backup alerts. A development setup wizard and clean portable package are available through the private review workflow. The repository remains private. Session notes and game reviews now support Read/Edit modes and offline Markdown/PDF exports; see the [notes test checklist](docs/design/notes-manual-tests.md).
 
-Play automatically requests Windows administrator approval when a game requires elevation. GameVault's main window stays at normal permissions; a one-shot helper starts the game and transfers observation handles. Cancelling approval leaves the game unstarted and allows retry.
+Play automatically requests Windows administrator approval when a game requires elevation. Geemo's main window stays at normal permissions; a one-shot helper starts the game and transfers observation handles. Cancelling approval leaves the game unstarted and allows retry.
 
 See [cover search and its limits](docs/portrait-cover-search.md), [development instructions](docs/development.md), [foundation verification](docs/verification/foundation.md), and the [issue roadmap](https://github.com/BlackNard/GameVault/issues/1).
 
@@ -16,7 +16,7 @@ See [persistence and recovery behavior](docs/persistence.md) for the schema, wri
 
 - Add games by selecting their executable and configuring their save files or folders.
 - Discover save locations automatically, including saves created during the first launch; keep manual selection as a fallback. See [first-launch save requirements](docs/save-discovery-requirements.md).
-- Launch games from GameVault and record sessions, total playing time, and last played.
+- Launch games from Geemo and record sessions, total playing time, and last played.
 - Count menus, pauses, and time away while the game runs; exclude computer sleep time.
 - Support manual playtime corrections and daily, weekly, and monthly statistics.
 - Organize games as Not started, Playing, Completed, or On hold. Change Not started to Playing only after a successful first launch.
@@ -32,7 +32,7 @@ Resident Evil 2 Remake, launched directly without a store launcher, is the initi
 
 ```text
 GameVault/
-  GameVault.exe
+  Geemo.exe
   Data/
     settings.json
   Profiles/
@@ -55,7 +55,7 @@ The approved foundation uses C#/WPF on .NET 10 with Data and Profiles beside the
 
 ## Installation and releases
 
-The first completed version will provide a downloadable Windows setup wizard through GitHub Releases. The wizard will install GameVault's executable and required application files. Updates and uninstallation must preserve user profiles, statistics, and backups by default.
+The first completed version will provide a downloadable Windows setup wizard through GitHub Releases. The wizard will install Geemo's executable and required application files. Updates and uninstallation must preserve user profiles, statistics, and backups by default.
 
 See [installer and release requirements](docs/installer-and-releases.md) and the [private draft release procedure](docs/release-process.md).
 
@@ -65,7 +65,7 @@ Actual game saves, local profiles, play histories, credentials, game executables
 
 ## License
 
-GameVault is **source-available, all rights reserved**: you can read the code and use the official installer for yourself, free of charge, but you may not copy, modify or redistribute it without permission. See [LICENSE](LICENSE). Third-party components keep their own licenses ([THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)).
+Geemo is **source-available, all rights reserved**: you can read the code and use the official installer for yourself, free of charge, but you may not copy, modify or redistribute it without permission. See [LICENSE](LICENSE). Third-party components keep their own licenses ([THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)).
 
 ## Decisions still open
 

@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace GameVault.Core;
 
-/// <summary>The facts GameVault can show for a game (ticket #83).</summary>
+/// <summary>The facts Geemo can show for a game (ticket #83).</summary>
 public enum MetadataField
 {
     Description, ReleaseDate, Developers, Publishers, Genres, InstallSize, Hero,

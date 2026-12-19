@@ -7,11 +7,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <AssemblyName>GameVault</AssemblyName>
+    <AssemblyName>Geemo</AssemblyName>
+    <PackageId>GameVault</PackageId><!-- the lock files name the project by this -->
     <PlatformTarget>x64</PlatformTarget>
     <ApplicationIcon>Assets/GameVault.ico</ApplicationIcon>
-    <Product>GameVault</Product>
-    <Description>GameVault foundation development build</Description>
+    <Product>Geemo</Product>
+    <Description>Geemo foundation development build</Description>
     <!-- The app is in English: do not ship 13 folders of translated framework resources (about 220 files). -->
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>

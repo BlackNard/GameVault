@@ -8,7 +8,7 @@ namespace GameVault.Tests;
 /// <summary>The journal (ticket #96): entries added by hand, about a game or about none. Session notes are not part of it.</summary>
 public sealed class JournalTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault journal", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo journal", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private readonly LibraryService library;

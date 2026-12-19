@@ -32,7 +32,7 @@ public partial class MainWindow
     private readonly SemaphoreSlim nvidiaImportGate=new(1,1);
     private int nvidiaTick;
     private bool stallAnnounced;
-    // GameVault's own shortcuts are only active for a running game that records with GameVault. NVIDIA App's games keep NVIDIA's keys to themselves.
+    // Geemo's own shortcuts are only active for a running game that records with Geemo. NVIDIA App's games keep NVIDIA's keys to themselves.
     private bool HasCaptureSession()=>launches.GetActiveStates().Any(state=>state.Phase==LaunchPhase.Running && captureSources.ContainsKey(state.GameId) && !UsesNvidia(state.GameId));
     private CaptureSource SourceOf(Guid id)=>captureSources.TryGetValue(id,out var source)?source:CaptureSource.Auto;
     private bool UsesNvidia(Guid id)=>NvidiaApp.UsesNvidia(SourceOf(id),nvidia);
@@ -75,7 +75,7 @@ public partial class MainWindow
         CaptureSettings.ApplyRequested+=ApplyCapturePreferences;
         CaptureSettings.InstallRuntimeRequested+=(_,_)=>
         {
-            try{CapturePrerequisites.OpenRuntimeInstaller(paths.Root);OperationNotice.Text="Microsoft runtime setup opened. Restart GameVault after installation if capture still reports missing components.";}
+            try{CapturePrerequisites.OpenRuntimeInstaller(paths.Root);OperationNotice.Text="Microsoft runtime setup opened. Restart Geemo after installation if capture still reports missing components.";}
             catch(Exception error){OperationNotice.Text="Could not open capture runtime setup. "+error.Message;}
         };
         captureTimer.Tick+=CaptureTick;
@@ -129,7 +129,7 @@ public partial class MainWindow
     private async Task<(Guid Profile,CaptureTarget Target)> RequireCaptureTargetAsync()
     {
         var id=CaptureGameId()??throw new InvalidOperationException("Select a running game before capturing. If several games are running, select the game you want.");
-        if(UsesNvidia(id))throw new InvalidOperationException("This game records with NVIDIA App. Use NVIDIA's overlay or shortcuts; GameVault copies the clips into this game's profile afterwards.");
+        if(UsesNvidia(id))throw new InvalidOperationException("This game records with NVIDIA App. Use NVIDIA's overlay or shortcuts; Geemo copies the clips into this game's profile afterwards.");
         var state=launches.GetState(id);var progress=launches.GetSessionProgress(id);
         if(state.Phase!=LaunchPhase.Running || progress is not{IsActive:true})throw new InvalidOperationException("Wait until the game session is running.");
         var journals=await store.LoadSessionJournalsAsync(id);
@@ -217,7 +217,7 @@ public partial class MainWindow
         {
             await store.SaveCaptureSourceAsync(new(1,item.Game.Id,source));
             captureSources[item.Game.Id]=source;shortcutsSessionActive=null;
-            OperationNotice.Text=NvidiaApp.UsesNvidia(source,nvidia)?item.Name+" will record with NVIDIA App. GameVault's own recorder and shortcuts are off for it.":item.Name+" will record with GameVault's recorder.";
+            OperationNotice.Text=NvidiaApp.UsesNvidia(source,nvidia)?item.Name+" will record with NVIDIA App. Geemo's own recorder and shortcuts are off for it.":item.Name+" will record with Geemo's recorder.";
         }
         catch(Exception error) when(IsExpected(error)){OperationNotice.Text="The recorder choice could not be saved. "+error.Message;}
         UpdateCaptureControls();
@@ -298,7 +298,7 @@ public partial class MainWindow
         if(nvidiaGame)
         {
             target=CaptureName(shown!.Value);
-            message="NVIDIA App records this game. GameVault copies its clips into the profile after you finish playing, or use the button above.";
+            message="NVIDIA App records this game. Geemo copies its clips into the profile after you finish playing, or use the button above.";
         }
         GameCaptureControls.Update(target,message,id is not null,active,blocked);
         captureOverlay?.Controls.Update(target,message,id is not null,active,blocked,true);
@@ -318,7 +318,7 @@ public partial class MainWindow
         var old=capturePreferences;
         try
         {
-            var result=captureHotkeys?.Apply(value,HasCaptureSession())??new(false,"Shortcuts are unavailable. Reopen GameVault and retry.");
+            var result=captureHotkeys?.Apply(value,HasCaptureSession())??new(false,"Shortcuts are unavailable. Reopen Geemo and retry.");
             if(!result.Success){CaptureSettings.SetNotice(result.Message);return;}
             try{await store.SaveCapturePreferencesAsync(value);capturePreferences=value;shortcutsSessionActive=HasCaptureSession();CaptureSettings.SetNotice("Capture settings saved. "+result.Message);}
             catch(Exception error)

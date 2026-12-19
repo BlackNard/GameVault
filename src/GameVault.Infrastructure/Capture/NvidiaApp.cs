@@ -14,7 +14,7 @@ public interface INvidiaEnvironment
 }
 
 /// <summary>
-/// Read-only detection of NVIDIA App (and the older GeForce Experience overlay). GameVault never starts it, scripts it
+/// Read-only detection of NVIDIA App (and the older GeForce Experience overlay). Geemo never starts it, scripts it
 /// or edits its settings: NVIDIA publishes no API for that. It only finds where NVIDIA saves its captures so they can be copied.
 /// </summary>
 public static class NvidiaApp

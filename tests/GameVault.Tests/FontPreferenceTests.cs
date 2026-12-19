@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class FontPreferenceTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault fonts", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo fonts", Guid.NewGuid().ToString("N"));
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } }
 
     [Fact]

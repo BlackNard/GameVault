@@ -40,7 +40,7 @@ public sealed class UpdateCheckWiringTests
         Assert.Contains("if (result.Status == UpdateStatus.Failed && !manual)", code);                          // a quiet start-up check says nothing when offline
         Assert.Contains("UpdateChecker.IsReleaseLink(update.Url)", code);                                      // the link is checked again right before opening it
         Assert.Contains("\"Open release page\"", Source("MainWindow.Notices.cs"));
-        Assert.DoesNotContain("ShowToast($\"GameVault", code);                                                  // the update notice is a quiet entry in the bell, not a toast
+        Assert.DoesNotContain("ShowToast($\"Geemo", code);                                                  // the update notice is a quiet entry in the bell, not a toast
         Assert.Contains("ShowUpdateNotice(", code);
         Assert.DoesNotContain("DownloadFile", code);
         Assert.DoesNotContain("WebClient", code);
@@ -84,7 +84,7 @@ public sealed class UpdateCheckWiringTests
         var quit = updates.IndexOf("await lifetime.QuitAsync()", StringComparison.Ordinal);
         Assert.True(intact > 0 && intact < pending && pending < quit, "Check the file, then ask to quit.");
         Assert.Contains("if (result != WindowCloseResult.Quit)", updates);
-        Assert.Contains("App.PendingUpdateInstaller = null;     // GameVault stayed open", updates);
+        Assert.Contains("App.PendingUpdateInstaller = null;     // Geemo stayed open", updates);
         Assert.Contains("CanUpdateInPlace(UpdateInfo update) => update.Installer is not null && InstalledCopy.IsThisTheInstalledCopy()", updates);
         Assert.Contains("PendingUpdates.Clear();", updates);
         var app = Source("App.xaml.cs");

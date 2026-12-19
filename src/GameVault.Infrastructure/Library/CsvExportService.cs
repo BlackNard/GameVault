@@ -61,9 +61,9 @@ public sealed class CsvExportService(AppDataStore store)
         {
             var target = Path.GetFullPath(destination);
             store.RequireOutsideData(target);
-            var folder = Path.Combine(target, "GameVault-export-" + now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture));
+            var folder = Path.Combine(target, "Geemo-export-" + now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture));
             for (var number = 2; Directory.Exists(folder) || File.Exists(folder); number++)
-                folder = Path.Combine(target, $"GameVault-export-{now:yyyyMMdd-HHmmss}-{number}");
+                folder = Path.Combine(target, $"Geemo-export-{now:yyyyMMdd-HHmmss}-{number}");
             Directory.CreateDirectory(folder);
             void Write(string file, IEnumerable<string> header, IEnumerable<string?[]> rows) =>
                 File.WriteAllText(Path.Combine(folder, file), Csv.Table(header, rows), new UTF8Encoding(true));

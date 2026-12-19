@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 public sealed class CommitEmailAuditTests : IDisposable
 {
     private const string Personal = "someone.private@example.org";
-    private readonly string repo = Path.Combine(Path.GetTempPath(), "GameVault commit audit", Guid.NewGuid().ToString("N"));
+    private readonly string repo = Path.Combine(Path.GetTempPath(), "Geemo commit audit", Guid.NewGuid().ToString("N"));
 
     public CommitEmailAuditTests()
     {

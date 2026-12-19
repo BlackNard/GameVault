@@ -3,7 +3,7 @@ using GameVault.Infrastructure.Storage;
 namespace GameVault.Tests;
 public sealed class CorrectionTests : IDisposable
 {
-    private readonly string root=Path.Combine(Path.GetTempPath(),"GameVault corrections",Guid.NewGuid().ToString("N"));
+    private readonly string root=Path.Combine(Path.GetTempPath(),"Geemo corrections",Guid.NewGuid().ToString("N"));
     private readonly Guid id=Guid.NewGuid(), sessionId=Guid.NewGuid();
     private AppDataStore Store => new(ApplicationPaths.FromRoot(root));
     private string Folder => Path.Combine(ProfileFolders.Resolve(ApplicationPaths.FromRoot(root), id));

@@ -1,6 +1,6 @@
 # Where game information comes from
 
-GameVault fills a game's information (description, release date, developers, publishers, genres, install size) from public sources that need **no account and no key**. Nothing is sent except a title or an id, and nothing you typed or chose is ever replaced.
+Geemo fills a game's information (description, release date, developers, publishers, genres, install size) from public sources that need **no account and no key**. Nothing is sent except a title or an id, and nothing you typed or chose is ever replaced.
 
 ## Sources (checked 2026-11-21 / 22)
 
@@ -13,13 +13,13 @@ GameVault fills a game's information (description, release date, developers, pub
 | The game file | developer from the exe's version resource | local only | Engine companies (Epic Games, Unity) are ignored |
 | Your PC | install size | local only | Steam games use the size in their own manifest |
 
-**Title search terms (Steam).** Steam's store search finds nothing when the query contains " - ", while Steam's own titles use a colon ("Grand Theft Auto IV - The Complete Edition" is "Grand Theft Auto IV: The Complete Edition" there). GameVault therefore asks with the dash removed first, then the title as typed, then the part before the subtitle (at most three requests, `SteamStoreProvider.SearchTerms`). Whatever Steam returns must still equal the full title once case and punctuation are ignored, so a different edition is never taken, and two apps with the same title are never guessed. The "Not the right game?" picker uses the same terms.
+**Title search terms (Steam).** Steam's store search finds nothing when the query contains " - ", while Steam's own titles use a colon ("Grand Theft Auto IV - The Complete Edition" is "Grand Theft Auto IV: The Complete Edition" there). Geemo therefore asks with the dash removed first, then the title as typed, then the part before the subtitle (at most three requests, `SteamStoreProvider.SearchTerms`). Whatever Steam returns must still equal the full title once case and punctuation are ignored, so a different edition is never taken, and two apps with the same title are never guessed. The "Not the right game?" picker uses the same terms.
 
 Not used: IGDB, RAWG and SteamGridDB (need a key or account), PCGamingWiki (CC BY-NC-SA, see `save-location-database.md`), Metacritic and OpenCritic.
 
 ## Identity and "Not the right game?"
 
-Each game remembers which game it is in each source (`metadata.json`, `identity`). Local launcher files and exact matches fill it in automatically. If a title is not unique, nothing is guessed. On the game page choose **Not the right game?**: GameVault lists the matching games from Steam, GOG and Wikidata, you pick one (or say none fits), and that choice is saved as "picked". Automatic runs never change a picked match, and facts that came from the previous (wrong) match are dropped while your own description stays.
+Each game remembers which game it is in each source (`metadata.json`, `identity`). Local launcher files and exact matches fill it in automatically. If a title is not unique, nothing is guessed. On the game page choose **Not the right game?**: Geemo lists the matching games from Steam, GOG and Wikidata, you pick one (or say none fits), and that choice is saved as "picked". Automatic runs never change a picked match, and facts that came from the previous (wrong) match are dropped while your own description stays.
 
 ## Behaviour
 
@@ -51,14 +51,14 @@ Screenshots are only loaded from the store when you press **Show screenshots**. 
 
 ## How long to beat (phase 3)
 
-Average time other players needed (main story, main story with extras, completionist, all play styles) comes from the game's **HowLongToBeat** page. HowLongToBeat has no public API and its search is closed to programs, so GameVault reads the game page by **id only**. The id comes from Wikidata (the Steam, GOG or title match above) or an earlier lookup, and is stored with the game. One request per game, a 1.5 second gap, a timeout and a size cap, no cookies, no redirects, and the client says plainly that it is GameVault. The data is unofficial and the page can change: any problem is a quiet "no times" and never affects anything else; a game whose id is known but whose times could not be read is tried again after a week. The times are shown as "average time other players needed", never mixed up with your own playtime.
+Average time other players needed (main story, main story with extras, completionist, all play styles) comes from the game's **HowLongToBeat** page. HowLongToBeat has no public API and its search is closed to programs, so Geemo reads the game page by **id only**. The id comes from Wikidata (the Steam, GOG or title match above) or an earlier lookup, and is stored with the game. One request per game, a 1.5 second gap, a timeout and a size cap, no cookies, no redirects, and the client says plainly that it is Geemo. The data is unofficial and the page can change: any problem is a quiet "no times" and never affects anything else; a game whose id is known but whose times could not be read is tried again after a week. The times are shown as "average time other players needed", never mixed up with your own playtime.
 
 Checked live on 2026-11-22: TEKKEN 8 (4.2 h main, 17.5 h completionist), Resident Evil 2 (8.9 h) and Dead Space (12.2 h), each found through its Steam id.
 
 ## Steam hours (issue #62)
 
-Hours come only from Steam's own files on the PC, read-only: `userdata/<account>/config/localconfig.vdf` (`Software/Valve/Steam/apps/<id>/Playtime`, minutes). No sign-in, key or web request. They are read when a game is linked and again when GameVault starts.
+Hours come only from Steam's own files on the PC, read-only: `userdata/<account>/config/localconfig.vdf` (`Software/Valve/Steam/apps/<id>/Playtime`, minutes). No sign-in, key or web request. They are read when a game is linked and again when Geemo starts.
 
 Linking guards: a program inside a Steam install folder (its `appmanifest`) links to that app. Any other copy can be linked only to the app id the information lookup found, and only when the profile name equals Steam's title (ignoring case, spaces and punctuation); the public store page is asked for that id so both games are shown side by side before the player confirms. One Steam game links to one library game. Renaming the game or changing its program checks the link again; a link that no longer matches stops counting.
 
-Total: GameVault's recorded time plus Steam's figure (the owner's choice). A session started through Steam appears in both, so it counts in each.
+Total: Geemo's recorded time plus Steam's figure (the owner's choice). A session started through Steam appears in both, so it counts in each.

@@ -35,7 +35,7 @@ public partial class MainWindow
 
     private async Task PreviewScreenshotAsync(CaptureMedia first, CaptureMedia[] all)
     {
-        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this)) { ShowToast("GameVault is busy", "Finish what you are doing first, then try again.", true); return; }
+        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this)) { ShowToast("Geemo is busy", "Finish what you are doing first, then try again.", true); return; }
         editorOpen = true; UpdateButtons();
         try
         {

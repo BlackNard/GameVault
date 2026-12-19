@@ -10,7 +10,7 @@ namespace GameVault.App;
 // The rest of "About this game", shown on demand (issue #76): more facts, tags, features and languages, the long text, requirements, links and screenshots.
 public partial class MainWindow
 {
-    /// <summary>Sections the player opened, kept open on other game pages while GameVault runs.</summary>
+    /// <summary>Sections the player opened, kept open on other game pages while Geemo runs.</summary>
     private readonly HashSet<string> openSections = new(StringComparer.Ordinal);
 
     private void RememberSection(Expander section, string key)

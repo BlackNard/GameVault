@@ -12,7 +12,7 @@ public static class AppLog
     public static void Initialize(string root)
     {
         lock (Gate) file = Path.Combine(root, "Logs", "gamevault.log");
-        Info("GameVault started");
+        Info("Geemo started");
     }
 
     public static string? FilePath { get { lock (Gate) return file; } }

@@ -3,7 +3,7 @@ namespace GameVault.Core;
 /// <summary>The installer file of a release, as GitHub lists it: where to download it, how big it must be and the SHA-256 GitHub computed for it.</summary>
 public sealed record UpdateInstaller(string Name, string Url, long Size, string? Sha256, string? ChecksumUrl);
 
-/// <summary>A published release that is newer than the running app. <see cref="Installer"/> is set when the release carries the installer GameVault can run in place.</summary>
+/// <summary>A published release that is newer than the running app. <see cref="Installer"/> is set when the release carries the installer Geemo can run in place.</summary>
 public sealed record UpdateInfo(string Version, string Tag, string Url, bool IsPreRelease, DateTimeOffset? PublishedAt, UpdateInstaller? Installer = null);
 
 public enum UpdateStatus { UpToDate, Available, Failed }
@@ -18,7 +18,7 @@ public sealed record UpdateCheckResult(UpdateStatus Status, string CurrentVersio
     };
 }
 
-/// <summary>When GameVault looks for a newer release on its own (it also looks every few hours while it stays open).</summary>
+/// <summary>When Geemo looks for a newer release on its own (it also looks every few hours while it stays open).</summary>
 public static class UpdateCheckRules
 {
     public static readonly TimeSpan ReopenInterval = TimeSpan.FromMinutes(10);
@@ -26,7 +26,7 @@ public static class UpdateCheckRules
     public static readonly TimeSpan StartWait = TimeSpan.FromSeconds(4);
 
     /// <summary>
-    /// Whether to look again when the player brings a running GameVault back (every start of the app itself looks, issue #100): allowed and no check in the
+    /// Whether to look again when the player brings a running Geemo back (every start of the app itself looks, issue #100): allowed and no check in the
     /// last <see cref="ReopenInterval"/>. A time stamp in the future (a clock that moved back) counts as "not recent".
     /// </summary>
     public static bool ShouldCheckWhenReopened(bool enabled, DateTimeOffset? lastCheck, DateTimeOffset now)

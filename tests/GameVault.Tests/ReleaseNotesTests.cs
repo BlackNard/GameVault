@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>"What's new" after an update (ticket #100): which notes a player is shown.</summary>
 public sealed class ReleaseNotesTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault notes", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo notes", Guid.NewGuid().ToString("N"));
 
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
 

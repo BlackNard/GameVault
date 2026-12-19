@@ -2,7 +2,7 @@ using System.IO;
 namespace GameVault.App.Tests;
 public sealed class NativeFixtureCleanupTests
 {
- private static string Root(){var path=Path.Combine(Path.GetTempPath(),"GameVault native fixtures",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(path);return path;}
+ private static string Root(){var path=Path.Combine(Path.GetTempPath(),"Geemo native fixtures",Guid.NewGuid().ToString("N"));Directory.CreateDirectory(path);return path;}
  [Fact] public async Task Transient_image_lock_is_retried_and_releases_owned_tree()
  {
   var root=Root();using var held=new FileStream(Path.Combine(root,"fixture.dll"),FileMode.CreateNew,FileAccess.ReadWrite,FileShare.Read);var retries=0;

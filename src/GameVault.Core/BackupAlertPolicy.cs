@@ -6,7 +6,7 @@ public sealed record BackupAlert(Guid GameId,string GameName,string Message,Date
 public static class SaveConfirmation
 {
     public const string Title="Confirm the save folder";
-    public const string Message=Title+". GameVault found it and needs your OK before it can back up: open Saves, then Manage save sources.";
+    public const string Message=Title+". Geemo found it and needs your OK before it can back up: open Saves, then Manage save sources.";
     public static bool IsNeeded(string? message)=>message==Message;
 }
 /// <summary>No save folder is known for the game. As above, the message is the marker.</summary>

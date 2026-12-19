@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 
 public sealed class ProfileImporterTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault import", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo import", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths old;
     private readonly ApplicationPaths now;
     private readonly LibraryService oldLibrary;

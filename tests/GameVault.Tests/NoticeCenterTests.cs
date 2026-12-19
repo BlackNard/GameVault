@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class NoticeCenterTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault notices", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo notices", Guid.NewGuid().ToString("N"));
 
     public NoticeCenterTests() => Directory.CreateDirectory(root);
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }

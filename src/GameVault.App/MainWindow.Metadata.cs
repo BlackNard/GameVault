@@ -120,7 +120,7 @@ public partial class MainWindow
 
     private async void WrongGameClicked(object sender, RoutedEventArgs e)
     {
-        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this) || bulkInfo is not null || autoInfoRunning) { ShowToast("GameVault is busy", "Wait for the current lookup to finish, then try again.", true); return; }
+        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this) || bulkInfo is not null || autoInfoRunning) { ShowToast("Geemo is busy", "Wait for the current lookup to finish, then try again.", true); return; }
         if (GameList.SelectedItem is not LibraryItemView { Game.Profile: { IsArchived: false } } item) return;
         var id = item.Game.Id;
         editorOpen = true;

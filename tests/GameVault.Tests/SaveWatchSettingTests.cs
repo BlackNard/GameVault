@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>The switch for watching saves while playing, and the words of the Saves tab (issue #111).</summary>
 public sealed class SaveWatchSettingTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault watch setting", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo watch setting", Guid.NewGuid().ToString("N"));
     private ApplicationPaths Paths => ApplicationPaths.FromRoot(root);
 
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } }

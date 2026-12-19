@@ -44,7 +44,7 @@ public static class AutoUpdateRules
     /// <summary>After this many failed installer starts the update is left alone and the player gets the release-page link instead of a loop.</summary>
     public const int MaxAttempts = 3;
 
-    /// <summary>While GameVault stays open (for example in the tray) it looks again this often.</summary>
+    /// <summary>While Geemo stays open (for example in the tray) it looks again this often.</summary>
     public static readonly TimeSpan RecheckInterval = TimeSpan.FromHours(6);
 
     /// <summary>
@@ -55,7 +55,7 @@ public static class AutoUpdateRules
         autoUpdate && canUpdateInPlace && !gameRunning && update.Installer is not null &&
         !(pending is not null && string.Equals(pending.Tag, update.Tag, StringComparison.Ordinal) && pending.Attempts < MaxAttempts);
 
-    /// <summary>A ready update is installed (when GameVault closes or starts) while automatic updates are on, it is newer than the running app and it has not failed too often.</summary>
+    /// <summary>A ready update is installed (when Geemo closes or starts) while automatic updates are on, it is newer than the running app and it has not failed too often.</summary>
     public static bool ShouldInstall(bool autoUpdate, PendingUpdate? pending, ReleaseVersion current) =>
         autoUpdate && pending is not null && pending.Attempts < MaxAttempts && IsNewer(pending, current);
 

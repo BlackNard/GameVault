@@ -2,9 +2,9 @@ Set-StrictMode -Version Latest
 
 # The pure parts of publishing (issue #107), kept apart so they are tested without touching GitHub.
 
-# The release's name: "GameVault <version>" unless another is asked for. It never says "Preview" or "Update" on its own (the owner's choice).
+# The release's name: "Geemo <version>" unless another is asked for. It never says "Preview" or "Update" on its own (the owner's choice).
 function Get-ReleaseTitle([string]$Version, [string]$Requested) {
-    $title = if ([string]::IsNullOrWhiteSpace($Requested)) { "GameVault $Version" } else { $Requested.Trim() }
+    $title = if ([string]::IsNullOrWhiteSpace($Requested)) { "Geemo $Version" } else { $Requested.Trim() }
     if ($title -match 'preview') { throw 'A release name must not contain the word "Preview".' }
     if ($title.Length -gt 100 -or $title -match '[\r\n]') { throw 'The release name must be one line of at most 100 characters.' }
     return $title
@@ -59,7 +59,7 @@ function Get-ReleaseBody($Notes, [string]$Version, [string]$Evidence) {
         $lines.Add('')
     }
     $lines.Add('## How to update')
-    $lines.Add("An installed GameVault updates itself: it downloads this release and installs it when you close the app. Otherwise download ``GameVault-Setup-$Version-win-x64.exe`` below and run it over your installation. Your games, saves, backups, notes and settings stay as they are.")
+    $lines.Add("An installed Geemo updates itself: it downloads this release and installs it when you close the app. Otherwise download ``GameVault-Setup-$Version-win-x64.exe`` below and run it over your installation. Your games, saves, backups, notes and settings stay as they are.")
     $lines.Add('')
     $lines.Add('The installer is unsigned, so Windows SmartScreen may warn about an unknown publisher.')
     $lines.Add('')

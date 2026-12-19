@@ -79,7 +79,7 @@ public sealed class FormView : UserControl
         catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException) { notice.Text = error.Message.Split(" (Parameter")[0]; }
         catch (Exception error) when (error is not OutOfMemoryException)
         {
-            // A fault in saving must never close GameVault: it is written to the log and shown in the form.
+            // A fault in saving must never close Geemo: it is written to the log and shown in the form.
             GameVault.Infrastructure.Diagnostics.AppLog.Error("A form could not be saved", error);
             notice.Text = "This could not be saved. " + error.Message;
         }

@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 
 public sealed class LibraryTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault library", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo library", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private readonly LibraryService service;

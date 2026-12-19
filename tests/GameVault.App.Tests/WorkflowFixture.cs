@@ -15,7 +15,7 @@ internal sealed record FixtureResult(Guid Session,int Sequence,Guid RequestId,bo
 internal sealed class WorkflowFixture:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Json=new(){PropertyNamingPolicy=JsonNamingPolicy.CamelCase};
-    public string Root{get;}=Path.Combine(Path.GetTempPath(),"GameVault workflow "+Guid.NewGuid().ToString("N"));
+    public string Root{get;}=Path.Combine(Path.GetTempPath(),"Geemo workflow "+Guid.NewGuid().ToString("N"));
     public string Installation=>Path.Combine(Root,"Resident Evil 2");
     public string Working=>Path.Combine(Root,"Working");
     public string Executable=>Path.Combine(Installation,"re2.exe");
@@ -115,7 +115,7 @@ internal sealed class WorkflowFixture:IAsyncDisposable
         if(Directory.Exists(Working))await File.WriteAllTextAsync(Path.Combine(Working,"exit.txt"),"cleanup");
         if(File.Exists(Executable))foreach(var candidate in processes.Find(Executable))using(var process=processes.Open(candidate.Identity))if(process is not null)await process.WaitForExitAsync(default).WaitAsync(TimeSpan.FromSeconds(16));
         var full=Path.GetFullPath(Root);var temporary=Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()));
-        if(!full.StartsWith(temporary+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!Path.GetFileName(full).StartsWith("GameVault workflow ",StringComparison.Ordinal))throw new IOException("Unsafe fixture cleanup target.");
+        if(!full.StartsWith(temporary+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!Path.GetFileName(full).StartsWith("Geemo workflow ",StringComparison.Ordinal))throw new IOException("Unsafe fixture cleanup target.");
         if(Directory.Exists(full))Directory.Delete(full,true);
     }
 }

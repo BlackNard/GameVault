@@ -17,7 +17,7 @@ public sealed class CaptureControls:UserControl
     private readonly StackPanel source=new();
     private readonly StackPanel nvidiaPanel=new(){Margin=new(0,0,0,12)};
     private readonly TextBlock nvidiaInfo=new(){TextWrapping=TextWrapping.Wrap,Margin=new(0,0,0,6)};
-    private readonly ComboBox recorderChoice=new(){Width=240,HorizontalAlignment=HorizontalAlignment.Left,Margin=new(0,0,0,6),ItemsSource=new[]{"Automatic (NVIDIA App if installed)","GameVault recorder","NVIDIA App"}}; // same order as CaptureSource
+    private readonly ComboBox recorderChoice=new(){Width=240,HorizontalAlignment=HorizontalAlignment.Left,Margin=new(0,0,0,6),ItemsSource=new[]{"Automatic (NVIDIA App if installed)","Geemo recorder","NVIDIA App"}}; // same order as CaptureSource
     private readonly Button importButton=new(){Content="Copy NVIDIA captures now",HorizontalAlignment=HorizontalAlignment.Left,Margin=new(0,0,0,4)};
     private bool settingRecorder,externalRecorder;
     public event EventHandler<CaptureCommand>? Command;
@@ -58,7 +58,7 @@ public sealed class CaptureControls:UserControl
             return (monitors.SelectedItem as MonitorChoice)?.Device??throw new InvalidOperationException("Choose a monitor, or turn off monitor capture to capture only the game window.");
         }
     }
-    /// <summary>Shows which recorder the selected game uses. When NVIDIA App records, GameVault's own buttons stay off.</summary>
+    /// <summary>Shows which recorder the selected game uses. When NVIDIA App records, Geemo's own buttons stay off.</summary>
     public void SetRecorder(CaptureSource choice,NvidiaAppInfo info,bool usesNvidia,bool editable)
     {
         settingRecorder=true;recorderChoice.SelectedIndex=(int)choice;settingRecorder=false;

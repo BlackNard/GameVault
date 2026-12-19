@@ -17,7 +17,7 @@ public sealed class SplashWindow : Window
 
     public SplashWindow(string theme, bool reduceMotion)
     {
-        Title = "GameVault";
+        Title = "Geemo";
         WindowStyle = WindowStyle.None;
         AllowsTransparency = true;
         Background = Brushes.Transparent;
@@ -29,7 +29,7 @@ public sealed class SplashWindow : Window
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         ThemePalette.Apply(this, theme);
         SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
-        AutomationProperties.SetName(this, "GameVault is starting");
+        AutomationProperties.SetName(this, "Geemo is starting");
 
         var frame = new Border { BorderThickness = new Thickness(1), Margin = new Thickness(8) };
         frame.SetResourceReference(Border.CornerRadiusProperty, "AppRadiusLarge");
@@ -45,7 +45,7 @@ public sealed class SplashWindow : Window
         if (moving) lift.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(0, -9, TimeSpan.FromMilliseconds(380)) { AutoReverse = true, RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever, EasingFunction = new System.Windows.Media.Animation.QuadraticEase() });
         status.Animate = () => moving;
         status.Say("Loading your library…");
-        var name = new TextBlock { Text = "GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0) }.AsTitle();
+        var name = new TextBlock { Text = "Geemo", FontSize = 28, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0) }.AsTitle();
         name.SetResourceReference(TextBlock.ForegroundProperty, "AppText");
         stack.Children.Add(name);
         stack.Children.Add(status);

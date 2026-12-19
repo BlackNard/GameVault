@@ -16,7 +16,7 @@ public sealed class SettingsCatalogTests
     [InlineData("tray", "Keep running in the tray")]
     [InlineData("THEME", "Color theme")]
     [InlineData("shortcut", "Capture shortcuts")]
-    [InlineData("zip library", "Back up GameVault data")]
+    [InlineData("zip library", "Back up Geemo data")]
     [InlineData("bug report", "Diagnostics package")]
     [InlineData("auto update", "Install updates automatically")]
     public void SearchFindsOptionsByTitleOrKeyword(string query, string expected) => Assert.Equal(expected, SettingsCatalog.Search(query)[0].Title);

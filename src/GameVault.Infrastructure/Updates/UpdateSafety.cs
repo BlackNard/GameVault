@@ -74,7 +74,8 @@ public static class UpdateSafety
     {
         try
         {
-            var archives = new DirectoryInfo(folder).EnumerateFiles("GameVault-data-*.zip").OrderByDescending(f => f.Name, StringComparer.Ordinal).ToArray();
+            var archives = new DirectoryInfo(folder).EnumerateFiles("*-data-*.zip").Where(f => f.Name.StartsWith("Geemo-data-", StringComparison.OrdinalIgnoreCase) || f.Name.StartsWith("GameVault-data-", StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(f => f.Name[f.Name.IndexOf("-data-", StringComparison.Ordinal)..], StringComparer.Ordinal).ToArray();
             foreach (var old in archives.Skip(keep).Where(f => f.Name != keepArchive))
             {
                 old.Delete();

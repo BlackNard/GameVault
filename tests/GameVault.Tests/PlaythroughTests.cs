@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>Playthroughs (ticket #95): each run of a game kept apart, ready for a later import.</summary>
 public sealed class PlaythroughTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault runs", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo runs", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private readonly LibraryService library;

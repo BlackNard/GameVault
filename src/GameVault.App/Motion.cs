@@ -9,7 +9,7 @@ using GameVault.Core;
 namespace GameVault.App;
 
 /// <summary>
-/// All of GameVault's transitions go through here (issue #55), so one switch turns them off. Mark an element with <c>local:Motion.Appear</c> and it eases
+/// All of Geemo's transitions go through here (issue #55), so one switch turns them off. Mark an element with <c>local:Motion.Appear</c> and it eases
 /// in whenever it becomes visible. Nothing waits for an animation: input works at once, and every property ends at its own value.
 /// </summary>
 public static class Motion

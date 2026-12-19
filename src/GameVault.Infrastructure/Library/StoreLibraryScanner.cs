@@ -15,7 +15,7 @@ public sealed record LibraryExecutable(Guid GameId, string ExecutablePath, bool 
 public sealed record StoreScanResult(InstalledStoreGame[] Games, string[] Warnings);
 
 /// <summary>
-/// Lists installed Steam and Epic games from the same local metadata GameVault already trusts for launching: Steam appmanifest_*.acf in every
+/// Lists installed Steam and Epic games from the same local metadata Geemo already trusts for launching: Steam appmanifest_*.acf in every
 /// library folder (libraryfolders.vdf) and Epic *.item manifests. Redistributables and tools are left out.
 /// </summary>
 public sealed class StoreLibraryScanner(string? steamRoot, string? epicManifestDirectory = null)

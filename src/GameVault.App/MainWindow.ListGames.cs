@@ -30,7 +30,7 @@ public partial class MainWindow
         listGames[entry] = new(store.ListGameCover(entry), info, false);
     }
 
-    /// <summary>Never looked up, or looked up before GameVault knew how to find as much as it does now.</summary>
+    /// <summary>Never looked up, or looked up before Geemo knew how to find as much as it does now.</summary>
     private static bool NeverLookedUp(GameMetadataDocument? info) =>
         info?.LastRefresh is null || (info.LookupVersion ?? 0) < GameVault.Infrastructure.Metadata.GameMetadataService.CurrentLookupVersion;
 

@@ -23,8 +23,8 @@ public sealed class RailTests
         var markup = new XElement(RailMarkup());
         markup.DescendantsAndSelf().Attributes().Where(a => a.Name.LocalName is "Click").Remove();
         // Local types need their assembly when the markup is read outside the app.
-        var xaml = markup.ToString().Replace("clr-namespace:GameVault.App\"", "clr-namespace:GameVault.App;assembly=GameVault\"");
-        var styles = (ResourceDictionary)Application.LoadComponent(new Uri("/GameVault;component/Styles.xaml", UriKind.Relative));
+        var xaml = markup.ToString().Replace("clr-namespace:GameVault.App\"", "clr-namespace:GameVault.App;assembly=Geemo\"");
+        var styles = (ResourceDictionary)Application.LoadComponent(new Uri("/Geemo;component/Styles.xaml", UriKind.Relative));
         foreach (var key in new[] { "RailButton", "RailIcon", "RailLabel" }) xaml = xaml.Replace("{StaticResource " + key + "}", "{DynamicResource " + key + "}");
         var rail = (Border)XamlReader.Parse(xaml);
         rail.Resources.MergedDictionaries.Add(styles);

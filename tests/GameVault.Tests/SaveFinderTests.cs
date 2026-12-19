@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>The search before play: a game's saves are found by its store number, publisher and name, and confident finds are selected (issue #111).</summary>
 public sealed class SaveFinderTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault finder", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo finder", Guid.NewGuid().ToString("N"));
     private readonly Guid id = Guid.NewGuid();
     private ApplicationPaths Paths => ApplicationPaths.FromRoot(Path.Combine(root, "app"));
     private AppDataStore Store => new(Paths);

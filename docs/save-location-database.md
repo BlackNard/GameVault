@@ -1,6 +1,6 @@
 # Save-location database (ticket #84)
 
-GameVault can use the community **Ludusavi manifest** as an extra source of candidate save folders.
+Geemo can use the community **Ludusavi manifest** as an extra source of candidate save folders.
 
 ## Licence finding
 
@@ -8,10 +8,10 @@ GameVault can use the community **Ludusavi manifest** as an extra source of cand
 - Its README says the data is compiled from **PCGamingWiki** (plus the Steam API for install folder names).
 - PCGamingWiki states that its content is available under **Creative Commons Attribution-NonCommercial-ShareAlike** (`PCGamingWiki:Copyrights`, checked 2026-11-21).
 
-Because the data carries a NonCommercial / ShareAlike licence and GameVault has no selected licence, **the manifest is not bundled or committed**. This is a licence question for the owner, not something to assume. Instead:
+Because the data carries a NonCommercial / ShareAlike licence and Geemo has no selected licence, **the manifest is not bundled or committed**. This is a licence question for the owner, not something to assume. Instead:
 
 - the owner presses *Download the save-location database* in Settings;
-- GameVault downloads `manifest.yaml` from `raw.githubusercontent.com` into `Cache/` (git-ignored, not part of a GameVault data backup, not part of any installer);
+- Geemo downloads `manifest.yaml` from `raw.githubusercontent.com` into `Cache/` (git-ignored, not part of a Geemo data backup, not part of any installer);
 - afterwards it works fully offline from that copy; there is no automatic update and no background request;
 - nothing about the user or their games is sent (a plain GET, optionally with an ETag).
 

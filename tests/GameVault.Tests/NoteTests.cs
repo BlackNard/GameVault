@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class NoteTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault notes", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo notes", Guid.NewGuid().ToString("N"));
     private readonly AppDataStore store;
     private readonly GameProfile profile = new(1, Guid.NewGuid(), "Test game", @"D:\Games\Test\game.exe", @"D:\Games\Test", [], GameStatus.Playing, 20, false, false);
     private readonly PlaySession session = new(Guid.NewGuid(), DateTimeOffset.UtcNow.AddHours(-1), DateTimeOffset.UtcNow, 3029);

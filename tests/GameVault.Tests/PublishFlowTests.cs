@@ -9,7 +9,7 @@ namespace GameVault.Tests;
 /// </summary>
 public sealed class PublishFlowTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault publish", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo publish", Guid.NewGuid().ToString("N"));
 
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
 
@@ -96,8 +96,8 @@ public sealed class PublishFlowTests : IDisposable
     public void GreenChecksArePublishedAsAPrereleaseThatIsNotLatest()
     {
         var log = Publish("success,success");
-        Assert.Equal(["start checks", "draft", "start smoke", "publish name=GameVault N prerelease=True latest=false", "left 0 draft"],
-            log.Select(l => System.Text.RegularExpressions.Regex.Replace(l, @"GameVault \d+(\.\d+)+", "GameVault N")));
+        Assert.Equal(["start checks", "draft", "start smoke", "publish name=Geemo N prerelease=True latest=false", "left 0 draft"],
+            log.Select(l => System.Text.RegularExpressions.Regex.Replace(l, @"Geemo \d+(\.\d+)+", "Geemo N")));
     }
 
     [Fact]

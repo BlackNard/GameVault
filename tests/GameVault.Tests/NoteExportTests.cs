@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class NoteExportTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault exports", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo exports", Guid.NewGuid().ToString("N"));
     private ApplicationPaths Source => ApplicationPaths.FromRoot(Path.Combine(root, "app"));
     private static NoteExportEntry Entry(string name = "Test / game", Guid? id = null) => new(name,
         new(1, Guid.NewGuid(), id ?? Guid.NewGuid(), "# My title", "مرحبا\n\nCafé 🎮\n<script>text</script>", DateTimeOffset.Parse("2026-11-12T10:00:00Z"), DateTimeOffset.Parse("2026-11-12T11:00:00Z")),

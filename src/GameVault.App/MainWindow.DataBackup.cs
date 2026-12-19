@@ -6,12 +6,12 @@ using GameVault.Infrastructure.Storage;
 
 namespace GameVault.App;
 
-// One-step backup and restore of GameVault's own data (ticket #89).
+// One-step backup and restore of Geemo's own data (ticket #89).
 public partial class MainWindow
 {
     private bool DataBackupBlocked()
     {
-        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this)) { ShowToast("GameVault is busy", "Finish what you are doing first, then try again.", true); return true; }
+        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this)) { ShowToast("Geemo is busy", "Finish what you are doing first, then try again.", true); return true; }
         if (launches.GetActiveStates().Length > 0 || items.Any(i => backups.IsWorking(i.Game.Id)))
         {
             ShowToast("Games or backups are still running", "Close running games and wait for game backups to finish first.", true);
@@ -35,8 +35,8 @@ public partial class MainWindow
         try
         {
             var estimate = await Task.Run(() => DataArchive.Estimate(paths, bulky));
-            if (await InlinePrompts.ShowAsync(this, $"This will back up {estimate.FileCount} file(s), about {Size(estimate.Bytes)} before compression{(bulky ? "" : ", without game backups and recorded media")}.\n\nNext you choose the folder to save the zip in.", "Back up GameVault data", MessageBoxButton.OKCancel, MessageBoxResult.OK) != MessageBoxResult.OK) return;
-            var folder = NativePickers.Folder(this, "Choose where to save the GameVault data backup");
+            if (await InlinePrompts.ShowAsync(this, $"This will back up {estimate.FileCount} file(s), about {Size(estimate.Bytes)} before compression{(bulky ? "" : ", without game backups and recorded media")}.\n\nNext you choose the folder to save the zip in.", "Back up Geemo data", MessageBoxButton.OKCancel, MessageBoxResult.OK) != MessageBoxResult.OK) return;
+            var folder = NativePickers.Folder(this, "Choose where to save the Geemo data backup");
             if (folder is null) return;
             var version = typeof(MainWindow).Assembly.GetName().Version?.ToString() ?? "unknown";
             var zip = await Task.Run(() => DataArchive.CreateAsync(paths, folder, bulky, version));
@@ -52,7 +52,7 @@ public partial class MainWindow
     private async void RestoreDataClicked(object sender, RoutedEventArgs e)
     {
         if (DataBackupBlocked()) return;
-        var file = NativePickers.File(this, "Choose a GameVault data backup", "GameVault data backup (*.zip)|*.zip");
+        var file = NativePickers.File(this, "Choose a Geemo data backup", "Geemo data backup (*.zip)|*.zip");
         if (file is null) return;
         busy = true; UpdateButtons();
         try
@@ -66,8 +66,8 @@ public partial class MainWindow
             }
             var created = info.Manifest.CreatedAt.ToLocalTime().ToString("d MMM yyyy HH:mm");
             var message = $"This backup was made on {created} and holds {info.Manifest.Files.Length} file(s){(info.Manifest.IncludesBulky ? "" : ", without game backups and recorded media")}.\n\n" +
-                "Restoring REPLACES your whole library with it. Your current Data and Profiles folders are not deleted: they are moved into a \"Replaced-…\" folder next to GameVault.exe, including their game backups and recordings.\n\nGameVault will close when the restore is finished. Open it again afterwards.\n\nRestore now?";
-            if (await InlinePrompts.ShowAsync(this, message, "Restore GameVault data?", MessageBoxButton.YesNo, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+                "Restoring REPLACES your whole library with it. Your current Data and Profiles folders are not deleted: they are moved into a \"Replaced-…\" folder next to Geemo.exe, including their game backups and recordings.\n\nGameVault will close when the restore is finished. Open it again afterwards.\n\nRestore now?";
+            if (await InlinePrompts.ShowAsync(this, message, "Restore Geemo data?", MessageBoxButton.YesNo, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             var result = await Task.Run(() => DataArchive.RestoreAsync(paths, file));
             await InlinePrompts.ShowAsync(this, $"Restored {result.FileCount} file(s). The previous library was kept in:\n{result.ReplacedFolder}\n\nGameVault will close now. Open it again to use the restored library.", "Restore finished", MessageBoxButton.OK, MessageBoxResult.OK);
             EndOperation();

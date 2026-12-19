@@ -2,7 +2,7 @@
 param()
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
-$root=Join-Path ([IO.Path]::GetTempPath()) ('GameVault capture packaging tests '+[guid]::NewGuid().ToString('N'))
+$root=Join-Path ([IO.Path]::GetTempPath()) ('Geemo capture packaging tests '+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $root|Out-Null
 $count=0
 function Reject([scriptblock]$Action,[string]$Pattern){$message=$null;try{& $Action|Out-Null}catch{$message=$_.Exception.Message};if(-not $message -or $message -notmatch $Pattern){throw "Expected rejection '$Pattern', got '$message'"};$script:count++}
@@ -51,5 +51,5 @@ try {
     Write-Host "Capture prerequisite packaging checks passed: $count"
 } finally {
     $full=[IO.Path]::GetFullPath($root);$temporary=[IO.Path]::GetFullPath([IO.Path]::GetTempPath())
-    if($full.StartsWith($temporary,[StringComparison]::OrdinalIgnoreCase) -and (Split-Path $full -Leaf) -like 'GameVault capture packaging tests *'){Remove-Item -LiteralPath $full -Recurse -Force}
+    if($full.StartsWith($temporary,[StringComparison]::OrdinalIgnoreCase) -and (Split-Path $full -Leaf) -like 'Geemo capture packaging tests *'){Remove-Item -LiteralPath $full -Recurse -Force}
 }

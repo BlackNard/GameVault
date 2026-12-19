@@ -1,6 +1,6 @@
 namespace GameVault.Core;
 
-/// <summary>What GameVault knows about the video half of a running recording.</summary>
+/// <summary>What Geemo knows about the video half of a running recording.</summary>
 public sealed record VideoHealth(bool Monitoring, bool Stalled, TimeSpan CurrentStall, int Episodes, TimeSpan TotalStalled)
 {
  /// <summary>Nothing known (the recorder cannot report frames, or no frame has arrived yet): never raises an alarm.</summary>

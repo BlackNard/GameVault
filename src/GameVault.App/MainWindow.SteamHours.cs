@@ -56,7 +56,7 @@ public partial class MainWindow
             SteamUnlinkButton.Visibility = state.Link is not null ? Visibility.Visible : Visibility.Collapsed;
             SteamFindButton.Visibility = state.Link is null && state.Message is null && steamOffer is null ? Visibility.Visible : Visibility.Collapsed;
             if (steamOffer is null)
-                SteamStatus.Text = state.Message ?? (state.Link is { } link ? $"Linked to “{link.SteamName}” on Steam. Steam's hours are read again when GameVault starts." : "Add the hours Steam recorded for this game.");
+                SteamStatus.Text = state.Message ?? (state.Link is { } link ? $"Linked to “{link.SteamName}” on Steam. Steam's hours are read again when Geemo starts." : "Add the hours Steam recorded for this game.");
             SteamSection.Header = state.Link is not null && !state.Active ? "Steam hours · needs attention" : "Steam hours";
             ApplySteamTotal();
         }
@@ -80,7 +80,7 @@ public partial class MainWindow
             return;
         }
         DetailTime.Text = LibraryItemView.FormatSeconds(totals.TotalSeconds);
-        HeroPlaytimeDetail.Text = $"GameVault {SteamTime(totals.GameVaultSeconds)} · Steam {SteamTime(totals.SteamSeconds)}";
+        HeroPlaytimeDetail.Text = $"Geemo {SteamTime(totals.GameVaultSeconds)} · Steam {SteamTime(totals.SteamSeconds)}";
         HeroPlaytimeDetail.Visibility = Visibility.Visible;
     }
 

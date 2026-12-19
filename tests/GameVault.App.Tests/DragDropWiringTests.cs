@@ -44,7 +44,7 @@ public sealed class DragDropWiringTests
     {
         var type = Type.GetTypeFromProgID("WScript.Shell");
         if (type is null) return;                                         // not a normal Windows shell: nothing to check
-        var folder = Path.Combine(Path.GetTempPath(), "GameVault shortcut", Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(Path.GetTempPath(), "Geemo shortcut", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         try
         {

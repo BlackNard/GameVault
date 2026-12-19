@@ -9,7 +9,7 @@ using GameVault.Core;
 
 namespace GameVault.App;
 
-/// <summary>A large screenshot preview inside GameVault with previous and next (issue #60). Left and Right move, Escape closes.</summary>
+/// <summary>A large screenshot preview inside Geemo with previous and next (issue #60). Left and Right move, Escape closes.</summary>
 public sealed class CapturePreviewView : UserControl
 {
     private readonly IReadOnlyList<CaptureMedia> media;

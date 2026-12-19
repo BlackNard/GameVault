@@ -38,7 +38,7 @@ public sealed class ThemePickerView : UserControl
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
         var title = new TextBlock { Text = "Themes", FontSize = 26, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) }.AsTitle();
-        SettingHelp.SetText(title, "Each preview is drawn with that theme's own colours. Choose Use this theme and the whole app changes at once; GameVault remembers it next time.");
+        SettingHelp.SetText(title, "Each preview is drawn with that theme's own colours. Choose Use this theme and the whole app changes at once; Geemo remembers it next time.");
         header.Children.Add(title);
         status.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
         header.Children.Add(status);

@@ -20,7 +20,7 @@ public sealed class PoliteHttp : IDisposable
     {
         ServiceName = serviceName;
         client = new HttpClient(handler ?? new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, UseProxy = true }) { Timeout = timeout ?? TimeSpan.FromSeconds(10) };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("GameVault", "1"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Geemo", "1"));
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("(desktop game library)"));
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         this.minimumGap = minimumGap ?? TimeSpan.FromMilliseconds(800);
@@ -39,7 +39,7 @@ public sealed class PoliteHttp : IDisposable
             using var message = new HttpRequestMessage(HttpMethod.Get, url);
             if (accept is not null) { message.Headers.Accept.Clear(); message.Headers.Accept.ParseAdd(accept); }
             using var response = await client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
-            if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new IOException($"{ServiceName} asked GameVault to slow down. Try again later.");
+            if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new IOException($"{ServiceName} asked Geemo to slow down. Try again later.");
             if (response.StatusCode == HttpStatusCode.NotFound) throw new FileNotFoundException($"{ServiceName} does not know this game.");
             if ((int)response.StatusCode is >= 300 and < 400) throw new IOException($"{ServiceName} redirected the request, so it was not followed.");
             if (!response.IsSuccessStatusCode) throw new IOException($"{ServiceName} answered with status {(int)response.StatusCode}.");

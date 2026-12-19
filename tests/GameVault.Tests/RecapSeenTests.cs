@@ -4,7 +4,7 @@ namespace GameVault.Tests;
 
 public sealed class RecapSeenTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault recap seen", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo recap seen", Guid.NewGuid().ToString("N"));
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } }
 
     [Fact]

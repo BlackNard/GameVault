@@ -7,7 +7,7 @@ public sealed class ApplicationPathsTests
     [Fact]
     public void PathsStayUnderTheExplicitApplicationRoot()
     {
-        var root = Path.Combine(Path.GetTempPath(), "GameVault fixture with spaces");
+        var root = Path.Combine(Path.GetTempPath(), "Geemo fixture with spaces");
         var paths = ApplicationPaths.FromRoot(root + Path.DirectorySeparatorChar);
 
         Assert.Equal(Path.GetFullPath(root), paths.Root);
@@ -29,7 +29,7 @@ public sealed class ApplicationPathsTests
     [Fact]
     public void NormalizesAbsoluteParentSegments()
     {
-        var root = Path.Combine(Path.GetTempPath(), "GameVault", "..", "GameVault portable");
+        var root = Path.Combine(Path.GetTempPath(), "Geemo", "..", "Geemo portable");
         Assert.Equal(Path.GetFullPath(root), ApplicationPaths.FromRoot(root).Root);
     }
 }

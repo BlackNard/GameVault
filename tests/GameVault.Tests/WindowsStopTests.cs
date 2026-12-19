@@ -8,7 +8,7 @@ namespace GameVault.Tests;
 [SupportedOSPlatform("windows")]
 public sealed class WindowsStopTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault stop windows", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo stop windows", Guid.NewGuid().ToString("N"));
     private readonly List<IGameProcess> started = [];
     private readonly WindowsGameProcessSystem system = new();
 

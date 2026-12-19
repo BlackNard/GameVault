@@ -16,7 +16,7 @@ public sealed record SaveDatabaseStatus(bool Available, int Games, DateTimeOffse
 
 /// <summary>
 /// The Ludusavi manifest (MIT) as a source of candidate save folders (ticket #84). The manifest is compiled from PCGamingWiki, whose text is
-/// CC BY-NC-SA, so GameVault does not bundle it: the owner downloads it on request into Cache/ and it works offline from that copy.
+/// CC BY-NC-SA, so Geemo does not bundle it: the owner downloads it on request into Cache/ and it works offline from that copy.
 /// </summary>
 public sealed class SaveLocationDatabase : ISaveLocationSource
 {
@@ -99,7 +99,7 @@ public sealed class SaveLocationDatabase : ISaveLocationSource
     public async Task<SaveDatabaseStatus> DownloadAsync(HttpMessageHandler? handler, CancellationToken cancellationToken)
     {
         using var client = new HttpClient(handler ?? new SocketsHttpHandler { AllowAutoRedirect = true, MaxAutomaticRedirections = 3, UseCookies = false }) { Timeout = TimeSpan.FromMinutes(3) };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("GameVault", "1"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Geemo", "1"));
         var previous = ReadMeta();
         using var request = new HttpRequestMessage(HttpMethod.Get, ManifestUrl);
         if (previous?.ETag is { Length: > 0 } etag && File.Exists(manifestFile) && EntityTagHeaderValue.TryParse(etag, out var tag)) request.Headers.IfNoneMatch.Add(tag);

@@ -122,7 +122,7 @@ public sealed partial class StatisticsView : UserControl
         var any = games.Any(g => g.SessionDates.Length > 0 || g.UndatedSeconds > 0);
         empty.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
         emptyGeemo.Visibility = empty.Visibility;
-        empty.Text = "Nothing recorded yet. Play a game from GameVault and it appears here.";
+        empty.Text = "Nothing recorded yet. Play a game from Geemo and it appears here.";
         body.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
         var years = YearRecap.Years(games, today);
         recapButton.Visibility = years.Length > 0 ? Visibility.Visible : Visibility.Collapsed;

@@ -8,7 +8,7 @@ namespace GameVault.Tests;
 
 public sealed class MediaFolderTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault media folders", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo media folders", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly LibraryService library;
     private readonly CaptureMediaStore store;

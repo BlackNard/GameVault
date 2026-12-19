@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 /// <summary>What a game's own folder says about where it may save (issue #111).</summary>
 public sealed class GameSaveIdentityTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault identity", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo identity", Guid.NewGuid().ToString("N"));
     private string Install => Path.Combine(root, "Frostpunk");
 
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } }
