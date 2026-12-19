@@ -95,6 +95,7 @@ public partial class MainWindow : Window
         InitializeRedesign();
         InitializeCaptureFeatures();
         InitializeShell();
+        InitializeSounds();
     }
 
     private async void LoadLibrary(object sender, RoutedEventArgs e)
@@ -289,6 +290,7 @@ public partial class MainWindow : Window
     private async void ApplyLaunchState(LaunchState state)
     {
         if (stoppingObservation) return;
+        SoundForLaunch(state.GameId, state.Phase);
         try
         {
             if (state.Phase == LaunchPhase.Running)
@@ -545,7 +547,7 @@ public partial class MainWindow : Window
     private void BackupChanged(object? sender,BackupResult result)
     {
         if(Dispatcher.HasShutdownStarted)return;
-        _=Dispatcher.InvokeAsync(()=>{if(stoppingObservation)return;RecordBackupAlert(result);ShowContinueSaves(result);if(backupsView is not null&&backupsView.GameId==result.GameId&&result.Phase!=BackupPhase.Working)_=backupsView.RefreshAsync();if(OverviewVisible&&overviewKind==NavKind.Backups&&result.Phase!=BackupPhase.Working)_=RefreshOverviewAsync();if(GameList.SelectedItem is LibraryItemView item&&item.Game.Id==result.GameId){backupViewRevision++;ApplyBackupSummary(result);}UpdateButtons();});
+        _=Dispatcher.InvokeAsync(()=>{if(stoppingObservation)return;SoundForBackup(result.Phase);RecordBackupAlert(result);ShowContinueSaves(result);if(backupsView is not null&&backupsView.GameId==result.GameId&&result.Phase!=BackupPhase.Working)_=backupsView.RefreshAsync();if(OverviewVisible&&overviewKind==NavKind.Backups&&result.Phase!=BackupPhase.Working)_=RefreshOverviewAsync();if(GameList.SelectedItem is LibraryItemView item&&item.Game.Id==result.GameId){backupViewRevision++;ApplyBackupSummary(result);}UpdateButtons();});
     }
     private void ApplyBackupSummary(BackupResult result)
     {

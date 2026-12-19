@@ -46,6 +46,7 @@ public partial class MainWindow
     {
         if (isError) GameVault.Infrastructure.Diagnostics.AppLog.Warn(title + (detail is null ? "" : ": " + detail));
         toastQueue.Add(title, detail, isError, actionLabel, action);
+        SoundPlayback.App.Play(isError ? GeemoSound.Problem : GeemoSound.Notice);
     }
 
     private static readonly string[] PageLabels = ["Sessions & notes · ", "Save sources · ", "Backups · "];
@@ -56,6 +57,7 @@ public partial class MainWindow
         if (string.IsNullOrWhiteSpace(text) || PageLabels.Any(label => text.StartsWith(label, StringComparison.Ordinal))) return;
         var (title, detail) = ToastText.Split(text);
         toastQueue.Add(title, detail, ToastText.LooksLikeProblem(text));
+        SoundPlayback.App.Play(ToastText.LooksLikeProblem(text) ? GeemoSound.Problem : GeemoSound.Notice);
     }
 
     private void SyncToasts()

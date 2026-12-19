@@ -29,6 +29,7 @@ public partial class MainWindow
             try
             {
                 var view = new RecapView(settings.Theme, slides, CoverOf);
+                SoundPlayback.App.Play(GameVault.Core.GeemoSound.Recap);
                 await ShowInlineEditorAsync(view, h => view.Completed += h, h => view.Completed -= h);
             }
             finally { editorOpen = false; CompleteInlineEditor(); UpdateButtons(); ContinueDeferredQuit(); }
