@@ -192,6 +192,7 @@ public partial class MainWindow : Window
             HeroRating.Value = item.Game.Rating;
             HeroRating.IsEnabled = !item.Game.IsReadOnly && !profile.IsArchived;
             SessionElapsed.Text = item.SessionTime;
+            LastPlayedFact.Text = launches.GetState(profile.Id).Phase == LaunchPhase.Running ? "Playing now" : item.LastPlayedText;
             SessionWarning.Text = item.SessionWarning ?? "";
             DetailExecutable.Text = profile.ExecutablePath;
             DetailWorking.Text = profile.WorkingDirectory;
@@ -199,7 +200,7 @@ public partial class MainWindow : Window
             {
                 summarizedGame=item.Game;
                 DetailSaves.Text="Checking save sources…";_=RefreshSourceSummary(profile.Id);
-                BackupNotice.Text="Checking backup history…";LastBackup.Text="";AttentionCard.Visibility=Visibility.Collapsed;_=RefreshBackupSummary(profile.Id);
+                BackupNotice.Text="Checking backup history…";LastBackup.Text="";SavesFact.Text="Checking…";AttentionCard.Visibility=Visibility.Collapsed;_=RefreshBackupSummary(profile.Id);
             }
             ArchiveButton.Content = profile.IsArchived ? "Restore to library" : "Remove from library";
             var launch = launches.GetState(profile.Id);
@@ -212,6 +213,7 @@ public partial class MainWindow : Window
         _ = RefreshSteamAsync(item);
         RefreshGameStats(item);
         _ = RefreshPlaythroughsAsync(item);
+        _ = RefreshRecentSessionsAsync(item);
         UpdateButtons();
         _=RefreshBackupDestinationsAsync();
         if(gameSection=="Media"&&!libraryVisible)_=RefreshCaptureMediaAsync();
@@ -545,6 +547,7 @@ public partial class MainWindow : Window
     private void ApplyBackupSummary(BackupResult result)
     {
         BackupNotice.Text=result.Message;
+        ShowSavesFact(result);
         // The overview only speaks up when there is something to do.
         var attention=result.Phase is BackupPhase.Blocked or BackupPhase.Failed;
         AttentionCard.Visibility=attention?Visibility.Visible:Visibility.Collapsed;
