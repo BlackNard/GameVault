@@ -45,6 +45,17 @@ public sealed class GeemoFontTests
             font => Assert.Contains(font, installed));
     });
 
+    [Theory]
+    [InlineData(ThemeFonts.Pixel, "Pixelify")]
+    [InlineData(ThemeFonts.Round, "Nunito")]
+    public void TheBundledFontIsReallyUsedNotItsFallback(string font, string name) => Sta(() =>
+    {
+        Styles();
+        var face = AppFonts.Family(font).GetTypefaces().First(t => t.Weight == FontWeights.Normal && t.Style == FontStyles.Normal);
+        Assert.True(face.TryGetGlyphTypeface(out var glyphs));
+        Assert.Contains(name, string.Join(' ', glyphs.Win32FamilyNames.Values));
+    });
+
     [Fact]
     public void APlainPartGetsTheRoundFontAndTheRestKeepTheThemes() => Sta(() =>
     {

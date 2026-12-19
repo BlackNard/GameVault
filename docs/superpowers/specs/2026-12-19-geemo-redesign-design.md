@@ -78,10 +78,10 @@ The owner found stages 1 to 4 too close to a theme swap and picked this style fr
 - **Geemo's screen:** wherever Geemo says something (library greeting, game page, notices, empty states, welcome, tips), the words sit on a dark screen in amber pixel letters beside the mascot. It keeps its own colours in every theme (screen `#1C1529`, amber `#E9C078`), so it reads in light themes too. Very faint screen lines, only inside it.
 - **Typing:** about 18 ms a letter; a click shows the whole line; off with Reduce motion. Screen readers get the whole line at once. The space for the line is reserved, so nothing moves while it types.
 - **Geemo moves:** a short hop when something succeeds, and an eye blink every few seconds (the one exception to "nothing animates while idle"; off with Reduce motion and while a game runs).
-- **Type:** Pixelify Sans for Geemo's lines and page and game titles; Nunito for body text, buttons and labels. Both are SIL OFL and free. WPF draws only the default weight of a variable font, so static weight files from the fonts' own repositories are used, with their licences in the third-party notices. Missing characters fall back to Segoe UI. Downloading them needs the owner's permission.
+- **Type (changed after the owner's first try):** each theme has its own font, used by the whole app. Only Retro night and Arcade use pixel letters (Pixelify Sans); Cosy cream uses Nunito; the other themes use a font that comes with Windows (nothing bundled or downloaded). Four switches give titles, buttons and menus, text, and Geemo's screen the plain round font (Nunito) instead. Pixelify Sans and Nunito are SIL OFL, shipped as static weights with their licences. Missing characters fall back to Segoe UI.
 - **Buttons:** 2 px border, a 3 px hard shadow, and they press down on click; amber border on hover; the main action is coral. Corners still come from the theme; Retro night's become small (6 to 8).
-- **Easy on the eyes:** pixel letters never for body text or anything longer than two lines, never below 16 px; no pure black or pure white behind text; no flashing cursor.
-- **My call, to confirm:** a **Pixel font** setting (on by default) swaps the pixel letters for Nunito.
+- **Easy on the eyes:** no pure black or pure white behind text; no flashing cursor; the text switch turns pixel letters off for small text.
+- **Startup window:** the chosen theme and its font, Geemo hopping while it loads and the status typed on his screen; still with Reduce motion.
 
 ## Tips
 
