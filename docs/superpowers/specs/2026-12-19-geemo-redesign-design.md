@@ -1,6 +1,6 @@
 # Geemo: new name, new look and new layout
 
-Date: 2026-12-19. Status: waiting for the owner's approval. Nothing here is built.
+Date: 2026-12-19. Status: approved; stages 1 to 4 built. **Talking screen and tips** were added later the same day and await the owner's approval.
 
 ## Intent
 
@@ -40,7 +40,7 @@ GameVault has grown from keeping saves into a launcher for PC players' offline g
 - **Mascot states:** idle, hello, cheeky, playing (gamepad), resting (asleep, joystick down, no play for 7 days), working (holding a save disk), problem and party (year recap). The joystick tilts with the mood. A state change is a short cross-fade; otherwise it is still.
 - **Where it appears:** top of the side rail, startup window, empty states, welcome, What's new, year recap, notifications about saves. Never over a game.
 - **Words:** short, friendly, plain. Warnings stay literal.
-- **Type:** a rounded free font for headings, Segoe UI for body text, a free pixel font only for small accents in Arcade. Each font's licence is checked (SIL OFL expected) and listed in the third-party notices before it is added.
+- **Type:** see **Talking screen** below.
 
 ## Geemo as a character
 
@@ -65,13 +65,40 @@ Owner's requirement: Geemo is part of almost every interaction, so using the app
 
 **Motion.** Buttons, tabs and menus get a small press or pop in Geemo's style, through `Motion`, so Reduce motion turns it off.
 
+## Talking screen (the chosen style)
+
+The owner found stages 1 to 4 too close to a theme swap and picked this style from three clickable mockups, asking that it not tire the eyes.
+
+| Approach | Trade-off |
+|---|---|
+| A. Toy console: round font, chunky buttons | Warm and easy to read, least retro |
+| **B. Talking screen (chosen):** Geemo speaks on a small retro screen | Most character; needs care so it stays restful |
+| C. Arcade cabinet: neon, pixel everything | Loudest; competes with game covers |
+
+- **Geemo's screen:** wherever Geemo says something (library greeting, game page, notices, empty states, welcome, tips), the words sit on a dark screen in amber pixel letters beside the mascot. It keeps its own colours in every theme (screen `#1C1529`, amber `#E9C078`), so it reads in light themes too. Very faint screen lines, only inside it.
+- **Typing:** about 18 ms a letter; a click shows the whole line; off with Reduce motion. Screen readers get the whole line at once. The space for the line is reserved, so nothing moves while it types.
+- **Geemo moves:** a short hop when something succeeds, and an eye blink every few seconds (the one exception to "nothing animates while idle"; off with Reduce motion and while a game runs).
+- **Type:** Pixelify Sans for Geemo's lines and page and game titles; Nunito for body text, buttons and labels. Both are SIL OFL and free. WPF draws only the default weight of a variable font, so static weight files from the fonts' own repositories are used, with their licences in the third-party notices. Missing characters fall back to Segoe UI. Downloading them needs the owner's permission.
+- **Buttons:** 2 px border, a 3 px hard shadow, and they press down on click; amber border on hover; the main action is coral. Corners still come from the theme; Retro night's become small (6 to 8).
+- **Easy on the eyes:** pixel letters never for body text or anything longer than two lines, never below 16 px; no pure black or pure white behind text; no flashing cursor.
+- **My call, to confirm:** a **Pixel font** setting (on by default) swaps the pixel letters for Nunito.
+
+## Tips
+
+Owner's requirement: Geemo points out settings, for example how to turn off click sounds.
+
+- A tip is a line on Geemo's screen with **Show me** (opens Settings at that option) and **Got it**. It sits at the bottom left beside the side bar, covers no button the player needs, and stays until closed.
+- At most one tip per start, each tip once, never while a game runs, never during a warning, error or dialog. **Geemo tips** in Settings turns them off; the first tip says so.
+- First tips: click sounds (shown after the first few clicks: "Clicks getting on your nerves? You can switch them off."), Geemo's volume, themes, Reduce motion, the Pixel font, automatic save backups, capture shortcuts. A tip is only written for an option that exists, and each names a `SettingsCatalog` entry, which a test checks.
+- Words and the choice of the next tip live in `Core`; seen tips are kept in a new document, `Data/tips.json`.
+
 ## Looks
 
 A theme supplies colours and, new, a shape (corner size) and accent type. Everything else is shared.
 
 - **Retro night (default):** background `#241C33`, rail `#1B1528`, surface `#3B2F4F`, cream `#F2E3C6`, coral `#FF8A70`, amber `#FFD36E`; soft corners.
 - **Cosy cream:** light paper `#F8EFDC`, terracotta `#D9664F`, sage `#6F9C8A`, brown text `#3B2A20`; soft corners.
-- **Arcade:** navy `#0F1730`, mint `#5CF2C4`, pink `#FF5D8F`, yellow `#FFC93C`; square corners, pixel accents.
+- **Arcade:** navy `#0F1730`, mint `#5CF2C4`, pink `#FF5D8F`, yellow `#FFC93C`; square corners.
 - **The 15 existing themes:** same colours, Geemo shapes, type and mascot.
 
 All 18 pass the existing text-contrast test. The theme picker stays.
@@ -106,12 +133,13 @@ Installed copies (0.1.x) accept an update only as `GameVault-Setup-<version>-win
 2. Shell: rail, title bar, startup window.
 3. Library.
 4. Game page.
-5. Remaining screens and dialogs.
-6. Mascot states.
-7. Geemo's voice: messages, notices, dialogs and empty states.
-8. Sounds, sound settings and press effects.
-9. Rename and handover.
-10. Whole-app check, then merge to `main` and release as **0.2.0**.
+5. Talking screen style: fonts, buttons and Geemo's screen, applied to everything built so far.
+6. Sounds and sound settings.
+7. Geemo's voice and tips.
+8. Mascot states and movement.
+9. Remaining screens and dialogs, in the finished style.
+10. Rename and handover.
+11. Whole-app check, then merge to `main` and release as **0.2.0**.
 
 ## Testing
 
