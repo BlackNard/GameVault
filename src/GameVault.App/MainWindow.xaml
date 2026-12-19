@@ -64,6 +64,7 @@
     <Grid x:Name="LibraryPanel" AllowDrop="True" SizeChanged="LibrarySizeChanged" local:Motion.Appear="Page" PreviewDragEnter="LibraryDragOver" PreviewDragOver="LibraryDragOver" PreviewDragLeave="LibraryDragLeave" PreviewDrop="LibraryDropped"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
      <Grid Margin="0,0,0,20"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="1000*" MaxWidth="324"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <StackPanel><TextBlock FontFamily="{DynamicResource AppTitleFont}" Text="Library" FontSize="30" FontWeight="SemiBold"/><TextBlock x:Name="LibrarySummary" Text="Loading your games…" Foreground="{DynamicResource AppMuted}" Margin="0,4,0,0"/></StackPanel>
+      <local:GeemoScreen x:Name="LibraryGeemo" Grid.Column="1" Margin="32,0,0,0" MaxWidth="400" HorizontalAlignment="Left" VerticalAlignment="Center"/>
       <Grid Grid.Column="2" Margin="24,0,0,0" VerticalAlignment="Center"><TextBox x:Name="Search" Height="40" Padding="38,0,12,0" VerticalContentAlignment="Center" TextChanged="FilterChanged" AutomationProperties.Name="Search games" ToolTip="Search your library by game name (press / to jump here)"/>
         <Path Width="14" Height="14" Margin="14,0,0,0" HorizontalAlignment="Left" Stroke="{DynamicResource AppMuted}" StrokeThickness="1.5" Fill="{x:Null}" IsHitTestVisible="False" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 6 1 A 5 5 0 1 0 6 11 A 5 5 0 1 0 6 1 M 10 10 L 13.5 13.5"/>
         <TextBlock Text="Search games" Margin="38,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource AppMuted}" IsHitTestVisible="False"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=Search}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock></Grid>
@@ -140,11 +141,12 @@
     <Grid x:Name="GamePage" local:Motion.Appear="Page" Visibility="Collapsed"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
      <StackPanel>
       <local:RoundedBorder CornerRadius="{DynamicResource AppRadiusLarge}" BorderBrush="{DynamicResource AppLine}" BorderThickness="1" Background="{DynamicResource AppSurface}">
-       <Grid Height="250">
+       <Grid Height="250" SizeChanged="GameBannerSizeChanged">
         <Image x:Name="GameHeroBanner" Stretch="UniformToFill" Opacity="0.7" VerticalAlignment="Center" Visibility="Collapsed"/>
         <Image x:Name="GameHeroBackdrop" Source="{Binding Source, ElementName=GameHeroCover}" Stretch="UniformToFill" Opacity="0.32" VerticalAlignment="Center"/>
         <!-- The theme's own colour fades the artwork under the words, so they read in light themes too. -->
         <Border Background="{DynamicResource AppSurface}"><Border.OpacityMask><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#40000000" Offset="0"/><GradientStop Color="#E0000000" Offset="0.5"/><GradientStop Color="#F5000000" Offset="1"/></LinearGradientBrush></Border.OpacityMask></Border>
+        <local:GeemoScreen x:Name="GameGeemo" Margin="0,18,20,0" MaxWidth="360" HorizontalAlignment="Right" VerticalAlignment="Top"/>
         <Grid Margin="26,24,26,22"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
          <local:RoundedBorder Width="96" Height="144" Background="{DynamicResource AppSurface}" CornerRadius="{DynamicResource AppRadius}" VerticalAlignment="Bottom" BorderBrush="{DynamicResource AppLine}" BorderThickness="1"><Image x:Name="GameHeroCover" Stretch="Uniform"/></local:RoundedBorder>
          <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Bottom"><TextBlock FontFamily="{DynamicResource AppTitleFont}" x:Name="DetailTitle" FontSize="34" FontWeight="SemiBold" TextWrapping="Wrap"/>

@@ -149,6 +149,7 @@ public partial class MainWindow
     /// <summary>In a small window the banner gives its room to the games.</summary>
     private void LibrarySizeChanged(object sender, SizeChangedEventArgs e)
     {
+        LibraryGeemo.Visibility = LibraryPanel.ActualWidth >= 1150 ? Visibility.Visible : Visibility.Collapsed;
         var low = LibraryPanel.ActualHeight < 620;
         ContinueCoverFrame.Width = low ? 48 : 88;
         ContinueCoverFrame.Height = low ? 72 : 132;

@@ -1,0 +1,92 @@
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media;
+using System.Windows.Shapes;
+using System.Windows.Threading;
+using GameVault.Core;
+
+namespace GameVault.App;
+
+/// <summary>
+/// Geemo beside a small screen he types on. The screen keeps its own colours in every theme, so it reads in light ones too.
+/// The part not typed yet is there but invisible, so nothing moves while it types; a click shows the rest at once.
+/// </summary>
+public sealed class GeemoScreen : UserControl
+{
+    private readonly Run typed = new();
+    private readonly Run rest = new() { Foreground = Brushes.Transparent };
+    private readonly DispatcherTimer timer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(TypingRules.MillisecondsPerLetter) };
+    private readonly Stopwatch clock = new();
+    private string line = "";
+
+    internal Func<bool> Animate { get; set; } = () => Motion.Enabled;
+    internal string Shown => typed.Text;
+
+    public GeemoScreen()
+    {
+        Focusable = false;
+        var text = new TextBlock { FontSize = 17, LineHeight = 22, MaxHeight = 44, LineStackingStrategy = LineStackingStrategy.BlockLineHeight, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis };
+        text.Inlines.Add(typed); text.Inlines.Add(rest);
+        text.SetResourceReference(TextElement.FontFamilyProperty, "AppTitleFont");
+        var contrast = SystemParameters.HighContrast;
+        text.Foreground = contrast ? SystemColors.WindowTextBrush : Frozen(0xE9, 0xC0, 0x78, 0xFF);
+        var inside = new Grid();
+        inside.Children.Add(new Border { Padding = new Thickness(14, 8, 14, 8), Child = text });
+        if (!contrast) inside.Children.Add(new Rectangle { Fill = Lines(), IsHitTestVisible = false });
+        var screen = new Border
+        {
+            Background = contrast ? SystemColors.WindowBrush : Frozen(0x1C, 0x15, 0x29, 0xFF),
+            BorderBrush = contrast ? SystemColors.WindowTextBrush : Frozen(0x7A, 0x67, 0x44, 0xFF),
+            BorderThickness = new Thickness(2), Child = inside, VerticalAlignment = VerticalAlignment.Center,
+        };
+        screen.SetResourceReference(Border.CornerRadiusProperty, "AppRadius");
+        screen.MouseLeftButtonUp += (_, _) => ShowAll();
+        var row = new DockPanel();
+        var geemo = new Image { Source = GeemoArt.Draw(GeemoMood.Idle), Width = 44, Height = 52, Margin = new Thickness(0, 0, 10, 0) };
+        DockPanel.SetDock(geemo, Dock.Left);
+        row.Children.Add(geemo);
+        row.Children.Add(screen);
+        Content = row;
+        timer.Tick += (_, _) => Type(TypingRules.Visible(clock.Elapsed, line.Length));
+        Unloaded += (_, _) => ShowAll();
+    }
+
+    /// <summary>Types a new line. The line already on the screen is left as it is.</summary>
+    public void Say(string words)
+    {
+        if (words == line) return;
+        line = words;
+        AutomationProperties.SetName(this, line);
+        if (!Animate()) { ShowAll(); return; }
+        Type(0);
+        clock.Restart();
+        timer.Start();
+    }
+
+    public void ShowAll() => Type(line.Length);
+
+    private void Type(int letters)
+    {
+        typed.Text = line[..letters];
+        rest.Text = line[letters..];
+        if (letters == line.Length) timer.Stop();
+    }
+
+    private static SolidColorBrush Frozen(byte r, byte g, byte b, byte a)
+    {
+        var brush = new SolidColorBrush(Color.FromArgb(a, r, g, b));
+        brush.Freeze();
+        return brush;
+    }
+
+    private static DrawingBrush Lines()
+    {
+        var brush = new DrawingBrush(new GeometryDrawing(Frozen(0xE9, 0xC0, 0x78, 0x0D), null, new RectangleGeometry(new Rect(0, 0, 4, 1))))
+        { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, 4, 4), ViewportUnits = BrushMappingMode.Absolute, Viewbox = new Rect(0, 0, 4, 4), ViewboxUnits = BrushMappingMode.Absolute };
+        brush.Freeze();
+        return brush;
+    }
+}

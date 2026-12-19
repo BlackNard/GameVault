@@ -161,6 +161,7 @@ public partial class MainWindow : Window
         SyncChips();
         UpdateFilterButtons();
         UpdateContinueRow();
+        UpdateGeemo();
     }
 
     private Guid playStateGame;
@@ -208,6 +209,7 @@ public partial class MainWindow : Window
             LaunchNotice.Text = launch.Message;
             ShowPlayState(profile.Id, stoppingGames.Contains(profile.Id) ? "Stopping…" : launch.Phase switch { LaunchPhase.Starting => "Starting…", LaunchPhase.Running => "Stop", _ => "Play" });
         }
+        UpdateGeemo();
         UpdateTagsUi(item);
         _ = RefreshAboutAsync(item);
         _ = RefreshPlayActionsAsync(item);
