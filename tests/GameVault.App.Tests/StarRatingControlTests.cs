@@ -52,12 +52,12 @@ public sealed class StarRatingControlTests
         string Source(string name) => File.ReadAllText(Path.Combine(dir!.FullName, "src", "GameVault.App", name));
         Assert.Contains("x:Name=\"Rating\"", Source("NotesView.xaml"));
         Assert.Contains("RatingPanel.Visibility=review?", Source("NotesView.xaml.cs"));
-        Assert.Contains("x:Name=\"RatingButton\"", Source("MainWindow.xaml"));
+        Assert.Contains("Header = \"Rating\"", Source("MainWindow.Tags.cs"));       // in the library's Filter menu
         Assert.Contains("x:Name=\"HeroRating\"", Source("MainWindow.xaml"));
         Assert.Contains("HeroRating.Chosen += HeroRatingChosen;", Source("MainWindow.xaml.cs"));
         Assert.Contains("HeroRating.Value = item.Game.Rating;", Source("MainWindow.xaml.cs"));
         Assert.Contains("RatingFilters.Matches(ratingFilter, i.Game.Rating)", Source("MainWindow.xaml.cs"));
-        foreach (var file in new[] { "MainWindow.ProfileImport.cs", "MainWindow.StoreImport.cs", "MainWindow.Shell.cs", "MainWindow.Tray.cs", "MainWindow.xaml.cs" })
+        foreach (var file in new[] { "MainWindow.ProfileImport.cs", "MainWindow.StoreImport.cs", "MainWindow.Continue.cs", "MainWindow.Tray.cs", "MainWindow.xaml.cs" })
             Assert.Contains("ratingFilter = ", Source(file));
     }
 }

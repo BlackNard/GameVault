@@ -119,7 +119,7 @@ public sealed class MainWindowStartupTests
         foreach (var name in new[] { "ChipBacklog", "ChipAbandoned", "ChipRetired" }) Assert.Equal("Collapsed", (string?)Named(name).Attribute("Visibility"));
         // the chips drive the original filter controls, which stay in the tree for the filtering code
         Assert.Equal(new[] { "All", "NotStarted", "Backlog", "Playing", "Completed", "OnHold", "Abandoned", "Retired" }.Order(), Named("StatusFilter").Elements().Select(e => e.Attribute("Tag")!.Value).Order());
-        Assert.NotNull(Named("RemovedFilter")); Assert.NotNull(Named("ChipRemoved"));
+        Assert.NotNull(Named("RemovedFilter")); Assert.NotNull(Named("FilterButton"));
         Assert.NotNull(Named("GridModeButton")); Assert.NotNull(Named("ListModeButton"));
         var templates = window.Descendants(ns + "DataTemplate").Select(e => (string?)e.Attribute(x + "Key")).Where(k => k is not null).ToArray();
         Assert.Contains("CardTemplate", templates); Assert.Contains("RowTemplate", templates);
@@ -145,7 +145,7 @@ public sealed class MainWindowStartupTests
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
         var window = Root();
         var names = window.Descendants().Select(e => (string?)e.Attribute(x + "Name")).Where(n => n is not null).ToHashSet();
-        foreach (var name in new[] { "PlayMenuButton", "AboutDetails", "GameHeroBanner", "WrongGameButton", "DownloadSaveDatabaseButton", "AboutBlock", "FetchAllInfoButton", "StoreImportButton", "TagsButton", "SortButton", "ChipsPanel", "TagsBlock", "TagsInput", "SavedViewsManager", "DataBackupBulky", "DiagnosticsGameNames" })
+        foreach (var name in new[] { "PlayMenuButton", "AboutDetails", "GameHeroBanner", "WrongGameButton", "DownloadSaveDatabaseButton", "AboutBlock", "FetchAllInfoButton", "StoreImportButton", "FilterButton", "SortButton", "ChipsPanel", "TagsBlock", "TagsInput", "SavedViewsManager", "DataBackupBulky", "DiagnosticsGameNames" })
             Assert.Contains(name, names);
         var clicks = window.Descendants().Select(e => (string?)e.Attribute("Click")).Where(n => n is not null).ToHashSet();
         foreach (var handler in new[] { "BackUpDataClicked", "RestoreDataClicked", "CreateDiagnosticsClicked", "EditTagsClicked", "SaveTagsClicked" })
