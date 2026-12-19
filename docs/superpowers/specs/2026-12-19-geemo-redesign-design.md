@@ -46,6 +46,8 @@ GameVault has grown from keeping saves into a launcher for PC players' offline g
 
 Owner's requirement: Geemo is part of almost every interaction, so using the app feels like dealing with Geemo.
 
+**Tone (owner's choice).** Mostly a cheerful buddy, sometimes a cheeky sidekick with a joke to lighten the mood. About one light moment in four is cheeky, never the same joke twice in a row. Jokes appear only where nothing is at stake: success messages, game start, empty states, welcome, What's new, the year recap and idle greetings. Never in problems, warnings or confirmations.
+
 **Voice.** Geemo speaks in the first person in messages, notifications, empty states, welcome, confirmations, What's new and the year recap ("I found your Frostpunk saves and backed them up."). Rules:
 
 - The fact comes first, in plain words: which game, what happened, what the choice does. Character is the flavour around it, never instead of it.
