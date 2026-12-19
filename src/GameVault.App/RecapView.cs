@@ -42,6 +42,7 @@ public sealed class RecapView : UserControl
         close.ToolTip = "Close the recap (Esc)";
         close.Margin = new Thickness(0, 0, 0, 8);
         var party = new Image { Width = 112, Height = 128, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 16, 0, 0), IsHitTestVisible = false };
+        GeemoLife.SetRank(party, GeemoStage.Overlay);
         GeemoLife.SetMood(party, GeemoMood.Party);
         var head = new Grid();
         head.Children.Add(party);

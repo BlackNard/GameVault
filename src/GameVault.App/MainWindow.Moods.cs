@@ -28,6 +28,8 @@ public partial class MainWindow
             EventManager.RegisterClassHandler(typeof(TabItem), Selector.SelectedEvent, new RoutedEventHandler((s, e) => { if (ReferenceEquals(s, e.OriginalSource) && ((TabItem)s).IsLoaded) Motion.Pop((FrameworkElement)s); }));
         }
         GeemoLife.Chosen = MovementPreference.Load(paths);
+        LibraryGeemo.Rank = GameGeemo.Rank = GeemoStage.PageHeader;
+        TipScreen.Rank = GeemoStage.Tip;
         Activated += (_, _) => GeemoLife.Refresh();
         Deactivated += (_, _) => GeemoLife.Refresh();
         var was = initializing; initializing = true;

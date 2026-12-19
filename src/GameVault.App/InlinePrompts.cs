@@ -62,6 +62,7 @@ internal static class InlinePrompts
         AutomationProperties.SetName(body, message);
         var face = new Image { Width = 40, Height = 46, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center };
         GeemoLife.SetMood(face, GameVault.Core.GeemoMood.Idle);
+        GeemoLife.SetRank(face, GameVault.Core.GeemoStage.Overlay);
         DockPanel.SetDock(face, Dock.Left);
         var top = new DockPanel();
         top.Children.Add(face);

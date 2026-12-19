@@ -23,6 +23,17 @@ public static class GeemoLife
     public static GeemoMovement Chosen { get; set; } = GeemoMovement.Lively;
     private static GeemoMovement Level => GeemoMovements.Level(Chosen, Motion.ReduceMotion, SystemParameters.ClientAreaAnimation);
 
+    /// <summary>Where this picture stands when several are on show (see <see cref="GeemoStage"/>).</summary>
+    public static readonly DependencyProperty RankProperty = DependencyProperty.RegisterAttached("Rank", typeof(int), typeof(GeemoLife), new PropertyMetadata(GeemoStage.SideBar));
+    public static void SetRank(DependencyObject image, int rank) => image.SetValue(RankProperty, rank);
+
+    /// <summary>What disappears with a picture that is not on stage: the picture itself, or the whole screen it speaks from.</summary>
+    public static readonly DependencyProperty BodyProperty = DependencyProperty.RegisterAttached("Body", typeof(FrameworkElement), typeof(GeemoLife), new PropertyMetadata(null));
+    public static void SetBody(DependencyObject image, FrameworkElement body) => image.SetValue(BodyProperty, body);
+
+    private static FrameworkElement BodyOf(Image image) => (FrameworkElement?)image.GetValue(BodyProperty) ?? image;
+    private static bool castingAsked;
+
     private static readonly List<WeakReference<Image>> alive = [];
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Image, string> moving = new();
     private static DispatcherTimer? antics;
@@ -34,7 +45,9 @@ public static class GeemoLife
         {
             alive.Add(new(image));
             image.Loaded += (_, _) => Refresh(image);
-            image.IsVisibleChanged += (_, _) => Refresh(image);
+            image.IsVisibleChanged += (_, _) => { Refresh(image); AskForCasting(image); };
+            image.Loaded += (_, _) => AskForCasting(image);
+            image.Unloaded += (_, _) => AskForCasting(image);
         }
         Refresh(image);
         if (antics is not null) return;
@@ -49,17 +62,44 @@ public static class GeemoLife
     public static void Refresh()
     {
         alive.RemoveAll(w => !w.TryGetTarget(out _));
+        Cast();
         foreach (var reference in alive) if (reference.TryGetTarget(out var image)) Refresh(image);
     }
 
     private static void Refresh(Image image)
     {
         if (GetMood(image) is not { } mood) return;
-        var level = InFront(image) ? Level : GeemoMovement.Still;
+        var level = InFront(image) && BodyOf(image).Opacity > 0 ? Level : GeemoMovement.Still;
         var wanted = $"{mood}/{level}";
         if (moving.TryGetValue(image, out var now) && now == wanted) return;
         moving.AddOrUpdate(image, wanted);
         Move(image, mood, level);
+    }
+
+    // Several pictures change together when a page does, so the choosing waits until they all have.
+    private static void AskForCasting(Image image)
+    {
+        if (castingAsked) return;
+        castingAsked = true;
+        image.Dispatcher.BeginInvoke(() => { castingAsked = false; Refresh(); }, DispatcherPriority.Loaded);
+    }
+
+    /// <summary>One Geemo per window: the others are made invisible, keeping their place so nothing moves.</summary>
+    private static void Cast()
+    {
+        var pictures = alive.Select(w => w.TryGetTarget(out var image) ? image : null).OfType<Image>().Where(i => i.Dispatcher.CheckAccess()).ToList();
+        foreach (var window in pictures.GroupBy(Window.GetWindow))
+        {
+            var cast = window.ToList();
+            var winner = GeemoStage.Winner([.. cast.Select(i => ((int)i.GetValue(RankProperty), i.IsVisible))]);
+            for (var i = 0; i < cast.Count; i++)
+            {
+                var body = BodyOf(cast[i]);
+                var seen = i == winner || !cast[i].IsVisible;
+                body.Opacity = seen ? 1 : 0;
+                body.IsHitTestVisible = seen;
+            }
+        }
     }
 
     /// <summary>Puts the mood's steady movement on the picture, or takes all movement off it.</summary>

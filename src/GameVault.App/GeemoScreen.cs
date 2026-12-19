@@ -33,6 +33,7 @@ public sealed class GeemoScreen : UserControl
     private readonly Image? picture;
     internal void Face(GeemoMood mood) { if (picture is not null) GeemoLife.SetMood(picture, mood); }
     internal Image? Picture => picture;
+    internal int Rank { set { if (picture is not null) GeemoLife.SetRank(picture, value); } }
     /// <summary>How many lines of words the screen has room for.</summary>
     internal int Lines { set => words.MaxHeight = value * 22; }
 
@@ -73,7 +74,13 @@ public sealed class GeemoScreen : UserControl
         var geemo = new Image { Width = 44, Height = 52, Margin = new Thickness(0, 0, 10, 0) };
         GeemoLife.SetMood(geemo, GeemoMood.Idle);
         DockPanel.SetDock(geemo, Dock.Left);
-        if (mascot) { row.Children.Add(geemo); picture = geemo; }
+        if (mascot)
+        {
+            row.Children.Add(geemo);
+            picture = geemo;
+            GeemoLife.SetBody(geemo, this);
+            GeemoLife.SetRank(geemo, GeemoStage.PageMiddle);
+        }
         row.Children.Add(screen);
         Content = row;
         timer.Tick += (_, _) => Type(TypingRules.Visible(clock.Elapsed, line.Length));
