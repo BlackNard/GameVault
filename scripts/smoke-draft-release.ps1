@@ -7,7 +7,7 @@ Import-Module (Join-Path $PSScriptRoot 'InstallerLifecycle.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'ReleasePackaging.psm1') -Force
 Assert-DisposableInstallerRunner
 $root=Split-Path $PSScriptRoot -Parent
-if([string]::IsNullOrWhiteSpace($env:GH_TOKEN) -or $env:GITHUB_REPOSITORY -cne 'BlackNard/GameVault'){throw 'Authorized GameVault draft access is required.'}
+if([string]::IsNullOrWhiteSpace($env:GH_TOKEN) -or $env:GITHUB_REPOSITORY -cnotin @('BlackNard/GameVault','BlackNard/Geemo')){throw 'Authorized Geemo draft access is required.'}
 $headers=@{Authorization='Bearer '+$env:GH_TOKEN;Accept='application/vnd.github+json';'User-Agent'='GameVault-Draft-Smoke'}
 $api='https://api.github.com/repos/'+$env:GITHUB_REPOSITORY
 $repository=Invoke-RestMethod ($api) -Headers $headers
@@ -15,7 +15,7 @@ if($repository.private -ne $true -and $env:GAMEVAULT_PUBLIC_REPOSITORY_APPROVED 
 $release=Invoke-RestMethod ($api+'/releases/'+$ReleaseId) -Headers $headers
 if($release.draft -ne $true -or $null -ne $release.published_at){throw 'Only unpublished draft releases can be tested by this workflow.'}
 $token=[guid]::NewGuid().ToString('N')
-$sandbox=Join-Path ([IO.Path]::GetFullPath($env:RUNNER_TEMP)) ('GameVault draft smoke '+$token)
+$sandbox=Join-Path ([IO.Path]::GetFullPath($env:RUNNER_TEMP)) ('Geemo draft smoke '+$token)
 New-Item -ItemType Directory $sandbox|Out-Null
 $downloads=Join-Path $sandbox 'Downloaded release';New-Item -ItemType Directory $downloads|Out-Null
 function Download-Asset([string]$Name){
@@ -39,8 +39,8 @@ if($release.target_commitish -cne $manifest.sourceCommit){throw 'Draft target do
 $commit=Invoke-RestMethod ($api+'/commits/'+$manifest.sourceCommit) -Headers $headers
 if($manifest.sourceCommit -cne $manifest.headCommit -and $manifest.headCommit -cnotin @($commit.parents.sha)){throw 'Source commit is not the matching branch commit or its checked-out PR merge.'}
 $registration='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{11DE0F05-D06D-4594-A970-85DDE91DC106}_is1'
-if(Test-Path -LiteralPath $registration){throw 'Pre-existing GameVault registration; refusing smoke.'}
-$installation=Join-Path $sandbox 'Installed GameVault'
+if(Test-Path -LiteralPath $registration){throw 'Pre-existing Geemo registration; refusing smoke.'}
+$installation=Join-Path $sandbox 'Installed Geemo'
 New-Item -ItemType Directory $installation|Out-Null
 [IO.File]::WriteAllText((Join-Path $installation '.installer-fixture-token'),$token)
 $evidence=Join-Path $root 'artifacts/draft-asset-smoke';New-Item -ItemType Directory $evidence -Force|Out-Null

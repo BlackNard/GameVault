@@ -9,7 +9,7 @@ namespace GameVault.Tests;
 
 public sealed class UpdateCheckTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault update", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo update", Guid.NewGuid().ToString("N"));
 
     public UpdateCheckTests() => Directory.CreateDirectory(root);
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
@@ -180,7 +180,7 @@ public sealed class UpdateCheckTests : IDisposable
         Assert.False(request.Headers.Contains("Cookie"));
         Assert.Null(request.Content);
         var userAgent = request.Headers.UserAgent.ToString();
-        Assert.StartsWith("GameVault/", userAgent);
+        Assert.StartsWith("Geemo/", userAgent);
         Assert.DoesNotContain(Environment.UserName, userAgent, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain(Environment.MachineName, userAgent, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("@", request.RequestUri.Query + userAgent);

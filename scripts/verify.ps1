@@ -48,8 +48,8 @@ try {
     & (Join-Path $PSScriptRoot 'copy-runtime-notices.ps1') -PublishDirectory $publishDirectory
     & (Join-Path $PSScriptRoot 'copy-capture-prerequisites.ps1') -PublishDirectory $publishDirectory
 
-    foreach ($file in @('GameVault.exe', 'GameVault.dll', 'GameVault.deps.json',
-        'GameVault.runtimeconfig.json', 'coreclr.dll', 'hostfxr.dll', 'PresentationFramework.dll')) {
+    foreach ($file in @('Geemo.exe', 'Geemo.dll', 'Geemo.deps.json',
+        'Geemo.runtimeconfig.json', 'coreclr.dll', 'hostfxr.dll', 'PresentationFramework.dll')) {
         if (-not (Test-Path -LiteralPath (Join-Path $publishDirectory $file) -PathType Leaf)) {
             throw "The self-contained publish is missing $file."
         }
@@ -65,7 +65,7 @@ try {
         throw 'The publish unexpectedly contains user data directories.'
     }
 
-    $runtime = Get-Content -Raw -LiteralPath (Join-Path $publishDirectory 'GameVault.runtimeconfig.json') |
+    $runtime = Get-Content -Raw -LiteralPath (Join-Path $publishDirectory 'Geemo.runtimeconfig.json') |
         ConvertFrom-Json
     if (-not $runtime.runtimeOptions.PSObject.Properties['includedFrameworks']) {
         throw 'The publish does not declare its bundled runtime frameworks.'
@@ -85,7 +85,7 @@ try {
     [pscustomobject]@{
         runId = $runId
         publishDirectory = $publishDirectory
-        executable = Join-Path $publishDirectory 'GameVault.exe'
+        executable = Join-Path $publishDirectory 'Geemo.exe'
         workflowEvidenceDirectory = $workflowEvidence
         verifiedUtc = [DateTime]::UtcNow.ToString('o')
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $artifacts 'verification.json') -Encoding utf8

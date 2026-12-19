@@ -30,7 +30,7 @@ public sealed class SaveSourcePolicy
                 if(part.IndexOfAny(Path.GetInvalidFileNameChars())>=0)throw new IOException("The save path contains unsupported characters or alternate streams.");
             var windows=Environment.GetFolderPath(Environment.SpecialFolder.Windows);
             if(!string.IsNullOrWhiteSpace(windows)&&Within(full,Canonical(windows)))throw new IOException("Windows system folders cannot be save sources.");
-            if(Overlaps(full,paths.Data)||Overlaps(full,paths.Profiles))throw new IOException("Save sources must not overlap GameVault data or backup/profile destinations.");
+            if(Overlaps(full,paths.Data)||Overlaps(full,paths.Profiles))throw new IOException("Save sources must not overlap Geemo data or backup/profile destinations.");
             CheckLinks(full);return full;
         }
         catch(ArgumentException e){throw new IOException("The save path is invalid.",e);}

@@ -4,13 +4,13 @@ using GameVault.Infrastructure.Library;
 
 namespace GameVault.App;
 
-// "Import from an old GameVault folder" (issue #53): copy chosen game profiles from an old copy into this library.
+// "Import from an older folder" (issue #53): copy chosen game profiles from an old copy into this library.
 public partial class MainWindow
 {
     private async void ImportOldFolderClicked(object sender, RoutedEventArgs e)
     {
         if (DataBackupBlocked()) return;
-        var folder = NativePickers.Folder(this, "Choose the old GameVault folder (the one with a Profiles folder inside)");
+        var folder = NativePickers.Folder(this, "Choose the old folder (the one with a Profiles folder inside)");
         if (folder is null) return;
         var importer = new ProfileImporter(paths, store);
         busy = editorOpen = true; UpdateButtons();

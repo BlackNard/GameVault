@@ -1,12 +1,12 @@
 # Automatic save discovery, including first launch
 
-GameVault's product definition is a local desktop game launcher, similar to Steam's library/launching experience, without a store or cloud synchronization in the first versions. Launching, playtime tracking, automatic save discovery, and dated local save preservation are core behavior; it is not only a catalog that requires the player to configure every save path manually.
+Geemo's product definition is a local desktop game launcher, similar to Steam's library/launching experience, without a store or cloud synchronization in the first versions. Launching, playtime tracking, automatic save discovery, and dated local save preservation are core behavior; it is not only a catalog that requires the player to configure every save path manually.
 
-Owner requirement, 2026-11-11: a player may launch a game for the first time through GameVault. Adding the executable must be enough to begin; manually selecting an existing save folder must not be a prerequisite. The game may not have created any saves yet. GameVault is expected to discover them and preserve independent copies inside its game profile.
+Owner requirement, 2026-11-11: a player may launch a game for the first time through Geemo. Adding the executable must be enough to begin; manually selecting an existing save folder must not be a prerequisite. The game may not have created any saves yet. Geemo is expected to discover them and preserve independent copies inside its game profile.
 
 ## Required experience
 
-1. Adding the game creates its stable GameVault profile immediately, even with no configured save sources.
+1. Adding the game creates its stable Geemo profile immediately, even with no configured save sources.
 2. Launching starts the game and session tracking without requiring an existing save folder.
 3. Automatic discovery handles save locations that appear only after first launch or the first in-game save. It must not conclude that no save source exists simply because the initial lookup was empty.
 4. Associate verified save sources with the correct game and retain those mappings for subsequent sessions and restores. Local installations outside stores must be supported; Resident Evil 2 is the initial validation case, and its actual installation must be checked rather than assuming Steam directories.

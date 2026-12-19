@@ -7,7 +7,7 @@ namespace GameVault.Infrastructure.Diagnostics;
 public sealed record CrashMarkerResult(bool PreviousRunEndedUnexpectedly, DateTimeOffset? PreviousStartedAt, string? PreviousVersion);
 
 /// <summary>
-/// A "GameVault is running" marker (Logs/running.marker). It is written at start and removed by a normal quit, so finding one at the
+/// A "Geemo is running" marker (Logs/running.marker). It is written at start and removed by a normal quit, so finding one at the
 /// next start means the last run was killed, crashed or lost power. Never throws: a marker that cannot be written only means no notice.
 /// </summary>
 public static class CrashMarker

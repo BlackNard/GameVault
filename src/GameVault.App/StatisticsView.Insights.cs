@@ -125,7 +125,7 @@ public sealed partial class StatisticsView
     }
 
     /// <summary>Columns of equal width; the tallest one is the largest value. Hovering a column shows its figure.</summary>
-    private static void Bars(Grid chart, double width, double height, IReadOnlyList<(string Caption, string Name, long Seconds)> items)
+    internal static void Bars(Grid chart, double width, double height, IReadOnlyList<(string Caption, string Name, long Seconds)> items)
     {
         chart.Children.Clear();
         chart.ColumnDefinitions.Clear();

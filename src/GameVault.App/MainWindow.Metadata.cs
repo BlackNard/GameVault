@@ -120,7 +120,7 @@ public partial class MainWindow
 
     private async void WrongGameClicked(object sender, RoutedEventArgs e)
     {
-        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this) || bulkInfo is not null || autoInfoRunning) { ShowToast("GameVault is busy", "Wait for the current lookup to finish, then try again.", true); return; }
+        if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this) || bulkInfo is not null || autoInfoRunning) { ShowToast("Geemo is busy", "Wait for the current lookup to finish, then try again.", true); return; }
         if (GameList.SelectedItem is not LibraryItemView { Game.Profile: { IsArchived: false } } item) return;
         var id = item.Game.Id;
         editorOpen = true;
@@ -158,7 +158,7 @@ public partial class MainWindow
         {
             await Metadata.SaveDescriptionAsync(item.Game.Id, DescriptionInput.Text);
             DescriptionEditor.Visibility = Visibility.Collapsed;
-            ShowToast("Description saved", "Your text is never replaced by a lookup.");
+            ShowToast(voice.Say(GeemoMoment.DescriptionSaved), "Your text is never replaced by a lookup.");
         }
         catch (Exception error) when (IsExpected(error)) { ShowToast("Could not save the description", error.Message, true); }
         await RefreshAboutAsync(item);

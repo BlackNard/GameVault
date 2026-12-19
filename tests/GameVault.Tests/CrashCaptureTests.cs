@@ -4,7 +4,7 @@ namespace GameVault.Tests;
 
 public sealed class CrashCaptureTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault crash capture", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo crash capture", Guid.NewGuid().ToString("N"));
 
     public CrashCaptureTests() => Directory.CreateDirectory(root);
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }

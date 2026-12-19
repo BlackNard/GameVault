@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>Session notes in an Obsidian vault (ticket #80), on synthetic folders only.</summary>
 public sealed class ObsidianExportTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault obsidian", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo obsidian", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private readonly ObsidianVault vault;
@@ -124,7 +124,7 @@ public sealed class ObsidianExportTests : IDisposable
         Assert.Equal((0, 0, 1), (repeat.Created, repeat.Updated, repeat.Unchanged));
         Assert.Equal(written, File.GetLastWriteTimeUtc(file));
 
-        // The player renames the game folder and moves the note inside it; the game is renamed in GameVault.
+        // The player renames the game folder and moves the note inside it; the game is renamed in Geemo.
         var moved = Path.Combine(DefaultVault, "My Alpha");
         Directory.Move(folder, moved);
         Directory.CreateDirectory(Path.Combine(moved, "Nights"));
@@ -149,7 +149,7 @@ public sealed class ObsidianExportTests : IDisposable
         var other = Guid.NewGuid();
         var later = Session("Second", "More.", other);
         later = later with { Session = later.Session! with { StartedAt = later.Session!.StartedAt.AddDays(1) } };   // after the edited one
-        var result = await ExportAsync(choice, Session(body: "Changed in GameVault."), later);
+        var result = await ExportAsync(choice, Session(body: "Changed in Geemo."), later);
         Assert.Equal(edited, File.ReadAllText(file));
         Assert.Equal(choice == ObsidianConflictChoice.Cancel, result.Cancelled);
         Assert.Equal(choice == ObsidianConflictChoice.Cancel ? 1 : 2, Notes(DefaultVault).Length);   // Cancel stops; Keep carries on

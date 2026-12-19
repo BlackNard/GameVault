@@ -1,4 +1,4 @@
-# Developing GameVault
+# Developing Geemo
 
 ## Prerequisites
 
@@ -30,7 +30,7 @@ $build = Get-Content -Raw artifacts/verification.json | ConvertFrom-Json
 & $build.executable
 ```
 
-The entire publish folder is required. Copying only GameVault.exe is insufficient. Clean ZIP and Inno Setup packages are created by the verification/release scripts. Updating bundled runtimes requires rebuilding and distributing GameVault.
+The entire publish folder is required. Copying only Geemo.exe is insufficient. Clean ZIP and Inno Setup packages are created by the verification/release scripts. Updating bundled runtimes requires rebuilding and distributing Geemo.
 
 ## Dependencies and CI
 
@@ -40,7 +40,7 @@ The Windows foundation GitHub Actions workflow runs the same script on feature-b
 
 ### App version
 
-The app version is defined once, as `<GameVaultVersion>` in the root `Directory.Build.props` (which also feeds `<Version>`). `scripts/AppVersion.psm1` reads it; `build-installer.ps1` refuses a publish folder built from a different version and passes the value to `installer/GameVault.iss`, and the release scripts take the version from the installer manifest. `scripts/test-version.ps1` (run by `verify.ps1`) checks that no project or the installer script sets its own version and that the published `GameVault.exe` matches. To release a new version, change only that one line.
+The app version is defined once, as `<GameVaultVersion>` in the root `Directory.Build.props` (which also feeds `<Version>`). `scripts/AppVersion.psm1` reads it; `build-installer.ps1` refuses a publish folder built from a different version and passes the value to `installer/GameVault.iss`, and the release scripts take the version from the installer manifest. `scripts/test-version.ps1` (run by `verify.ps1`) checks that no project or the installer script sets its own version and that the published `Geemo.exe` matches. To release a new version, change only that one line.
 
 ### Dependency updates (Dependabot)
 

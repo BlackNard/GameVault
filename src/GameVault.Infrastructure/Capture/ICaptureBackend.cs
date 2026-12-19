@@ -9,7 +9,7 @@ public interface ICaptureBackend
  Task StopAsync(CancellationToken cancellationToken);
 }
 
-// Optional: how many video frames the recorder has produced, or -1 when it cannot say. Lets GameVault notice a frozen picture.
+// Optional: how many video frames the recorder has produced, or -1 when it cannot say. Lets Geemo notice a frozen picture.
 public interface ICaptureBackendHealth
 {
  long VideoFrames { get; }

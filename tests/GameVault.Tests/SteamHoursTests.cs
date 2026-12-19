@@ -9,7 +9,7 @@ namespace GameVault.Tests;
 /// <summary>Steam hours (ticket #62), all against a synthetic Steam folder: nothing here reads the real Steam installation or the network.</summary>
 public sealed class SteamHoursTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault steam hours", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo steam hours", Guid.NewGuid().ToString("N"));
     private readonly string steamRoot, installedExe, looseExe;
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;

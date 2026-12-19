@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>Which folders get save files written while a game runs (issue #111). Only synthetic temporary folders are watched.</summary>
 public sealed class SaveActivityWatcherTests : IAsyncLifetime
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault watcher", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo watcher", Guid.NewGuid().ToString("N"));
     private readonly Signals signals = new();
     private readonly Scanner scanner = new();
     private readonly Guid first = Guid.NewGuid(), second = Guid.NewGuid();

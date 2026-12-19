@@ -2,10 +2,10 @@ using GameVault.Core;
 
 namespace GameVault.Tests;
 
-/// <summary>How GameVault decides which folder holds a game's saves (issue #111).</summary>
+/// <summary>How Geemo decides which folder holds a game's saves (issue #111).</summary>
 public sealed class SaveFindingTests
 {
-    private static readonly string R = Path.Combine(Path.GetTempPath(), "GameVault finding", "root");
+    private static readonly string R = Path.Combine(Path.GetTempPath(), "Geemo finding", "root");
     private static string Under(params string[] parts) => Path.Combine([R, .. parts]);
     private static SaveCandidateFacts Facts(SaveCandidateSource source, bool named = false, bool saves = false, bool settingsOnly = false, bool written = false, int sessions = 0, bool shared = false) =>
         new(Under("x"), source, named, saves, settingsOnly, written, sessions, shared);

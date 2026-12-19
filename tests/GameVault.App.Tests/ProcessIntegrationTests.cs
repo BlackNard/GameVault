@@ -10,7 +10,7 @@ namespace GameVault.App.Tests;
 
 public sealed class ProcessIntegrationTests : IAsyncLifetime
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault native fixtures", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo native fixtures", Guid.NewGuid().ToString("N"));
     private string starter = "";
     private string target = "";
     private string working = "";

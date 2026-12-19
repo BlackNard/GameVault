@@ -30,7 +30,7 @@ public sealed class ProcessHookRunner : ILaunchHookRunner
             try { await process.WaitForExitAsync(limit.Token).ConfigureAwait(false); }
             catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
-                // Only the hook this runner started is stopped; never the game or GameVault.
+                // Only the hook this runner started is stopped; never the game or Geemo.
                 try { if (!process.HasExited) process.Kill(); } catch (Exception error) when (error is InvalidOperationException or Win32Exception) { }
                 return new(label, false, $"It did not finish within {hook.TimeoutSeconds} seconds and was stopped.");
             }

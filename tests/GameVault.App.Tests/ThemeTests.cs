@@ -51,8 +51,14 @@ public sealed class ThemeTests
         Assert.True(ThemeCatalog.IsKnown("Vice City"));
         Assert.False(ThemeCatalog.IsKnown("Nope"));
         Assert.False(ThemeCatalog.IsKnown(null));
-        Assert.Equal("Midnight", ThemeCatalog.Find("Nope").Id);
-        Assert.Equal(1, ThemeCatalog.IndexOf("Crimson"));
+        Assert.Equal("Retro night", ThemeCatalog.DefaultId);
+        Assert.Equal("Retro night", ThemeCatalog.Find("Nope").Id);
+        Assert.True(ThemeCatalog.IsKnown("Midnight") && ThemeCatalog.IsKnown("Cosy cream") && ThemeCatalog.IsKnown("Arcade"));
+        Assert.Equal(18, ThemeCatalog.All.Count);
+        Assert.Equal(ThemeShape.Square, ThemeCatalog.Find("Arcade").Shape);
+        Assert.Equal(ThemeShape.Screen, ThemeCatalog.Find("Retro night").Shape);
+        Assert.All(ThemeCatalog.All.Where(t => t.Id is not ("Arcade" or "Retro night")), t => Assert.Equal(ThemeShape.Soft, t.Shape));
+        Assert.Equal(ThemeCatalog.DefaultId, AppSettings.Default.Theme);
     }
 
     [Theory]
@@ -92,10 +98,37 @@ public sealed class ThemeTests
         var crimson = new FrameworkElement();
         ThemePalette.Apply(crimson, "Crimson");
         Assert.Equal(Color.FromRgb(0x12, 0x0e, 0x11), ((SolidColorBrush)crimson.Resources["AppBackground"]).Color);
-        var midnight = new FrameworkElement();
-        ThemePalette.Apply(midnight, "something unknown");
-        Assert.Equal(Color.FromRgb(0x13, 0x1b, 0x26), ((SolidColorBrush)midnight.Resources["AppBackground"]).Color);
+        var unknown = new FrameworkElement();
+        ThemePalette.Apply(unknown, "something unknown");
+        Assert.Equal(Color.FromRgb(0x24, 0x1c, 0x33), ((SolidColorBrush)unknown.Resources["AppBackground"]).Color);
     });
+
+    [Fact]
+    public void A_theme_gives_the_app_its_corner_shapes() => InSta(() =>
+    {
+        double[] Radii(string theme)
+        {
+            var element = new FrameworkElement();
+            ThemePalette.Apply(element, theme);
+            return [.. new[] { "AppRadiusTiny", "AppRadiusSmall", "AppRadius", "AppRadiusLarge" }.Select(k => ((CornerRadius)element.Resources[k]).TopLeft)];
+        }
+        Assert.Equal([4, 6, 6, 8], Radii("Retro night"));
+        Assert.Equal([8, 10, 14, 18], Radii("Midnight"));
+        Assert.Equal([2, 2, 4, 4], Radii("Arcade"));
+    });
+
+    [Fact]
+    public void No_screen_fixes_its_own_corner_size_where_the_theme_should_decide()
+    {
+        var folder = new DirectoryInfo(AppContext.BaseDirectory);
+        while (folder is not null && !Directory.Exists(Path.Combine(folder.FullName, "src", "GameVault.App"))) folder = folder.Parent;
+        var app = Path.Combine(folder!.FullName, "src", "GameVault.App");
+        var fixedCorners = Directory.EnumerateFiles(app, "*.xaml", SearchOption.AllDirectories)
+            .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar) && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar))
+            .SelectMany(f => System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "CornerRadius=\"(4|5|6|8|10|12|14|16)\"").Select(m => Path.GetFileName(f) + ": " + m.Value))
+            .ToArray();
+        Assert.Empty(fixedCorners);
+    }
 
     [Fact]
     public void The_picker_shows_one_card_per_theme_and_applies_the_chosen_one() => InSta(() =>
@@ -175,7 +208,7 @@ public sealed class ThemeTests
     [Fact]
     public async Task The_chosen_theme_is_saved_and_restored_after_restart()
     {
-        var root = Path.Combine(Path.GetTempPath(), "GameVault theme", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.GetTempPath(), "Geemo theme", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {

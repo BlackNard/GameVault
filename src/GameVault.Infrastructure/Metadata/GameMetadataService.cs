@@ -9,7 +9,7 @@ public sealed record BulkMetadataResult(int Games, int GamesUpdated, int FieldsF
 /// <summary>Fetches and stores game information: builds the request from the profile, runs the resolver and saves the result (ticket #83).</summary>
 public sealed class GameMetadataService(AppDataStore store, IReadOnlyList<IGameMetadataProvider> providers, IStoreGameLauncher? launcher = null, string? epicManifests = null)
 {
-    /// <summary>Raised when the kinds of facts GameVault can fetch grow, so games looked up earlier are filled in again (only their missing facts).</summary>
+    /// <summary>Raised when the kinds of facts Geemo can fetch grow, so games looked up earlier are filled in again (only their missing facts).</summary>
     public const int CurrentLookupVersion = 4;
 
     private readonly IStoreGameLauncher storeLauncher = launcher ?? new StoreGameLauncher();

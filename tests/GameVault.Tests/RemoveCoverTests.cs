@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 
 public sealed class RemoveCoverTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault cover removal", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo cover removal", Guid.NewGuid().ToString("N"));
     private readonly LibraryService service;
     private readonly string exe;
     private static readonly byte[] Png = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=");

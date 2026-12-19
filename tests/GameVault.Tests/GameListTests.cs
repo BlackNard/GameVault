@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 /// <summary>Lists and favourites (ticket #97).</summary>
 public sealed class GameListTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault lists", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo lists", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
 

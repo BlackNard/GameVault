@@ -12,7 +12,7 @@ internal static class WorkflowProtocol
     public static async Task RunAsync(string directory)
     {
         var sandbox=Path.GetFullPath(directory);var parent=Path.GetDirectoryName(sandbox)!;var temporary=Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()));
-        if(!parent.StartsWith(temporary+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!Path.GetFileName(parent).StartsWith("GameVault workflow ",StringComparison.Ordinal))throw new IOException("Workflow fixture requires its own temporary sandbox.");
+        if(!parent.StartsWith(temporary+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!Path.GetFileName(parent).StartsWith("Geemo workflow ",StringComparison.Ordinal))throw new IOException("Workflow fixture requires its own temporary sandbox.");
         var token=Guid.ParseExact((await File.ReadAllTextAsync(Path.Combine(sandbox,"workflow-mode.txt"))).Trim(),"N");
         var policy=new SaveSourcePolicy(ApplicationPaths.FromRoot(Path.Combine(sandbox,".fixture-reserved")));
         var commands=Path.Combine(sandbox,"Commands",token.ToString("N"));var results=Path.Combine(sandbox,"Results",token.ToString("N"));policy.Validate(commands);policy.Validate(results);Directory.CreateDirectory(commands);Directory.CreateDirectory(results);

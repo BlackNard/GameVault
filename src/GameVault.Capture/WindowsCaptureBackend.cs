@@ -32,5 +32,5 @@ public sealed class WindowsCaptureBackend : ICaptureBackend, ICaptureBackendLife
  }
  public Task StopAsync(CancellationToken cancellationToken)=>Task.Run(()=>native?.StopAsync(cancellationToken)??Task.CompletedTask,cancellationToken);
  static bool IsDependencyFailure(Exception ex)=>ex is DllNotFoundException or BadImageFormatException or FileNotFoundException or TypeInitializationException or TypeLoadException;
- static IOException DependencyError(Exception ex)=>new("Capture could not load its Windows components. Install the Microsoft Visual C++ x64 runtime and Windows Media Foundation (Media Feature Pack on N/KN editions), then restart GameVault. Your library is unaffected.",ex);
+ static IOException DependencyError(Exception ex)=>new("Capture could not load its Windows components. Install the Microsoft Visual C++ x64 runtime and Windows Media Foundation (Media Feature Pack on N/KN editions), then restart Geemo. Your library is unaffected.",ex);
 }

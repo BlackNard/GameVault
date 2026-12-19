@@ -11,6 +11,14 @@ public static class ReleaseNotes
 {
     public static IReadOnlyList<ReleaseNote> All { get; } =
     [
+        new("1.0.0",
+            [
+                "A new name, Geemo, and a new look: new layout, new side bar and three new themes beside the fifteen you know.",
+                "Meet Geemo: he talks, moves, has moods and shows you around. Replay his tour from Settings, General.",
+                "He makes little sounds and offers tips. Settings lets you turn them off and choose how much he moves.",
+                "Each theme brings its own font and colours, and clearer highlights."
+            ],
+            []),
         new("0.1.3",
             [
                 "Year recap: slides looking back at your year in games, with your most played game, busiest month, longest streak and more.",
@@ -19,13 +27,13 @@ public static class ReleaseNotes
             []),
         new("0.1.2",
             [
-                "Stop a running game from GameVault, on its page or beside the running game at the top.",
-                "GameVault asks the game to close first, and offers Force stop if it stays open."
+                "Stop a running game from Geemo, on its page or beside the running game at the top.",
+                "Geemo asks the game to close first, and offers Force stop if it stays open."
             ],
             []),
         new("0.1.1",
             [
-                "GameVault now finds where a game saves, backs it up and tells you. \"Not this folder\" undoes a wrong pick.",
+                "Geemo now finds where a game saves, backs it up and tells you. \"Not this folder\" undoes a wrong pick.",
                 "When it is not sure, it asks. If it finds nothing, you can choose the folder from the notification.",
                 "A switch in Settings > Backups: Watch for saves while playing."
             ],
@@ -48,7 +56,7 @@ public static class ReleaseNotes
                 "A data backup now includes the Obsidian vault; older versions cannot restore such a backup."
             ],
             [
-                "A new release now shows in Notifications as soon as GameVault starts.",
+                "A new release now shows in Notifications as soon as Geemo starts.",
                 "Games are found even when the store writes their name differently, for example \"Silent Hill 2 Remake\"."
             ])
     ];
@@ -57,7 +65,7 @@ public static class ReleaseNotes
     public static ReleaseNote[] UpTo(string current, IEnumerable<ReleaseNote>? notes = null) => Between(null, current, notes);
 
     /// <summary>
-    /// The notes the player has not seen: every version after <paramref name="seen"/> up to the running one. Without a record, a player who used GameVault
+    /// The notes the player has not seen: every version after <paramref name="seen"/> up to the running one. Without a record, a player who used Geemo
     /// before (versions up to preview 7 kept none) gets the running version's notes, and a first install gets nothing.
     /// </summary>
     public static ReleaseNote[] Unseen(string? seen, string current, bool usedBefore, IEnumerable<ReleaseNote>? notes = null)

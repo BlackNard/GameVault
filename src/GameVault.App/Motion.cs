@@ -9,7 +9,7 @@ using GameVault.Core;
 namespace GameVault.App;
 
 /// <summary>
-/// All of GameVault's transitions go through here (issue #55), so one switch turns them off. Mark an element with <c>local:Motion.Appear</c> and it eases
+/// All of Geemo's transitions go through here (issue #55), so one switch turns them off. Mark an element with <c>local:Motion.Appear</c> and it eases
 /// in whenever it becomes visible. Nothing waits for an animation: input works at once, and every property ends at its own value.
 /// </summary>
 public static class Motion
@@ -59,6 +59,18 @@ public static class Motion
         }
         if (spec.OffsetX != 0) move.BeginAnimation(TranslateTransform.XProperty, Ease(spec.OffsetX, spec));
         if (spec.OffsetY != 0) move.BeginAnimation(TranslateTransform.YProperty, Ease(spec.OffsetY, spec));
+    }
+
+    /// <summary>A tab or menu springs to its size. An element already transformed for another reason is left alone.</summary>
+    public static void Pop(FrameworkElement element)
+    {
+        if (!Enabled || element.RenderTransform is { } other && other != Transform.Identity && other is not ScaleTransform) return;
+        var scale = new ScaleTransform(1, 1);
+        element.RenderTransformOrigin = new Point(0.5, 0.5);
+        element.RenderTransform = scale;
+        var spec = MotionRules.For(MotionKind.Pop);
+        scale.BeginAnimation(ScaleTransform.ScaleXProperty, Ease(0.94, spec));
+        scale.BeginAnimation(ScaleTransform.ScaleYProperty, Ease(0.94, spec));
     }
 
     // ---------- covers ----------

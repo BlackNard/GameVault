@@ -3,7 +3,7 @@ using GameVault.Infrastructure.Saves;
 namespace GameVault.Tests;
 public sealed class SaveSourceTests:IDisposable
 {
-    private readonly string root=Path.Combine(Path.GetTempPath(),"GameVault source tests",Guid.NewGuid().ToString("N"));
+    private readonly string root=Path.Combine(Path.GetTempPath(),"Geemo source tests",Guid.NewGuid().ToString("N"));
     private ApplicationPaths Paths=>ApplicationPaths.FromRoot(Path.Combine(root,"app"));
     private SaveSourcePolicy Policy=>new(Paths,[Path.Combine(root,"documents")]);
     [Fact] public void MissingEmptyAndReadableSourcesRemainDistinct()

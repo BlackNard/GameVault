@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class ApplicationWorkspaceTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault tests", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo tests", Guid.NewGuid().ToString("N"));
 
     public ApplicationWorkspaceTests() => Directory.CreateDirectory(root);
 

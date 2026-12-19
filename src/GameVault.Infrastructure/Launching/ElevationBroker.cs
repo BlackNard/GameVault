@@ -20,7 +20,7 @@ public static partial class ElevationBroker
 
     internal static IGameProcess Launch(string executable, string workingDirectory, string arguments) => LaunchWithHelper(executable, workingDirectory, arguments, (pipe, parent) =>
     {
-        var app = Environment.ProcessPath ?? throw new IOException("GameVault's executable could not be located.");
+        var app = Environment.ProcessPath ?? throw new IOException("Geemo's executable could not be located.");
         var start = new ProcessStartInfo(app) { UseShellExecute = true, Verb = "runas", WorkingDirectory = AppContext.BaseDirectory };
         start.ArgumentList.Add("--launch-helper"); start.ArgumentList.Add(pipe); start.ArgumentList.Add(parent.ToString(System.Globalization.CultureInfo.InvariantCulture));
         return Process.Start(start) ?? throw new IOException("Windows did not start the administrator launch helper.");
@@ -61,7 +61,7 @@ public static partial class ElevationBroker
         { throw new IOException("The administrator launch helper disconnected. Check whether the game opened before trying Play again.", error); }
     }
 
-    // Called only by the dedicated helper entry point; it does not initialize any GameVault data.
+    // Called only by the dedicated helper entry point; it does not initialize any Geemo data.
     public static async Task<int> RunHelperAsync(string pipeName, int parentId)
     {
         if (!pipeName.StartsWith("GameVault.Elevation.", StringComparison.Ordinal) ||

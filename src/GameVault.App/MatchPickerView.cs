@@ -31,15 +31,15 @@ public sealed class MatchPickerView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
-        var title = new TextBlock { Text = "Find the right game", FontSize = 26, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) };
-        SettingHelp.SetText(title, "Search the stores and Wikidata by title, then choose the game you actually have. GameVault remembers your choice and never changes it on its own. Anything you wrote yourself stays.");
+        var title = new TextBlock { Text = "Find the right game", FontSize = 26, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) }.AsTitle();
+        SettingHelp.SetText(title, "Search the stores and Wikidata by title, then choose the game you actually have. Geemo remembers your choice and never changes it on its own. Anything you wrote yourself stays.");
         header.Children.Add(title);
         var bar = new DockPanel();
         DockPanel.SetDock(searchButton, Dock.Right);
@@ -99,7 +99,7 @@ public sealed class MatchPickerView : UserControl
 
     private void AddRow(MatchCandidate candidate)
     {
-        var panel = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) };
+        var panel = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) }.Rounded();
         panel.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var row = new DockPanel();
         var choose = new Button { Content = "Use this game", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };

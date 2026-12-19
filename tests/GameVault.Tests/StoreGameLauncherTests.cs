@@ -4,7 +4,7 @@ namespace GameVault.Tests;
 
 public sealed class StoreGameLauncherTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault store tests", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo store tests", Guid.NewGuid().ToString("N"));
     private string FileAt(string relative, string text = "fixture") { var path = Path.GetFullPath(Path.Combine(root, relative)); Directory.CreateDirectory(Path.GetDirectoryName(path)!); File.WriteAllText(path, text); return path; }
     private StoreGameLauncher Launcher() => new(Path.Combine(root, "EpicManifests"), _ => throw new InvalidOperationException("Tests must never activate a store"));
 

@@ -43,14 +43,14 @@ public partial class MainWindow
     {
         Loaded -= ShowPreviousRunNotice;
         if (App.PreviousRun is not { PreviousRunEndedUnexpectedly: true }) return;
-        PostNotice(new Notice(UnexpectedExitId, NoticeKind.UnexpectedExit, "GameVault did not close normally last time",
+        PostNotice(new Notice(UnexpectedExitId, NoticeKind.UnexpectedExit, "Geemo did not close normally last time",
             "If something went wrong, save a diagnostics package to attach to a bug report.", DateTimeOffset.UtcNow, true, "Save diagnostics"),
             () => CreateDiagnosticsClicked(this, new RoutedEventArgs()));
     }
 
     private async void CreateDiagnosticsClicked(object sender, RoutedEventArgs e)
     {
-        if (busy || editorOpen || quitPreparing || InlinePrompts.IsOpen(this)) { ShowToast("GameVault is busy", "Finish what you are doing first, then try again.", true); return; }
+        if (busy || editorOpen || quitPreparing || InlinePrompts.IsOpen(this)) { ShowToast("Geemo is busy", "Finish what you are doing first, then try again.", true); return; }
         var includeNames = DiagnosticsGameNames.IsChecked == true;
         busy = true; UpdateButtons();
         try
@@ -64,7 +64,7 @@ public partial class MainWindow
             var folder = NativePickers.Folder(this, "Choose where to save the diagnostics package");
             if (folder is null) return;
             var zip = await Task.Run(() => DiagnosticsPackage.Create(paths, input, folder));
-            ShowToast("Diagnostics package saved", Path.GetFileName(zip), false, "Show in folder", () => Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{zip}\"") { UseShellExecute = true }));
+            ShowToast(voice.Say(GeemoMoment.DiagnosticsSaved), Path.GetFileName(zip), false, "Show in folder", () => Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{zip}\"") { UseShellExecute = true }));
         }
         catch (Exception error) when (IsExpected(error) || error is System.ComponentModel.Win32Exception or System.Runtime.InteropServices.COMException)
         {

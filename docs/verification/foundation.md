@@ -11,7 +11,7 @@ Dates: 2026-11-10 to 2026-11-11 (Asia/Amman). This is a development starter buil
 - Tests exercise relative/blank roots, spaces/trailing separators, path normalization, missing/unusable directories, exclusive access, release/reopen, independent portable roots, and no prematurely created profile data/probe leftovers.
 - On 2026-11-11, launched the self-contained executable and inspected its actual window. Text and profile-path binding rendered correctly. Maximizing and restoring the window preserved a readable layout.
 - Launched a second process against the same application root. It displayed the actionable startup warning; dismissing it left the original window open.
-- Closed the main window, confirmed no GameVault windows remained, restarted successfully, and closed it again. No Data or Profiles directories were created.
+- Closed the main window, confirmed no Geemo windows remained, restarted successfully, and closed it again. No Data or Profiles directories were created.
 - Independent read-only code review found no critical or important issues. Corrected its one minor README inconsistency about the approved stack and profile identifiers.
 
 ## Initial resource baseline

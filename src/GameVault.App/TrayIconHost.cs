@@ -17,16 +17,16 @@ internal sealed class TrayIconHost:IDisposable
         this.review=review;
         try
         {
-            var show=new Forms.ToolStripMenuItem("Open GameVault");show.Click+=(_,_)=>open();
-            var exit=new Forms.ToolStripMenuItem("Quit GameVault");exit.Click+=(_,_)=>quit();menu.Items.Add(show);menu.Items.Add(alerts);menu.Items.Add(new Forms.ToolStripSeparator());menu.Items.Add(exit);
-            icon.Icon=image;icon.Text="GameVault";icon.ContextMenuStrip=menu;icon.MouseClick+=(_,e)=>{if(e.Button==Forms.MouseButtons.Left)open();};
+            var show=new Forms.ToolStripMenuItem("Open Geemo");show.Click+=(_,_)=>open();
+            var exit=new Forms.ToolStripMenuItem("Quit Geemo");exit.Click+=(_,_)=>quit();menu.Items.Add(show);menu.Items.Add(alerts);menu.Items.Add(new Forms.ToolStripSeparator());menu.Items.Add(exit);
+            icon.Icon=image;icon.Text="Geemo";icon.ContextMenuStrip=menu;icon.MouseClick+=(_,e)=>{if(e.Button==Forms.MouseButtons.Left)open();};
             icon.BalloonTipClicked+=(_,_)=>{if(balloonGameId is Guid id)review(id);};icon.Visible=true;Update(0,[]);
         }
         catch{Dispose();throw;}
     }
     public void Update(int active,BackupAlert[] pending)
     {
-        if(disposed)return;icon.Text=active>0?$"GameVault — {active} active session(s)":"GameVault — tracking and backups ready";
+        if(disposed)return;icon.Text=active>0?$"Geemo — {active} active session(s)":"Geemo — tracking and backups ready";
         var next=string.Join("|",pending.Select(a=>a.GameId.ToString("N")+a.GameName));if(signature==next&&alerts.Text!="Backup alerts")return;signature=next;
         foreach(Forms.ToolStripItem item in alerts.DropDownItems.Cast<Forms.ToolStripItem>().ToArray()){alerts.DropDownItems.Remove(item);item.Dispose();}
         alerts.Text=$"Backup alerts ({pending.Length})";alerts.Enabled=pending.Length>0;
@@ -40,8 +40,8 @@ internal sealed class TrayIconHost:IDisposable
     {
         if(!Available)return;balloonGameId=alert.GameId;
         var confirm=GameVault.Core.SaveConfirmation.IsNeeded(alert.Message);
-        icon.ShowBalloonTip(8000,confirm?"GameVault: "+GameVault.Core.SaveConfirmation.Title:"GameVault backup needs attention",
-            Clean(alert.GameName,80)+(confirm?": click to confirm its save folder so it can be backed up.":": saves were not backed up. Click to review save locations or retry in GameVault."),Forms.ToolTipIcon.Warning);
+        icon.ShowBalloonTip(8000,confirm?"Geemo: "+GameVault.Core.SaveConfirmation.Title:"Geemo backup needs attention",
+            Clean(alert.GameName,80)+(confirm?": click to confirm its save folder so it can be backed up.":": saves were not backed up. Click to review save locations or retry in Geemo."),Forms.ToolTipIcon.Warning);
     }
     private static string Clean(string value,int limit)=>new string(value.Replace('&',' ').Where(c=>!char.IsControl(c)).Take(limit).ToArray());
     public void Dispose()

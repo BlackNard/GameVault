@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 
 public sealed class PlayActionTests : IAsyncLifetime
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault play actions", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo play actions", Guid.NewGuid().ToString("N"));
     private readonly RecordingProcesses processes = new();
     private readonly RecordingHooks hooks = new();
     private ApplicationPaths paths = null!;

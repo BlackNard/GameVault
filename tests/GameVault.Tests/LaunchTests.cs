@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 
 public sealed class LaunchTests : IAsyncLifetime
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault launch tests", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo launch tests", Guid.NewGuid().ToString("N"));
     private readonly FakeProcesses processes = new();
     private ApplicationPaths paths = null!;
     private AppDataStore store = null!;

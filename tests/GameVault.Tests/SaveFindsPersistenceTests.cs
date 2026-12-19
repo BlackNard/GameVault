@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 /// <summary>The folders seen while playing and the ones the player rejected, in their own per-game document (issue #111).</summary>
 public sealed class SaveFindsPersistenceTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault finds", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo finds", Guid.NewGuid().ToString("N"));
     private readonly Guid id = Guid.NewGuid();
     private ApplicationPaths Paths => ApplicationPaths.FromRoot(Path.Combine(root, "app"));
     private AppDataStore Store => new(Paths);

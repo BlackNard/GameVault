@@ -131,7 +131,7 @@ public sealed partial class ListsView : UserControl
             strip.Children.Add(tile);
         }
         var panel = new StackPanel { Width = strip.Width };
-        panel.Children.Add(new Border { Child = strip, CornerRadius = new CornerRadius(8), ClipToBounds = true });
+        panel.Children.Add(new Border { Child = strip, ClipToBounds = true }.Rounded());
         panel.Children.Add(new TextBlock { Text = name, FontSize = 16, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(2, 10, 0, 2), ToolTip = name });
         panel.Children.Add(Muted(count == 1 ? "1 game" : count.ToString(CultureInfo.CurrentCulture) + " games"));
         var card = Card(panel, "Open " + name);
@@ -145,7 +145,7 @@ public sealed partial class ListsView : UserControl
     {
         page.Children.Add(Header("♥ Favourites", ("‹ All lists", () => Open(null))));
         var favourites = document.Favourites.Where(games.ContainsKey).Select(f => games[f]).ToArray();
-        if (favourites.Length == 0) { page.Children.Add(Muted("No favourites yet. Mark a game with Favourite on its page or in its menu.")); return; }
+        if (favourites.Length == 0) { page.Children.Add(GeemoScreen.Saying("Pick your favourites and I'll keep them here.", 8)); page.Children.Add(Muted("No favourites yet. Mark a game with Favourite on its page or in its menu.")); return; }
         var grid = new WrapPanel();
         for (var i = 0; i < Math.Min(shown, favourites.Length); i++)
         {
@@ -334,7 +334,7 @@ public sealed partial class ListsView : UserControl
             header.Children.Add(button);
         }
         header.Children.Add(new TextBlock { Text = title, FontSize = 30, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, MaxWidth = 700,
-            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 18, 0) });
+            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 18, 0) }.AsTitle());
         return header;
     }
 
@@ -357,7 +357,7 @@ public sealed partial class ListsView : UserControl
         var layers = new Grid();
         layers.Children.Add(initial);
         layers.Children.Add(image);
-        var border = new Border { Width = width, Height = height, CornerRadius = new CornerRadius(12), ClipToBounds = true, Child = layers };
+        var border = new Border { Width = width, Height = height, ClipToBounds = true, Child = layers }.Rounded("AppRadiusSmall").Rounded();
         border.SetResourceReference(Border.BackgroundProperty, "AppSurface");
         border.Clip = new RectangleGeometry(new Rect(0, 0, width, height), 10, 10);
         if (file is not null) LoadInto(image, initial, file);
@@ -372,7 +372,7 @@ public sealed partial class ListsView : UserControl
 
     private static Border Badge(string text, HorizontalAlignment across, VerticalAlignment down) => new()
     {
-        HorizontalAlignment = across, VerticalAlignment = down, Margin = new Thickness(10), Padding = new Thickness(9, 3, 9, 3), CornerRadius = new CornerRadius(11),
+        HorizontalAlignment = across, VerticalAlignment = down, Margin = new Thickness(10), Padding = new Thickness(9, 3, 9, 3), 
         Background = new SolidColorBrush(Color.FromArgb(0xCC, 0x0E, 0x14, 0x1D)),
         Child = new TextBlock { Text = text, FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = new SolidColorBrush(Color.FromRgb(0xED, 0xF2, 0xF8)) }
     };

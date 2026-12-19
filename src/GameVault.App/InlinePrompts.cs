@@ -31,6 +31,7 @@ internal static class InlinePrompts
             if (!window.IsLoaded || !window.IsVisible) return MessageBoxResult.Cancel;
             if (window.Content is not Grid root)
                 throw new InvalidOperationException("Inline prompts require the shell's root Grid.");
+            SoundPlayback.App.Play(GameVault.Core.GeemoSound.Dialog);
             return await PresentAsync(window, root, message, title, buttons, defaultResult);
         }
         finally { gate.Release(); }
@@ -59,7 +60,15 @@ internal static class InlinePrompts
         AutomationProperties.SetLiveSetting(body, AutomationLiveSetting.Assertive);
         AutomationProperties.SetName(overlay, title);
         AutomationProperties.SetName(body, message);
-        panel.Children.Add(heading);
+        var face = new Image { Width = 40, Height = 46, Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center };
+        GeemoLife.SetMood(face, GameVault.Core.GeemoMood.Idle);
+        GeemoLife.SetRank(face, GameVault.Core.GeemoStage.Overlay);
+        DockPanel.SetDock(face, Dock.Left);
+        var top = new DockPanel();
+        top.Children.Add(face);
+        heading.VerticalAlignment = VerticalAlignment.Center;
+        top.Children.Add(heading.AsTitle());
+        panel.Children.Add(top);
         panel.Children.Add(body);
         var actions = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right };
         var choices = Choices(buttons);

@@ -56,7 +56,7 @@ public partial class MainWindow
             SteamUnlinkButton.Visibility = state.Link is not null ? Visibility.Visible : Visibility.Collapsed;
             SteamFindButton.Visibility = state.Link is null && state.Message is null && steamOffer is null ? Visibility.Visible : Visibility.Collapsed;
             if (steamOffer is null)
-                SteamStatus.Text = state.Message ?? (state.Link is { } link ? $"Linked to “{link.SteamName}” on Steam. Steam's hours are read again when GameVault starts." : "Add the hours Steam recorded for this game.");
+                SteamStatus.Text = state.Message ?? (state.Link is { } link ? $"Linked to “{link.SteamName}” on Steam. Steam's hours are read again when Geemo starts." : "Add the hours Steam recorded for this game.");
             SteamSection.Header = state.Link is not null && !state.Active ? "Steam hours · needs attention" : "Steam hours";
             ApplySteamTotal();
         }
@@ -80,7 +80,7 @@ public partial class MainWindow
             return;
         }
         DetailTime.Text = LibraryItemView.FormatSeconds(totals.TotalSeconds);
-        HeroPlaytimeDetail.Text = $"GameVault {SteamTime(totals.GameVaultSeconds)} · Steam {SteamTime(totals.SteamSeconds)}";
+        HeroPlaytimeDetail.Text = $"Geemo {SteamTime(totals.GameVaultSeconds)} · Steam {SteamTime(totals.SteamSeconds)}";
         HeroPlaytimeDetail.Visibility = Visibility.Visible;
     }
 
@@ -135,7 +135,7 @@ public partial class MainWindow
     {
         var panel = new StackPanel { Width = 240 };
         panel.Children.Add(Muted(label));
-        var frame = new Border { Height = 112, Margin = new Thickness(0, 6, 0, 8), CornerRadius = new CornerRadius(6), ClipToBounds = true };
+        var frame = new Border { Height = 112, Margin = new Thickness(0, 6, 0, 8), ClipToBounds = true }.Rounded("AppRadiusSmall");
         frame.SetResourceReference(Border.BackgroundProperty, "AppRaised");
         if (!string.IsNullOrEmpty(picture) && (HeroImages.IsAllowedUrl(picture) || File.Exists(picture)))
             try
@@ -153,7 +153,7 @@ public partial class MainWindow
         panel.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         panel.Children.Add(Muted(developers is { Length: > 0 } ? string.Join(", ", developers.Take(2)) : "Developer unknown", new Thickness(0, 2, 0, 0)));
         panel.Children.Add(Muted(year?.ToString() ?? "Release year unknown", new Thickness(0, 2, 0, 0)));
-        var card = new Border { Child = panel, Padding = new Thickness(12), Margin = new Thickness(0, 0, 12, 8), CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1) };
+        var card = new Border { Child = panel, Padding = new Thickness(12), Margin = new Thickness(0, 0, 12, 8), BorderThickness = new Thickness(1) }.Rounded();
         card.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         card.SetResourceReference(Border.BackgroundProperty, "AppSurface");
         return card;

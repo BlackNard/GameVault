@@ -27,10 +27,10 @@ public sealed class FormView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new DockPanel();
-        var heading = new TextBlock { Text = title, FontSize = 24, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 16) };
+        var heading = new TextBlock { Text = title, FontSize = 24, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 16) }.AsTitle();
         DockPanel.SetDock(heading, Dock.Top);
         root.Children.Add(heading);
         var footer = new DockPanel { Margin = new Thickness(0, 16, 0, 0) };
@@ -79,7 +79,7 @@ public sealed class FormView : UserControl
         catch (Exception error) when (error is ArgumentException or IOException or UnauthorizedAccessException) { notice.Text = error.Message.Split(" (Parameter")[0]; }
         catch (Exception error) when (error is not OutOfMemoryException)
         {
-            // A fault in saving must never close GameVault: it is written to the log and shown in the form.
+            // A fault in saving must never close Geemo: it is written to the log and shown in the form.
             GameVault.Infrastructure.Diagnostics.AppLog.Error("A form could not be saved", error);
             notice.Text = "This could not be saved. " + error.Message;
         }

@@ -10,7 +10,7 @@ namespace GameVault.App;
 // The rest of "About this game", shown on demand (issue #76): more facts, tags, features and languages, the long text, requirements, links and screenshots.
 public partial class MainWindow
 {
-    /// <summary>Sections the player opened, kept open on other game pages while GameVault runs.</summary>
+    /// <summary>Sections the player opened, kept open on other game pages while Geemo runs.</summary>
     private readonly HashSet<string> openSections = new(StringComparer.Ordinal);
 
     private void RememberSection(Expander section, string key)
@@ -37,7 +37,7 @@ public partial class MainWindow
 
     private static Border Chip(string text)
     {
-        var chip = new Border { CornerRadius = new CornerRadius(10), Padding = new Thickness(9, 3, 9, 3), Margin = new Thickness(0, 0, 6, 6), Child = new TextBlock { Text = text, FontSize = 12.5 } };
+        var chip = new Border { Padding = new Thickness(9, 3, 9, 3), Margin = new Thickness(0, 0, 6, 6), Child = new TextBlock { Text = text, FontSize = 12.5 } }.Rounded();
         chip.SetResourceReference(Border.BackgroundProperty, "AppRaised");
         return chip;
     }
@@ -125,7 +125,7 @@ public partial class MainWindow
                     image.DecodePixelWidth = 360;
                     image.CacheOption = BitmapCacheOption.OnLoad;
                     image.EndInit();
-                    strip.Children.Add(new Border { CornerRadius = new CornerRadius(6), ClipToBounds = true, Margin = new Thickness(0, 0, 8, 8), Child = new Image { Source = image, Width = 360, Stretch = System.Windows.Media.Stretch.Uniform } });
+                    strip.Children.Add(new Border { ClipToBounds = true, Margin = new Thickness(0, 0, 8, 8), Child = new Image { Source = image, Width = 360, Stretch = System.Windows.Media.Stretch.Uniform } }.Rounded("AppRadiusSmall"));
                 }
                 catch (Exception error) when (error is UriFormatException or NotSupportedException or InvalidOperationException or IOException) { }
             }
@@ -151,7 +151,7 @@ public partial class MainWindow
             caption.FontSize = 12;
             panel.Children.Add(caption);
             panel.Children.Add(new TextBlock { Text = GameOverviewRules.Hours(seconds.Value), FontSize = 22, Margin = new Thickness(0, 2, 0, 0) });
-            var card = new Border { CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 10, 10), MinWidth = 130, Child = panel };
+            var card = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 10, 10), MinWidth = 130, Child = panel }.Rounded();
             card.SetResourceReference(Border.BorderBrushProperty, "AppLine");
             card.SetResourceReference(Border.BackgroundProperty, "AppSurface");
             TimeToBeatCards.Children.Add(card);

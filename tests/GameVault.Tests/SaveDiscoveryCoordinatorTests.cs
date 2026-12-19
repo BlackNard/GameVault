@@ -4,7 +4,7 @@ using GameVault.Infrastructure.Storage;
 namespace GameVault.Tests;
 public sealed class SaveDiscoveryCoordinatorTests:IDisposable
 {
-    private readonly string root=Path.Combine(Path.GetTempPath(),"GameVault lifecycle discovery",Guid.NewGuid().ToString("N"));
+    private readonly string root=Path.Combine(Path.GetTempPath(),"Geemo lifecycle discovery",Guid.NewGuid().ToString("N"));
     [Fact] public async Task SaveCreatedDuringFirstSessionIsFoundAndFinalExitScanIsDrained()
     {
         var paths=ApplicationPaths.FromRoot(Path.Combine(root,"app"));Directory.CreateDirectory(paths.Root);var store=new AppDataStore(paths);await store.InitializeAsync();var id=Guid.NewGuid();

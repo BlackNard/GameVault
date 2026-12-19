@@ -9,7 +9,7 @@ public sealed record RecapBar(string Label, double Fraction, string Value);
 /// <summary>One slide of the year recap: a short heading, one big thing, a line or two under it, optionally bars and a game whose cover is shown.</summary>
 public sealed record RecapSlide(RecapKind Kind, string Heading, string Big, string Caption, RecapBar[] Bars, Guid? CoverGameId = null);
 
-/// <summary>The year recap (issue #117): a look back at one year, told only from the play GameVault recorded. Slides with nothing to say are left out.</summary>
+/// <summary>The year recap (issue #117): a look back at one year, told only from the play Geemo recorded. Slides with nothing to say are left out.</summary>
 public static class YearRecap
 {
     private const int TopShown = 5, CompletedShown = 5;
@@ -81,7 +81,7 @@ public static class YearRecap
         }
 
         var undated = games.Sum(g => g.UndatedSeconds) > 0;
-        slides.Add(new(RecapKind.Closing, $"That was {year}", "Thanks for playing", "Made on this PC from the play GameVault recorded." +
+        slides.Add(new(RecapKind.Closing, $"That was {year}", "Thanks for playing", "Made on this PC from the play Geemo recorded." +
             (undated ? " Time with no date (Steam hours, added time) is not counted." : ""), []));
         return [.. slides];
     }

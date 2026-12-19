@@ -22,10 +22,10 @@ if ((Get-Content -Raw -LiteralPath (Join-Path $root 'scripts/build-installer.ps1
     $problems.Add('scripts/build-installer.ps1 no longer checks the payload against Directory.Build.props.')
 }
 if ($PublishDirectory) {
-    $exe = Join-Path $PublishDirectory 'GameVault.exe'
+    $exe = Join-Path $PublishDirectory 'Geemo.exe'
     $built = (Get-Item -LiteralPath $exe).VersionInfo.ProductVersion.Split('+')[0]
     $expected = $version
-    if ($built -ne $expected) { $problems.Add("GameVault.exe reports $built but Directory.Build.props says $expected.") }
+    if ($built -ne $expected) { $problems.Add("Geemo.exe reports $built but Directory.Build.props says $expected.") }
 }
 if ($problems.Count -gt 0) { throw ("Version single-source check failed:`n" + ($problems -join "`n")) }
 Write-Host "App version $version is single-sourced and consistent."

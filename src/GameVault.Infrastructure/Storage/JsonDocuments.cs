@@ -43,7 +43,7 @@ internal sealed class JsonDocuments(ManagedPaths paths, Action<string>? beforeCo
                 version.ValueKind != JsonValueKind.Number ||
                 !version.TryGetInt32(out var number)) throw new JsonException();
             if (number != 1) return new(null, DocumentState.Unsupported,
-                $"{Path.GetFileName(file)} uses an unsupported data version ({number}). Use a compatible GameVault version; this file will not be changed.");
+                $"{Path.GetFileName(file)} uses an unsupported data version ({number}). Use a compatible Geemo version; this file will not be changed.");
             var value = json.Deserialize<T>(Options);
             if (value is null || !valid(value)) throw new JsonException();
             return new(value, DocumentState.Ready);

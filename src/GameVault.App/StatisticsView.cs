@@ -28,6 +28,7 @@ public sealed partial class StatisticsView : UserControl
     private readonly Grid comparison = new() { HorizontalAlignment = HorizontalAlignment.Left };
     private readonly StackPanel body = new();
     private readonly TextBlock empty = Muted("Reading your play history…");
+    private readonly GeemoScreen emptyGeemo = GeemoScreen.Saying("No numbers yet. Go play, and I'll count.");
 
     private GamePlay[] games = [];
     private DateOnly today;
@@ -46,13 +47,13 @@ public sealed partial class StatisticsView : UserControl
     public StatisticsView()
     {
         var page = new StackPanel { MaxWidth = 960, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 32) };
-        page.Children.Add(new TextBlock { Text = "Statistics", FontSize = 30, FontWeight = FontWeights.SemiBold });
+        page.Children.Add(new TextBlock { Text = "Statistics", FontSize = 30, FontWeight = FontWeights.SemiBold }.AsTitle());
         notice.Margin = new Thickness(0, 6, 0, 16);
         page.Children.Add(notice);
         recapButton.SetResourceReference(StyleProperty, "PrimaryButton");
         recapButton.Click += (_, _) => { if (recapButton.Tag is int year) RecapRequested?.Invoke(this, year); };
         page.Children.Add(recapButton);
-        page.Children.Add(empty);
+        page.Children.Add(emptyGeemo); page.Children.Add(empty);
 
         foreach (var (value, label) in new[] { (StatsPeriod.Today, "Today"), (StatsPeriod.Week, "This week"), (StatsPeriod.Month, "This month"), (StatsPeriod.Year, "This year"), (StatsPeriod.AllTime, "All time") })
             periodTabs.Children.Add(Tab(label, value, () => { period = value; everyGame = false; RenderPeriod(); }));
@@ -120,7 +121,8 @@ public sealed partial class StatisticsView : UserControl
         notice.Text = string.Join("\n", new[] { "Worked out on this PC from your recorded sessions. Removed games still count." }.Concat(data.Warnings.Take(5)));
         var any = games.Any(g => g.SessionDates.Length > 0 || g.UndatedSeconds > 0);
         empty.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
-        empty.Text = "Nothing recorded yet. Play a game from GameVault and it appears here.";
+        emptyGeemo.Visibility = empty.Visibility;
+        empty.Text = "Nothing recorded yet. Play a game from Geemo and it appears here.";
         body.Visibility = any ? Visibility.Visible : Visibility.Collapsed;
         var years = YearRecap.Years(games, today);
         recapButton.Visibility = years.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -289,7 +291,7 @@ public sealed partial class StatisticsView : UserControl
         panel.Children.Add(caption);
         panel.Children.Add(new TextBlock { Text = value, FontSize = 22, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 2, 0, 0) });
         if (detail is not null) { var small = Muted(detail); small.FontSize = 12; panel.Children.Add(small); }
-        var card = new Border { Child = panel, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), Padding = new Thickness(16, 10, 16, 10), Margin = new Thickness(0, 0, 12, 10), MinWidth = 150 };
+        var card = new Border { Child = panel, BorderThickness = new Thickness(1), Padding = new Thickness(16, 10, 16, 10), Margin = new Thickness(0, 0, 12, 10), MinWidth = 150 }.Rounded();
         card.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         card.SetResourceReference(Border.BackgroundProperty, "AppSurface");
         return card;

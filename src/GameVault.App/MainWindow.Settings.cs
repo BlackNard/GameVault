@@ -1,3 +1,4 @@
+using GameVault.Infrastructure.Storage;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -6,7 +7,7 @@ using GameVault.Core;
 
 namespace GameVault.App;
 
-// Settings in categories with a search (issue #56). The last page is remembered while GameVault runs; Back, Forward and the command palette can open one.
+// Settings in categories with a search (issue #56). The last page is remembered while Geemo runs; Back, Forward and the command palette can open one.
 public partial class MainWindow
 {
     private string settingsCategory = SettingsCatalog.Appearance;
@@ -90,6 +91,33 @@ public partial class MainWindow
             target.BringIntoView();
             if (!target.Focus()) target.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
         }, DispatcherPriority.Loaded);
+    }
+
+    private (System.Windows.Controls.CheckBox Choice, FontArea Area)[] FontChoices =>
+        [(FontTitlesChoice, FontArea.Titles), (FontControlsChoice, FontArea.Controls), (FontTextChoice, FontArea.Text), (FontGeemoChoice, FontArea.Geemo)];
+
+    private void ShowFontChoices()
+    {
+        var was = initializing; initializing = true;
+        foreach (var (choice, area) in FontChoices) choice.IsChecked = !AppFonts.Plain.Contains(area);
+        initializing = was;
+    }
+
+    private void FontChoiceChanged(object sender, RoutedEventArgs e)
+    {
+        if (initializing) return;
+        var (choice, area) = FontChoices.Single(c => ReferenceEquals(c.Choice, sender));
+        try
+        {
+            FontPreference.Set(paths, area, choice.IsChecked == true);
+            AppFonts.Plain = FontPreference.Plain(paths);
+            ThemePalette.Apply(this, settings.Theme);
+        }
+        catch (Exception error) when (IsExpected(error) || error is System.IO.IOException)
+        {
+            ShowFontChoices();
+            ShowToast("Could not save the setting", error.Message, true);
+        }
     }
 
     private async void ReduceMotionChanged(object sender, RoutedEventArgs e)

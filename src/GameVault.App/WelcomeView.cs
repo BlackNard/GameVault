@@ -21,26 +21,20 @@ public sealed class WelcomeView : UserControl
         Embedded = embedded;
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         if (!embedded)
         {
             SetResourceReference(BackgroundProperty, "AppBackground");
             ThemePalette.Apply(this, theme);
         }
         var root = new StackPanel { MaxWidth = 560, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(embedded ? 0 : 8) };
-        root.Children.Add(new TextBlock { Text = "Welcome to GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
-        var intro = new TextBlock
-        {
-            Text = "Your games, saves and notes live on this PC. Start by adding the games you play. You can always do more later.",
-            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 20)
-        };
-        intro.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
-        root.Children.Add(intro);
+        root.Children.Add(new TextBlock { Text = "Welcome to Geemo", FontSize = 28, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
+        root.Children.Add(GeemoScreen.Saying("Hi, I'm Geemo. Add your games. They stay on this PC, and I look after them."));
         root.Children.Add(Row("", "Add a game", "Browse to a game's .exe and give it a name and cover.", "Add a game", WelcomeAction.AddGame, primary: true));
         root.Children.Add(Row("", "Import from Steam, Epic or GOG", "Find games that are already installed through a store and add them in one go.", "Choose from my stores", WelcomeAction.ImportFromStores));
         root.Children.Add(Row("", "Choose a theme", "Preview colour themes, from calm navy to your favourite game's look.", "Browse themes", WelcomeAction.ChooseTheme));
         root.Children.Add(Row("", "Get save locations (optional)", "Download a list of where thousands of games keep their saves, about 18 MB. It is used offline afterwards.", "Download the list", WelcomeAction.DownloadSaveDatabase));
-        root.Children.Add(Row("", "Used GameVault before?", "Bring your games, playtime and save backups from an old GameVault folder. The old folder is not changed.", "Choose the old folder", WelcomeAction.ImportOldFolder));
+        root.Children.Add(Row("", "Used this app before?", "Bring your games, playtime and save backups from an older folder. The old folder is not changed.", "Choose the old folder", WelcomeAction.ImportOldFolder));
         var footer = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
         var close = new Button { Content = embedded ? "Skip for now" : "Close", MinWidth = 120 };
         AutomationProperties.SetName(close, embedded ? "Skip the welcome" : "Close the welcome");
@@ -61,7 +55,7 @@ public sealed class WelcomeView : UserControl
 
     private Border Row(string glyph, string title, string description, string buttonText, WelcomeAction action, bool primary = false)
     {
-        var card = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) };
+        var card = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) }.Rounded();
         card.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         card.SetResourceReference(Border.BackgroundProperty, "AppSurface");
         var grid = new Grid();

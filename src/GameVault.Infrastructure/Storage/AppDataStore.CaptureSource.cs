@@ -7,7 +7,7 @@ public sealed partial class AppDataStore
     private static bool ValidCaptureSource(CaptureSourceSettings value, Guid id) =>
         value.SchemaVersion == 1 && value.GameId == id && Enum.IsDefined(value.Source);
 
-    /// <summary>Which recorder this game uses. A missing file means Auto (NVIDIA App when installed, otherwise GameVault's recorder).</summary>
+    /// <summary>Which recorder this game uses. A missing file means Auto (NVIDIA App when installed, otherwise Geemo's recorder).</summary>
     public Task<StoredDocument<CaptureSourceSettings>> LoadCaptureSourceAsync(Guid id) => Run(() =>
         documents.Read<CaptureSourceSettings>(CaptureSourceFile(id), value => ValidCaptureSource(value, id)));
 

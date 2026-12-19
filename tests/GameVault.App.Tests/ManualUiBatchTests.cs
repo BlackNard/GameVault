@@ -12,11 +12,11 @@ public sealed class ManualUiBatchTests
  private static string Source(string file){var p=new DirectoryInfo(AppContext.BaseDirectory);while(p is not null&&!Directory.Exists(System.IO.Path.Combine(p.FullName,"src","GameVault.App")))p=p.Parent;return File.ReadAllText(System.IO.Path.Combine(p!.FullName,"src","GameVault.App",file));}
  [Fact] public void Shared_expander_uses_a_vector_in_both_states()
  {
-  OnSta(()=>{var styles=(ResourceDictionary)Application.LoadComponent(new Uri("/GameVault;component/Styles.xaml",UriKind.Relative));var e=new Expander{Header="Section",Content=new TextBlock{Text="Content"},Style=(Style)styles[typeof(Expander)]};ThemePalette.Apply(e,"Midnight");e.ApplyTemplate();e.Measure(new(500,300));var icon=e.Template.FindName("Chevron",e);var path=Assert.IsType<System.Windows.Shapes.Path>(icon);Assert.NotNull(path.Data);var closed=path.Data.ToString();e.IsExpanded=true;e.Measure(new(500,300));Assert.NotEqual(closed,path.Data.ToString());Assert.Equal(Visibility.Visible,((ContentPresenter)e.Template.FindName("ExpandedContent",e)).Visibility);});
+  OnSta(()=>{var styles=(ResourceDictionary)Application.LoadComponent(new Uri("/Geemo;component/Styles.xaml",UriKind.Relative));var e=new Expander{Header="Section",Content=new TextBlock{Text="Content"},Style=(Style)styles[typeof(Expander)]};ThemePalette.Apply(e,"Midnight");e.ApplyTemplate();e.Measure(new(500,300));var icon=e.Template.FindName("Chevron",e);var path=Assert.IsType<System.Windows.Shapes.Path>(icon);Assert.NotNull(path.Data);var closed=path.Data.ToString();e.IsExpanded=true;e.Measure(new(500,300));Assert.NotEqual(closed,path.Data.ToString());Assert.Equal(Visibility.Visible,((ContentPresenter)e.Template.FindName("ExpandedContent",e)).Visibility);});
  }
  [Fact] public void Noneditable_selector_keeps_a_compact_height()
  {
-  OnSta(()=>{var styles=(ResourceDictionary)Application.LoadComponent(new Uri("/GameVault;component/Styles.xaml",UriKind.Relative));var combo=new ComboBox{Style=(Style)styles[typeof(ComboBox)],FontSize=14};ThemePalette.Apply(combo,"Midnight");combo.Resources.MergedDictionaries.Add(styles);combo.Items.Add("Completed");combo.SelectedIndex=0;combo.ApplyTemplate();combo.Measure(new(200,100));Assert.Equal(40,combo.DesiredSize.Height,3);});
+  OnSta(()=>{var styles=(ResourceDictionary)Application.LoadComponent(new Uri("/Geemo;component/Styles.xaml",UriKind.Relative));var combo=new ComboBox{Style=(Style)styles[typeof(ComboBox)],FontSize=14};ThemePalette.Apply(combo,"Midnight");combo.Resources.MergedDictionaries.Add(styles);combo.Items.Add("Completed");combo.SelectedIndex=0;combo.ApplyTemplate();combo.Measure(new(200,100));Assert.Equal(40,combo.DesiredSize.Height,3);});
  }
  [Fact] public void Shared_templates_contain_no_corrupted_glyph_text(){var source=Source("Styles.xaml");Assert.DoesNotContain("\u00e2",source);Assert.DoesNotContain("\ufffd",source);}
  [Fact] public void Main_shell_keeps_entire_artwork_and_compact_add_action()
@@ -24,8 +24,8 @@ public sealed class ManualUiBatchTests
   var xml=XDocument.Parse(Source("MainWindow.xaml"));XNamespace ns="http://schemas.microsoft.com/winfx/2006/xaml/presentation",x="http://schemas.microsoft.com/winfx/2006/xaml";
   bool Cover(XElement e)=>e.Attributes().Any(a=>a.Name.LocalName=="Motion.Source"&&a.Value=="{Binding Cover}"); // covers fade in (issue #55)
   var images=xml.Descendants(ns+"Image").Where(e=>Cover(e)||e.Attribute(x+"Name")?.Value=="GameHeroCover").ToArray();Assert.Equal(3,images.Length);Assert.All(images,e=>Assert.Equal("Uniform",e.Attribute("Stretch")?.Value)); // grid card, list row and the game page header: all keep the whole artwork
-  var library=images.First(Cover).Ancestors(ns+"Border").First();Assert.Equal("276",library.Attribute("Height")?.Value);
-  var hero=images.Single(e=>e.Attribute(x+"Name")?.Value=="GameHeroCover").Ancestors(ns+"Border").First();Assert.Equal("96",hero.Attribute("Width")?.Value);Assert.Equal("144",hero.Attribute("Height")?.Value);
+  var library=images.First(Cover).Ancestors().First(e=>e.Name.LocalName=="RoundedBorder");Assert.Equal("276",library.Attribute("Height")?.Value);
+  var hero=images.Single(e=>e.Attribute(x+"Name")?.Value=="GameHeroCover").Ancestors().First(e=>e.Name.LocalName=="RoundedBorder");Assert.Equal("96",hero.Attribute("Width")?.Value);Assert.Equal("144",hero.Attribute("Height")?.Value);
   var add=xml.Descendants(ns+"Button").Single(e=>e.Attribute(x+"Name")?.Value=="AddButton");Assert.Equal("40",add.Attribute("Height")?.Value);Assert.Equal("Center",add.Attribute("VerticalAlignment")?.Value);
   Assert.DoesNotContain("Advanced privacy",Source("MainWindow.xaml"));Assert.DoesNotContain("ClearLegacyArtworkKey",Source("MainWindow.Navigation.cs"));Assert.Contains("Local profile storage",Source("MainWindow.xaml"));
  }

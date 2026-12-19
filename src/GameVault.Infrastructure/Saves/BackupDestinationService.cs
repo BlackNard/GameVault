@@ -50,7 +50,7 @@ public sealed class BackupDestinationService(ApplicationPaths paths)
     {
         // Reuse the save policy's local-path, traversal, protected-root and link checks.
         root=new SaveSourcePolicy(paths).Validate(root);
-        if(SaveSourcePolicy.Overlaps(root,paths.Root))throw new IOException("Backup destinations must be outside the GameVault application folder.");
+        if(SaveSourcePolicy.Overlaps(root,paths.Root))throw new IOException("Backup destinations must be outside the Geemo application folder.");
         if(!Directory.Exists(root))throw new DirectoryNotFoundException("The selected backup disk or folder is unavailable; reconnect it or explicitly choose a new destination.");
         var store=new AppDataStore(paths);
         foreach(var (folderId,_) in ProfileFolders.Enumerate(paths))

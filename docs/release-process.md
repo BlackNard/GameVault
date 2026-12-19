@@ -1,6 +1,6 @@
 # Private draft release procedure
 
-GameVault releases are published only by the owner, normally with one click (below). Each is first prepared as an **unpublished draft**. The repository is public and the license is the root `LICENSE` (source-available, all rights reserved). Packaging does not publish anything, buy a signing certificate or change repository visibility. Releases are unsigned previews until the owner decides on signing.
+Geemo releases are published only by the owner, normally with one click (below). Each is first prepared as an **unpublished draft**. The repository is public and the license is the root `LICENSE` (source-available, all rights reserved). Packaging does not publish anything, buy a signing certificate or change repository visibility. Releases are unsigned previews until the owner decides on signing.
 
 ## One-click publishing
 
@@ -44,7 +44,7 @@ The automatic in-place update ([docs/update-check.md](update-check.md)) download
 
 ## Version numbers
 
-Every release gets a new `GameVaultVersion` in `Directory.Build.props`: raise the last number for fixes and small changes (0.1.1), the middle one when it brings many features (0.2.0). The tag is `v<version>`, the release is named `GameVault <version>`, and the app reports the same number; the update check ([docs/update-check.md](update-check.md)) compares it with the release tags. Publishing refuses a number that is not newer than what is published. Releases up to preview 8 were numbered `0.1.0-preview.N`; every later plain number is newer than they are.
+Every release gets a new `GameVaultVersion` in `Directory.Build.props`: raise the last number for fixes and small changes (0.1.1), the middle one when it brings many features (0.2.0). The tag is `v<version>`, the release is named `Geemo <version>`, and the app reports the same number; the update check ([docs/update-check.md](update-check.md)) compares it with the release tags. Publishing refuses a number that is not newer than what is published. Releases up to preview 8 were numbered `0.1.0-preview.N`; every later plain number is newer than they are.
 
 ## What's new notes
 
@@ -62,7 +62,7 @@ The smoke script:
 4. uses the excluded windowless fixture to read/write synthetic profiles, sessions, notes and backups through the installed runtime/infrastructure;
 5. silently uninstalls, waits for actual cleanup lease release and verifies synthetic data remains.
 
-`exact-draft-asset-smoke-evidence` retains reports/logs for seven days. No owner GameVault window, native wizard interaction or real game is started. This does not replace final Windows client/interactive testing. Smoke failure blocks acceptance; it does not publish or silently modify the draft.
+`exact-draft-asset-smoke-evidence` retains reports/logs for seven days. No owner Geemo window, native wizard interaction or real game is started. This does not replace final Windows client/interactive testing. Smoke failure blocks acceptance; it does not publish or silently modify the draft.
 
 ## License and signing policy before public distribution
 

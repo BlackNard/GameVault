@@ -22,7 +22,7 @@ internal static class PdfNoteWriter
             try { Render(output, entries); }
             catch (Exception e) { failure = e; }
             finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); }
-        }) { IsBackground = true, Name = "GameVault document export" };
+        }) { IsBackground = true, Name = "Geemo document export" };
         thread.SetApartmentState(ApartmentState.STA); thread.Start(); thread.Join();
         if (failure is not null) throw new IOException("The PDF could not be generated. " + failure.Message, failure);
     }
@@ -46,7 +46,7 @@ internal static class PdfNoteWriter
         var paginator = ((IDocumentPaginatorSource)document).DocumentPaginator;
         paginator.PageSize = new Size(width, height); paginator.ComputePageCount();
         if (paginator.PageCount > 2000) throw new IOException("This export exceeds 2,000 pages. Export smaller groups of notes.");
-        using var pdf = new PdfDocument(); pdf.Info.Title = "GameVault notes"; pdf.Info.Author = "GameVault";
+        using var pdf = new PdfDocument(); pdf.Info.Title = "Geemo notes"; pdf.Info.Author = "Geemo";
         for (var index = 0; index < paginator.PageCount; index++)
         {
             using var page = paginator.GetPage(index);
@@ -57,7 +57,7 @@ internal static class PdfNoteWriter
                 drawing.DrawRectangle(Brushes.White, null, rectangle);
                 var brush = new VisualBrush(page.Visual) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = rectangle, Stretch = Stretch.Fill };
                 drawing.DrawRectangle(brush, null, rectangle);
-                var footer = new FormattedText($"GameVault    |    {index + 1} / {paginator.PageCount}", CultureInfo.InvariantCulture,
+                var footer = new FormattedText($"Geemo    |    {index + 1} / {paginator.PageCount}", CultureInfo.InvariantCulture,
                     FlowDirection.LeftToRight, new Typeface("Segoe UI"), 11, Brushes.DimGray, dpi / 96);
                 drawing.DrawText(footer, new Point(56, height - 40));
             }

@@ -19,7 +19,7 @@ public partial class MainWindow
             var data = await Task.Run(() => new StatisticsService(store, SteamHoursLinks).LoadAsync(TimeZoneInfo.Local));
             var today = DateOnly.FromDateTime(DateTime.Now);
             var chosen = year ?? YearRecap.Years(data.Games, today).Cast<int?>().FirstOrDefault();
-            if (chosen is not { } shown) { ShowToast("No recap yet", "Play a game from GameVault and its recap appears here."); return; }
+            if (chosen is not { } shown) { ShowToast("No recap yet", "Play a game from Geemo and its recap appears here."); return; }
             var slides = YearRecap.Slides(data.Games, shown, today);
             if (slides.Length == 0) { ShowToast($"No play recorded in {shown}", "There is nothing to look back on for that year."); return; }
             if (!CanShowWhatsNew()) return;
@@ -29,9 +29,11 @@ public partial class MainWindow
             try
             {
                 var view = new RecapView(settings.Theme, slides, CoverOf);
+                SoundPlayback.App.Play(GameVault.Core.GeemoSound.Recap);
+                recapOpen = true; UpdateNowPlaying();
                 await ShowInlineEditorAsync(view, h => view.Completed += h, h => view.Completed -= h);
             }
-            finally { editorOpen = false; CompleteInlineEditor(); UpdateButtons(); ContinueDeferredQuit(); }
+            finally { editorOpen = false; recapOpen = false; CompleteInlineEditor(); UpdateButtons(); ContinueDeferredQuit(); }
         }
         catch (Exception error) when (IsExpected(error) || error is IOException) { ShowToast("The recap could not be shown", error.Message, true); }
     }

@@ -3,7 +3,7 @@ using GameVault.Infrastructure.Storage;
 namespace GameVault.Tests;
 public sealed class SaveDiscoveryPersistenceTests:IDisposable
 {
-    private readonly string root=Path.Combine(Path.GetTempPath(),"GameVault discovery persistence",Guid.NewGuid().ToString("N"));
+    private readonly string root=Path.Combine(Path.GetTempPath(),"Geemo discovery persistence",Guid.NewGuid().ToString("N"));
     private readonly Guid id=Guid.NewGuid();
     private AppDataStore Store=>new(ApplicationPaths.FromRoot(Path.Combine(root,"app")));
     private GameProfile Profile=>new(1,id,"Game",Path.Combine(root,"game","game.exe"),Path.Combine(root,"game"),[],GameStatus.Playing,20,false,false);

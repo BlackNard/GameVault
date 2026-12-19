@@ -30,15 +30,15 @@ public sealed class ThemePickerView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, current);
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
-        var title = new TextBlock { Text = "Themes", FontSize = 26, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) };
-        SettingHelp.SetText(title, "Each preview is drawn with that theme's own colours. Choose Use this theme and the whole app changes at once; GameVault remembers it next time.");
+        var title = new TextBlock { Text = "Themes", FontSize = 26, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) }.AsTitle();
+        SettingHelp.SetText(title, "Each preview is drawn with that theme's own colours. Choose Use this theme and the whole app changes at once; Geemo remembers it next time.");
         header.Children.Add(title);
         status.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
         header.Children.Add(status);

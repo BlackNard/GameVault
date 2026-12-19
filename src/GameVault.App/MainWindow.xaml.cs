@@ -73,6 +73,7 @@ public partial class MainWindow : Window
         Motion.ReduceMotion = settings.ReduceMotion;
         ReduceMotionChoice.IsChecked = settings.ReduceMotion;
         WatchSavesSwitch.IsChecked = SaveWatchSetting.IsOn(paths);
+        ShowFontChoices();
         CloseToTrayChoice.IsChecked=settings.CloseToTray;BackupNotificationsChoice.IsChecked=settings.NotifyBackupFailures;CheckForUpdatesChoice.IsChecked=settings.CheckForUpdates;AutoUpdateChoice.IsChecked=settings.AutoUpdate;
         MinHeight = Math.Min(MinHeight, SystemParameters.WorkArea.Height);
         MinWidth = Math.Min(MinWidth, SystemParameters.WorkArea.Width);
@@ -89,11 +90,16 @@ public partial class MainWindow : Window
         Loaded += StartUpdateCheckLater;
         Loaded += LoadLibrary;
         usedBefore = snapshot.Games.Any() || settings.WelcomeDismissed;
+        tourDue = !TourSeen.Read(paths);
+        Loaded += ShowTourOnFirstStart;
         Loaded += ShowWhatsNewAfterUpdate;
         InitializePerformanceFeatures();
         InitializeRedesign();
         InitializeCaptureFeatures();
         InitializeShell();
+        InitializeSounds();
+        InitializeTips();
+        InitializeMoods();
     }
 
     private async void LoadLibrary(object sender, RoutedEventArgs e)
@@ -152,6 +158,7 @@ public partial class MainWindow : Window
         GameList.SelectedItem = visible.FirstOrDefault(i => i.Game.Id == selected) ?? visible.FirstOrDefault();
         LibrarySummary.Text = $"{visible.Length} {(removed ? "removed profiles" : "games")} · stored on your device";
         EmptyState.Visibility = visible.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+        EmptyGeemo.Say(removed ? "Nobody has left. Good." : items.Length == 0 ? "Let's fill these shelves." : "I looked everywhere. No match.");
         EmptyHeading.Text = removed ? "No removed profiles here" : items.Length == 0 ? "Make room for your favorites" : "No matching games";
         EmptyDescription.Text = removed ? "Removed games keep their data here so you can restore them." : items.Length == 0 ? "Choose Add game and browse to its executable to start your library." : "Try another search or status. You can also check Removed profiles.";
         UpdateWelcome(removed);
@@ -160,6 +167,7 @@ public partial class MainWindow : Window
         SyncChips();
         UpdateFilterButtons();
         UpdateContinueRow();
+        UpdateGeemo();
     }
 
     private Guid playStateGame;
@@ -192,6 +200,7 @@ public partial class MainWindow : Window
             HeroRating.Value = item.Game.Rating;
             HeroRating.IsEnabled = !item.Game.IsReadOnly && !profile.IsArchived;
             SessionElapsed.Text = item.SessionTime;
+            LastPlayedFact.Text = launches.GetState(profile.Id).Phase == LaunchPhase.Running ? "Playing now" : item.LastPlayedText;
             SessionWarning.Text = item.SessionWarning ?? "";
             DetailExecutable.Text = profile.ExecutablePath;
             DetailWorking.Text = profile.WorkingDirectory;
@@ -199,19 +208,21 @@ public partial class MainWindow : Window
             {
                 summarizedGame=item.Game;
                 DetailSaves.Text="Checking save sources…";_=RefreshSourceSummary(profile.Id);
-                BackupNotice.Text="Checking backup history…";LastBackup.Text="";AttentionCard.Visibility=Visibility.Collapsed;_=RefreshBackupSummary(profile.Id);
+                BackupNotice.Text="Checking backup history…";LastBackup.Text="";SavesFact.Text="Checking…";AttentionCard.Visibility=Visibility.Collapsed;_=RefreshBackupSummary(profile.Id);
             }
             ArchiveButton.Content = profile.IsArchived ? "Restore to library" : "Remove from library";
             var launch = launches.GetState(profile.Id);
             LaunchNotice.Text = launch.Message;
             ShowPlayState(profile.Id, stoppingGames.Contains(profile.Id) ? "Stopping…" : launch.Phase switch { LaunchPhase.Starting => "Starting…", LaunchPhase.Running => "Stop", _ => "Play" });
         }
+        UpdateGeemo();
         UpdateTagsUi(item);
         _ = RefreshAboutAsync(item);
         _ = RefreshPlayActionsAsync(item);
         _ = RefreshSteamAsync(item);
         RefreshGameStats(item);
         _ = RefreshPlaythroughsAsync(item);
+        _ = RefreshRecentSessionsAsync(item);
         UpdateButtons();
         _=RefreshBackupDestinationsAsync();
         if(gameSection=="Media"&&!libraryVisible)_=RefreshCaptureMediaAsync();
@@ -238,7 +249,7 @@ public partial class MainWindow : Window
         SettingsPanel.Visibility = showLibrary ? Visibility.Collapsed : Visibility.Visible;
         OverviewPanel.Visibility = StatisticsPanel.Visibility = JournalPanel.Visibility = ListsPanel.Visibility = Visibility.Collapsed;
         if(!showLibrary){_=RefreshBackupDestinationsAsync();RefreshSavedViewsManager();RefreshMetadataSettingsUi();RefreshSaveDatabaseStatus();_=RefreshObsidianAsync();}
-        else if(IsLoaded)RestoreLibraryFocus();
+        else if(IsLoaded){RestoreLibraryFocus();if(ContinueRow.Visibility==Visibility.Visible){_=RefreshContinueSavesAsync();_=RefreshWeekAsync();}}
         LibraryNav.SetResourceReference(Control.BorderBrushProperty, showLibrary ? "AppAccent" : "AppLine");
         SettingsNav.SetResourceReference(Control.BorderBrushProperty, showLibrary ? "AppLine" : "AppAccent");
         RecordRoute();
@@ -284,6 +295,8 @@ public partial class MainWindow : Window
     private async void ApplyLaunchState(LaunchState state)
     {
         if (stoppingObservation) return;
+        SoundForLaunch(state.GameId, state.Phase);
+        if (state.IsActive) HideTip();
         try
         {
             if (state.Phase == LaunchPhase.Running)
@@ -314,7 +327,7 @@ public partial class MainWindow : Window
         {
             var configuration = await launchSettings.LoadAsync(item.Game.Id);
             var dialog = new LaunchSettingsWindow(settings.Theme, item.Game.Profile, launchSettings, configuration);
-            if (await ShowInlineEditorAsync(dialog,h=>dialog.Completed+=h,h=>dialog.Completed-=h)) { OperationNotice.Text = "Launch settings saved."; _ = RefreshPlayActionsAsync(item); }
+            if (await ShowInlineEditorAsync(dialog,h=>dialog.Completed+=h,h=>dialog.Completed-=h)) { OperationNotice.Text = voice.Say(GeemoMoment.LaunchSettingsSaved) + "."; _ = RefreshPlayActionsAsync(item); }
         }
         catch (Exception error) when (IsExpected(error)) { OperationNotice.Text = error.Message; }
         finally { editorOpen = false; EndOperation(); CompleteInlineEditor(); }
@@ -418,7 +431,7 @@ public partial class MainWindow : Window
             Motion.CrossFade(this, () => ThemePalette.Apply(this, theme));
             if (captureOverlay is not null) ThemePalette.Apply(captureOverlay, theme);
             ThemeName.Text = ThemeCatalog.Find(theme).Name;
-            OperationNotice.Text = "Theme saved. It will be restored next time you open GameVault.";
+            OperationNotice.Text = voice.Say(GeemoMoment.ThemeSaved) + ".";
             return null;
         }
         catch (Exception error) when (IsExpected(error)) { return "Could not save the theme. " + error.Message; }
@@ -540,11 +553,12 @@ public partial class MainWindow : Window
     private void BackupChanged(object? sender,BackupResult result)
     {
         if(Dispatcher.HasShutdownStarted)return;
-        _=Dispatcher.InvokeAsync(()=>{if(stoppingObservation)return;RecordBackupAlert(result);if(backupsView is not null&&backupsView.GameId==result.GameId&&result.Phase!=BackupPhase.Working)_=backupsView.RefreshAsync();if(OverviewVisible&&overviewKind==NavKind.Backups&&result.Phase!=BackupPhase.Working)_=RefreshOverviewAsync();if(GameList.SelectedItem is LibraryItemView item&&item.Game.Id==result.GameId){backupViewRevision++;ApplyBackupSummary(result);}UpdateButtons();});
+        _=Dispatcher.InvokeAsync(()=>{if(stoppingObservation)return;SoundForBackup(result.Phase);MoodForBackup(result);RecordBackupAlert(result);ShowContinueSaves(result);if(backupsView is not null&&backupsView.GameId==result.GameId&&result.Phase!=BackupPhase.Working)_=backupsView.RefreshAsync();if(OverviewVisible&&overviewKind==NavKind.Backups&&result.Phase!=BackupPhase.Working)_=RefreshOverviewAsync();if(GameList.SelectedItem is LibraryItemView item&&item.Game.Id==result.GameId){backupViewRevision++;ApplyBackupSummary(result);}UpdateButtons();});
     }
     private void ApplyBackupSummary(BackupResult result)
     {
         BackupNotice.Text=result.Message;
+        ShowSavesFact(result);
         // The overview only speaks up when there is something to do.
         var attention=result.Phase is BackupPhase.Blocked or BackupPhase.Failed;
         AttentionCard.Visibility=attention?Visibility.Visible:Visibility.Collapsed;

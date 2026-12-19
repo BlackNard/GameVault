@@ -6,7 +6,7 @@ using GameVault.Infrastructure.Storage;
 namespace GameVault.Tests;
 public sealed class BackupHistoryTests : IDisposable
 {
-    private readonly string root=Path.Combine(Path.GetTempPath(),"GameVault retention",Guid.NewGuid().ToString("N"));
+    private readonly string root=Path.Combine(Path.GetTempPath(),"Geemo retention",Guid.NewGuid().ToString("N"));
     private readonly Guid id=Guid.NewGuid();
     private ApplicationPaths Paths=>ApplicationPaths.FromRoot(Path.Combine(root,"app"));
     private AppDataStore Store=>new(Paths);

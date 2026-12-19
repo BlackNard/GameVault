@@ -29,6 +29,7 @@ public partial class MainWindow
     {
         ToastHost.ItemsSource = toastViews;
         InitializeNotices();
+        InitializeRail();
         toastQueue.Changed += (_, _) => SyncToasts();
         // Every message the app already writes to the old status line becomes a toast; the old line stays hidden.
         DependencyPropertyDescriptor.FromProperty(TextBlock.TextProperty, typeof(TextBlock)).AddValueChanged(OperationNotice, (_, _) => OperationNoticeChanged());
@@ -45,6 +46,8 @@ public partial class MainWindow
     {
         if (isError) GameVault.Infrastructure.Diagnostics.AppLog.Warn(title + (detail is null ? "" : ": " + detail));
         toastQueue.Add(title, detail, isError, actionLabel, action);
+        if (isError) { HideTip(); problemUntil = DateTimeOffset.UtcNow + ProblemLasts; }
+        SoundPlayback.App.Play(isError ? GeemoSound.Problem : GeemoSound.Notice);
     }
 
     private static readonly string[] PageLabels = ["Sessions & notes · ", "Save sources · ", "Backups · "];
@@ -55,6 +58,7 @@ public partial class MainWindow
         if (string.IsNullOrWhiteSpace(text) || PageLabels.Any(label => text.StartsWith(label, StringComparison.Ordinal))) return;
         var (title, detail) = ToastText.Split(text);
         toastQueue.Add(title, detail, ToastText.LooksLikeProblem(text));
+        SoundPlayback.App.Play(ToastText.LooksLikeProblem(text) ? GeemoSound.Problem : GeemoSound.Notice);
     }
 
     private void SyncToasts()
@@ -109,6 +113,7 @@ public partial class MainWindow
         var name = route.GameId is Guid id ? items.FirstOrDefault(i => i.Game.Id == id)?.Name : null;
         BreadcrumbText.Text = NavBreadcrumb.Text(route, name);
         UpdateRailSelection(route);
+        PlaythroughHost.Visibility = notesView is not null ? Visibility.Visible : Visibility.Collapsed;
         UpdateRecent();
     }
 
@@ -171,10 +176,7 @@ public partial class MainWindow
                 if (GameList.ItemsSource is not IEnumerable<LibraryItemView> shown || !shown.Contains(item))
                 {
                     // The game is hidden by the current search or filter: show everything of its kind so it can be selected.
-                    initializing = true;
-                    Search.Text = ""; StatusFilter.SelectedIndex = 0; ratingFilter = GameVault.Core.RatingFilters.Any; RemovedFilter.IsChecked = item.Game.Profile?.IsArchived == true;
-                    initializing = false;
-                    ApplyFilters(item.Game.Id);
+                    ShowUnfiltered(item);
                 }
                 GameList.SelectedItem = item;
                 ShowSelection(); ShowGamePage(); ShowGameSection(route.Section ?? "Overview");
@@ -214,6 +216,9 @@ public partial class MainWindow
     private void UpdateNowPlaying()
     {
         var running = launches.GetActiveStates().FirstOrDefault(s => s.Phase == LaunchPhase.Running);
+        UpdateMood(running is not null);
+        UpdateContinuePlay();
+        UpdateGeemo();
         if (running is null)
         {
             nowPlayingGame = null;

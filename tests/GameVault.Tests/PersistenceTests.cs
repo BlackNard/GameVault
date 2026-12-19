@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 
 public sealed class PersistenceTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault persistence", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo persistence", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
 
@@ -113,7 +113,7 @@ public sealed class PersistenceTests : IDisposable
         await store.InitializeAsync();
         await store.SaveSettingsAsync(AppSettings.Default with { Theme = "Crimson" });
         using var backup = JsonDocument.Parse(await File.ReadAllTextAsync(SettingsFile + ".bak"));
-        Assert.Equal("Midnight", backup.RootElement.GetProperty("theme").GetString());
+        Assert.Equal(ThemeCatalog.DefaultId, backup.RootElement.GetProperty("theme").GetString());
         Assert.Empty(Directory.GetFiles(paths.Data, "*.tmp"));
     }
 
@@ -143,7 +143,7 @@ public sealed class PersistenceTests : IDisposable
         await File.WriteAllTextAsync(SettingsFile, "broken");
         var snapshot = await store.InitializeAsync();
         Assert.Equal(DocumentState.Recovered, snapshot.Settings.State);
-        Assert.Equal("Midnight", snapshot.Settings.Value!.Theme);
+        Assert.Equal(ThemeCatalog.DefaultId, snapshot.Settings.Value!.Theme);
         Assert.True(snapshot.Settings.IsReadOnly);
         await Assert.ThrowsAsync<IOException>(() => store.SaveSettingsAsync(AppSettings.Default));
         Assert.Equal("broken", await File.ReadAllTextAsync(SettingsFile));
@@ -199,7 +199,7 @@ public sealed class PersistenceTests : IDisposable
         {
             await Assert.ThrowsAsync<IOException>(() => store.SaveSettingsAsync(AppSettings.Default with { Theme = "Crimson" }));
         }
-        Assert.Equal("Midnight", (await store.InitializeAsync()).Settings.Value!.Theme);
+        Assert.Equal(ThemeCatalog.DefaultId, (await store.InitializeAsync()).Settings.Value!.Theme);
         Assert.Empty(Directory.GetFiles(paths.Data, "*.tmp"));
     }
 

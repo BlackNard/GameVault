@@ -1,26 +1,26 @@
 # Manual acceptance checklist
 
-Use the build folder you were given (private test data already imported). Quit GameVault with its **Quit** button when you finish so test data can be refreshed. Tick a box only after you saw it work. Anything that does not match: write the exact step and what you saw.
+Use the build folder you were given (private test data already imported). Quit Geemo with its **Quit** button when you finish so test data can be refreshed. Tick a box only after you saw it work. Anything that does not match: write the exact step and what you saw.
 
 `verify.ps1` passing means the automated tests, publish and source audit passed. It does not replace this list.
 
 ## 0. Quick smoke test (5 minutes)
 
-- [ ] GameVault opens maximized, Library shows your four games with covers.
+- [ ] Geemo opens maximized, Library shows your four games with covers.
 - [ ] Left rail: Library, Backups, Captures; Settings and Quit at the bottom. Back/Forward arrows work.
 - [ ] Ctrl+K opens the command palette; typing a game name finds it.
 - [ ] Settings opens without the old left menu or search box.
 
 ## 1. Data backup and restore (#89)
 
-Settings → **GameVault data**
+Settings → **Geemo data**
 
-- [ ] Untick *Include game backups and recorded media*, press **Back up GameVault data…**: it shows the number of files and size, then asks for a folder. A `GameVault-data-<date>.zip` appears and the toast has *Show in folder*.
+- [ ] Untick *Include game backups and recorded media*, press **Back up Geemo data…**: it shows the number of files and size, then asks for a folder. A `Geemo-data-<date>.zip` appears and the toast has *Show in folder*.
 - [ ] Repeat with the box ticked: the zip is bigger.
-- [ ] Choosing a folder inside GameVault's own `Data` or `Profiles` folder is refused.
+- [ ] Choosing a folder inside Geemo's own `Data` or `Profiles` folder is refused.
 - [ ] Start a game, then press **Back up** or **Restore**: refused with a message (games running).
-- [ ] **Restore from a backup…** with the zip: it shows the date and file count and warns that the library is replaced. After **Yes**, GameVault closes. Reopen it: your games are all there. A `Replaced-<time>` folder next to `GameVault.exe` holds the library from before.
-- [ ] Pick a zip that is not a GameVault backup (any other zip): "cannot be used… nothing was changed".
+- [ ] **Restore from a backup…** with the zip: it shows the date and file count and warns that the library is replaced. After **Yes**, Geemo closes. Reopen it: your games are all there. A `Replaced-<time>` folder next to `Geemo.exe` holds the library from before.
+- [ ] Pick a zip that is not a Geemo backup (any other zip): "cannot be used… nothing was changed".
 - [ ] (Optional) Open a backup zip in Explorer, change a file inside, save, try to restore it: rejected, library untouched.
 
 ## 2. Diagnostics package (#86)
@@ -30,7 +30,7 @@ Settings → **Diagnostics**
 - [ ] **Create diagnostics package…** first shows what is inside (environment, settings, counts, log) and your Windows/GPU/NVIDIA details.
 - [ ] Choose a folder: a zip is created. Open it: no user name, no `C:\Users\<you>`, no game names (they appear as `<game 1>`…), no notes text.
 - [ ] Tick *Include game names*: only then `games.txt` is added.
-- [ ] `Logs\gamevault.log` exists next to `GameVault.exe` and has lines.
+- [ ] `Logs\gamevault.log` exists next to `Geemo.exe` and has lines.
 
 ## 3. Tags, categories, sort and saved views (#88)
 
@@ -40,7 +40,7 @@ Settings → **Diagnostics**
 - [ ] Set a status chip + a tag + a sort, then **Views ▾ → Save view**. The view appears as a quick button next to the chips. Change filters, click the button: search, status, tags and sort come back exactly.
 - [ ] Settings → **Saved views**: rename a view (Enter), move it up/down, delete it. The quick buttons follow.
 - [ ] Rename a game (Edit game), archive it (Remove from library) and restore it: its tags are still there.
-- [ ] Close and reopen GameVault: tags, sort-less filters and saved views are still there.
+- [ ] Close and reopen Geemo: tags, sort-less filters and saved views are still there.
 
 ## 4. Play actions, arguments and hooks (#87)
 
@@ -82,8 +82,8 @@ Settings → **Save-location database**
 
 - [ ] The text explains source and licence (Ludusavi manifest, PCGamingWiki, CC BY-NC-SA) and nothing downloads on its own.
 - [ ] **Download the save-location database** (about 18 MB): status shows the number of games and the date.
-- [ ] Open a game whose saves GameVault could not find before (for example TEKKEN 8) → Saves → refresh discovery: new candidates mention *Save-location database* and need **Confirm**; nothing is selected automatically.
-- [ ] Disconnect from the internet, restart GameVault: the status still shows the games and discovery still works.
+- [ ] Open a game whose saves Geemo could not find before (for example TEKKEN 8) → Saves → refresh discovery: new candidates mention *Save-location database* and need **Confirm**; nothing is selected automatically.
+- [ ] Disconnect from the internet, restart Geemo: the status still shows the games and discovery still works.
 
 ## 8. Earlier UI work (overhaul parts one and two)
 
@@ -98,7 +98,7 @@ Settings → **Save-location database**
 
 Use a clean copy of the app (extract the clean ZIP from `outputs/Archives` into a new folder) so the library is empty.
 
-- [ ] On first start the library shows "Welcome to GameVault" with four actions: Add a game, Import from Steam, Epic or GOG, Choose a theme, Get save locations (optional).
+- [ ] On first start the library shows "Welcome to Geemo" with four actions: Add a game, Import from Steam, Epic or GOG, Choose a theme, Get save locations (optional).
 - [ ] Each action opens the right screen (add-game form, store import, theme picker) or starts the download.
 - [ ] Tab/Enter reach every button; the focus ring is visible; it looks right in two or three themes.
 - [ ] **Skip for now** hides it; restart the app: it stays hidden. Settings still load.
@@ -107,7 +107,7 @@ Use a clean copy of the app (extract the clean ZIP from `outputs/Archives` into 
 
 ## 8c. Startup splash (issue #28)
 
-- [ ] Starting GameVault shows a small centred window with the logo, "GameVault" and "Loading your library…" right away, then the main window appears; the splash is not in the taskbar and does not take focus from what you were doing.
+- [ ] Starting Geemo shows a small centred window with the logo, "Geemo" and "Loading your library…" right away, then the main window appears; the splash is not in the taskbar and does not take focus from what you were doing.
 - [ ] It looks right in two or three themes (switch the theme, restart).
 - [ ] It stays about a second even on a fast start, and no longer than the real start-up on a slow one.
 - [ ] The startup window always appears; Settings has no switch for it (also for an older settings file that had it turned off). The Settings sidebar reaches the bottom of the window.
@@ -128,23 +128,23 @@ Use a clean copy of the app (extract the clean ZIP from `outputs/Archives` into 
 
 - [ ] The title bar has a bell left of the window buttons; with nothing to show it has no badge and its list says "Nothing needs your attention."
 - [ ] Settings > Updates shows "You have version <number>" and a **Check now** button.
-- [ ] With a newer published release (the "old simulated" test build, or lower `GameVaultVersion` in `Directory.Build.props`): **no toast**; the bell gets a badge "1"; opening it lists "GameVault ... is available" with **Open release page** (opens the GitHub release page; nothing is downloaded) and a dismiss button; the badge clears after opening, the entry stays.
+- [ ] With a newer published release (the "old simulated" test build, or lower `GameVaultVersion` in `Directory.Build.props`): **no toast**; the bell gets a badge "1"; opening it lists "Geemo ... is available" with **Open release page** (opens the GitHub release page; nothing is downloaded) and a dismiss button; the badge clears after opening, the entry stays.
 - [ ] Dismiss it and restart: it does not come back for that version. With the current version: "You have the latest version" and no entry.
 - [ ] Close and reopen the app: the notice is still in the bell even though the start-up check is skipped (at most every 12 hours).
-- [ ] End the app from Task Manager and start it again: the bell shows "GameVault did not close normally last time" with **Save diagnostics**.
+- [ ] End the app from Task Manager and start it again: the bell shows "Geemo did not close normally last time" with **Save diagnostics**.
 - [ ] A failed backup (for example a read-only backup folder) adds "Backup needs attention: <game>" with **Review**; reviewing it, or a later successful backup, removes it.
 - [ ] Esc and a click outside close the list; keyboard Tab reaches the buttons; it looks right in two or three themes. Offline: a quiet start-up (no message), **Check now** explains.
-- [ ] Untick "Check for new versions when GameVault starts": restart: no check runs (cached notices still show). Tick it again: it returns.
+- [ ] Untick "Check for new versions when Geemo starts": restart: no check runs (cached notices still show). Tick it again: it returns.
 
 ## 8f. Automatic updates (issue #42)
 
 Needs an **installed** older copy whose version is lower than the newest published release (the release must carry its installer and `.sha256`). `v0.1.0-preview.2` has no updater: install the first release that has it by hand once; the next release is the first real test.
 
-- [ ] Installed copy, automatic updates on (the default): a few seconds after start the Settings status shows "Downloading GameVault X in the background... N%"; when it finishes the bell gets "GameVault X is ready to install" (**Restart and update now**) and Settings says it installs when you close GameVault. No prompt appears.
-- [ ] Close GameVault normally (tray Quit): the installer progress window appears and finishes; start GameVault again: it is the new version with all games, covers, playtime, notes, backups and settings intact; the bell has no update notice.
-- [ ] **Restart and update now**: GameVault closes, the installer runs, and the new version opens by itself.
-- [ ] With a game running: no download starts and nothing interrupts the game; the update installs only after GameVault is closed. A running game or backup still gets the usual prompt when you quit.
-- [ ] GameVault left in the tray: at the next start the waiting update installs first, then the new version opens.
+- [ ] Installed copy, automatic updates on (the default): a few seconds after start the Settings status shows "Downloading Geemo X in the background... N%"; when it finishes the bell gets "Geemo X is ready to install" (**Restart and update now**) and Settings says it installs when you close Geemo. No prompt appears.
+- [ ] Close Geemo normally (tray Quit): the installer progress window appears and finishes; start Geemo again: it is the new version with all games, covers, playtime, notes, backups and settings intact; the bell has no update notice.
+- [ ] **Restart and update now**: Geemo closes, the installer runs, and the new version opens by itself.
+- [ ] With a game running: no download starts and nothing interrupts the game; the update installs only after Geemo is closed. A running game or backup still gets the usual prompt when you quit.
+- [ ] Geemo left in the tray: at the next start the waiting update installs first, then the new version opens.
 - [ ] Untick "Download and install updates automatically": a found update only shows in the bell with **Update now** and nothing downloads on its own; **Update now** downloads, closes, updates and reopens.
 - [ ] Portable/ZIP or development copy: only **Open release page** is offered, nothing is downloaded.
 - [ ] Offline during the download: a quiet message in Settings, the current version keeps working, it tries again later. (A tampered download cannot be tested by hand; the unit tests cover it.)
@@ -153,32 +153,32 @@ Needs an **installed** older copy whose version is lower than the newest publish
 
 Same setup as 8f. Use a library that has some games, saves and backups.
 
-- [ ] After an automatic or **Restart and update now** update, the new version opens straight away with no data warning, and `%LOCALAPPDATA%\GameVault-Updates\Safety` holds a `GameVault-data-....zip` plus a `fingerprint-....txt` (at most two of each).
+- [ ] After an automatic or **Restart and update now** update, the new version opens straight away with no data warning, and `%LOCALAPPDATA%\GameVault-Updates\Safety` holds a `Geemo-data-....zip` plus a `fingerprint-....txt` (at most two of each).
 - [ ] `Logs/gamevault.log` says a safety copy was made before the update and that all files were checked and are unchanged after it.
-- [ ] Delete or edit one game's `profile.json` between the safety copy and the first start of the new version (close GameVault, wait for the installer, then change the file before reopening): the new version shows "your library is not exactly as it was", names the file and the safety copy; **No** closes it, **Yes** opens it.
-- [ ] Settings > GameVault data > Restore from a backup… accepts that safety copy.
+- [ ] Delete or edit one game's `profile.json` between the safety copy and the first start of the new version (close Geemo, wait for the installer, then change the file before reopening): the new version shows "your library is not exactly as it was", names the file and the safety copy; **No** closes it, **Yes** opens it.
+- [ ] Settings > Geemo data > Restore from a backup… accepts that safety copy.
 - [ ] With the system drive nearly full (or the `Safety` folder made read-only) **Update now** says the safety copy cannot be made and nothing was changed; the app keeps running.
 
 ## 8h. Backup and restore guide (issue #47)
 
-- [ ] Settings shows "Guide: how to back up and restore" (collapsed). Opening it reads clearly in several themes and at a narrow window width; **Go to GameVault data** scrolls to the GameVault data section.
+- [ ] Settings shows "Guide: how to back up and restore" (collapsed). Opening it reads clearly in several themes and at a narrow window width; **Go to Geemo data** scrolls to the Geemo data section.
 - [ ] A game's Saves tab has **How backups work**: it opens Settings with the guide expanded and in view.
-- [ ] Every button the guide names exists with that exact name (Back up now, Backup history, Back up GameVault data…, Restore from a backup…).
+- [ ] Every button the guide names exists with that exact name (Back up now, Backup history, Back up Geemo data…, Restore from a backup…).
 
 ## 8i. Remove a cover; automatic update choice (issues #50 and #51)
 
-- [ ] Edit a game that has a cover > **Remove cover** > Save changes: the cover disappears from the library and the game page, the rest of the game is unchanged, and after restarting GameVault (and a "Fetch missing info") the cover does **not** come back.
+- [ ] Edit a game that has a cover > **Remove cover** > Save changes: the cover disappears from the library and the game page, the rest of the game is unchanged, and after restarting Geemo (and a "Fetch missing info") the cover does **not** come back.
 - [ ] On that game page press **Refresh info**: a Steam game gets its store cover again (Refresh is an explicit request, so it overrides the earlier removal); the automatic lookup alone still does not.
 - [ ] Edit the same game > **Find artwork online…** or **Browse…** and pick a cover: it is used again.
 - [ ] Remove cover then Cancel instead of saving: nothing changes.
 - [ ] Settings > Updates: the explanation under "Download and install updates automatically" is clear; unticking it and checking for updates shows the update with Update now (installed copy) and nothing downloads on its own.
 
-## 8j. Import from an old GameVault folder (issue #53)
+## 8j. Import from an older folder (issue #53)
 
-- [ ] Settings > GameVault data > **Import from an old GameVault folder…**: pick an old folder (the one with `Profiles` inside, or `Profiles` itself). The list shows each game with playtime, sessions, backups and size.
+- [ ] Settings > Geemo data > **Import from an older folder…**: pick an old folder (the one with `Profiles` inside, or `Profiles` itself). The list shows each game with playtime, sessions, backups and size.
 - [ ] Import some: they appear with cover, playtime, notes and save backups; **Backup history** restores one of the imported backups. The old folder is unchanged.
 - [ ] Run it again: the games show as already in your library and cannot be ticked.
-- [ ] Choosing the current GameVault folder or a folder without profiles shows a clear message and changes nothing.
+- [ ] Choosing the current Geemo folder or a folder without profiles shows a clear message and changes nothing.
 - [ ] A new library's welcome has **Choose the old folder**; the list reads well in a few themes and at a narrow window.
 
 ## 8k. Five-star rating (issue #59)
@@ -217,11 +217,11 @@ Same setup as 8f. Use a library that has some games, saves and backups.
 - [ ] The last page is shown when returning to Settings; Back/Forward move between pages; Ctrl+K "Settings: Updates" opens it; **How backups work** opens the guide.
 - [ ] Readable in several themes, usable with the keyboard, and at a narrow window width.
 
-## 8p. Starting GameVault again (issue #69)
+## 8p. Starting Geemo again (issue #69)
 
-- [ ] With GameVault in the tray, double-click the exe or the desktop shortcut: its window appears on top, on the page you left, with no error and no second tray icon or startup window.
+- [ ] With Geemo in the tray, double-click the exe or the desktop shortcut: its window appears on top, on the page you left, with no error and no second tray icon or startup window.
 - [ ] The same when the window is minimised or behind other windows, and during a running game session (tracking continues).
-- [ ] Two quick double-clicks open one GameVault only.
+- [ ] Two quick double-clicks open one Geemo only.
 - [ ] A copy in another folder still starts on its own.
 
 ## 8q. Rockstar game saves (issue #73)
@@ -241,10 +241,10 @@ Same setup as 8f. Use a library that has some games, saves and backups.
 
 ## 8t. Steam hours (issue #62)
 
-- [ ] A game installed by Steam: open **Steam hours** on its page, **Link Steam hours…**, **Link**. The hours match what Steam shows; the top card shows the total with **GameVault** and **Steam** under it.
+- [ ] A game installed by Steam: open **Steam hours** on its page, **Link Steam hours…**, **Link**. The hours match what Steam shows; the top card shows the total with **Geemo** and **Steam** under it.
 - [ ] With two Steam accounts that played it, you must pick one before **Link** is enabled.
 - [ ] A copy outside Steam with the same name (after Refresh info): both games are shown side by side and **Yes, same game** links it. With a different name it cannot be linked.
-- [ ] The total equals the **GameVault** figure plus the **Steam** figure, and **How long to beat** progress uses it. After playing and restarting GameVault, each figure is up to date.
+- [ ] The total equals the **Geemo** figure plus the **Steam** figure, and **How long to beat** progress uses it. After playing and restarting Geemo, each figure is up to date.
 - [ ] Rename a linked non-Steam copy: the section says it needs attention and the Steam hours are not counted. **Unlink** removes them; your sessions are unchanged.
 - [ ] A game with no Steam match shows no Steam section.
 
@@ -277,10 +277,10 @@ Same setup as 8f. Use a library that has some games, saves and backups.
 
 ## 8y. Obsidian vault (issue #80)
 
-- [ ] **Settings > Backups and data > Obsidian**: **Create vault** makes `Obsidian Vault` inside the GameVault folder; in Obsidian, **Open folder as vault** opens it, and **Open in Obsidian** then appears and works.
+- [ ] **Settings > Backups and data > Obsidian**: **Create vault** makes `Obsidian Vault` inside the Geemo folder; in Obsidian, **Open folder as vault** opens it, and **Open in Obsidian** then appears and works.
 - [ ] **Copy vault path** copies the folder, and the page and the export result name the one folder to open in Obsidian until Obsidian knows it.
 - [ ] A game's **Sessions & notes > Export… > Obsidian vault**: the selected note and all notes become readable notes in a folder for the game; the review is **Review**.
-- [ ] Export again: nothing is duplicated. Change a note in GameVault: the same file updates. Edit a note in Obsidian and export: you are asked, and **Yes** keeps a copy of your version.
+- [ ] Export again: nothing is duplicated. Change a note in Geemo: the same file updates. Edit a note in Obsidian and export: you are asked, and **Yes** keeps a copy of your version.
 - [ ] Rename the game or move a note inside its folder: still no duplicates. With no vault linked, export asks once before creating one.
 
 ## 8z. Animations, first stage (issue #55)
@@ -330,7 +330,7 @@ Same setup as 8f. Use a library that has some games, saves and backups.
 ## 8ag. What's new and update notice (issue #100)
 
 - [ ] The first start of a newer version shows **What's new** once; it does not come back at the next start, and a first install never shows it. **Settings > Updates > What's new** opens it again.
-- [ ] With a newer release published, starting GameVault shows it in **Notifications** without opening Settings, also when the last check was minutes ago; offline, the start is not held up for more than a few seconds; with the check turned off nothing is asked.
+- [ ] With a newer release published, starting Geemo shows it in **Notifications** without opening Settings, also when the last check was minutes ago; offline, the start is not held up for more than a few seconds; with the check turned off nothing is asked.
 
 ## 8ah. Descriptions on hover (issue #102)
 

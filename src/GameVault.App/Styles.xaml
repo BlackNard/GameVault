@@ -1,16 +1,26 @@
 <?xml version="1.0" ?>
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:GameVault.App">
+    <!-- Geemo's type (SIL OFL, licences in licenses/fonts). Segoe is the fallback for letters they do not have. -->
+    <FontFamily x:Key="AppBodyFont">pack://application:,,,/Geemo;component/Assets/Fonts/#Nunito, Segoe UI Variable, Segoe UI</FontFamily>
+    <FontFamily x:Key="AppPixelFont">pack://application:,,,/Geemo;component/Assets/Fonts/#Pixelify Sans, Segoe UI Variable, Segoe UI</FontFamily>
+    <FontFamily x:Key="AppControlFont">pack://application:,,,/Geemo;component/Assets/Fonts/#Nunito, Segoe UI Variable, Segoe UI</FontFamily>
+    <FontFamily x:Key="AppGeemoFont">pack://application:,,,/Geemo;component/Assets/Fonts/#Pixelify Sans, Segoe UI Variable, Segoe UI</FontFamily>
+    <FontFamily x:Key="AppTitleFont">pack://application:,,,/Geemo;component/Assets/Fonts/#Pixelify Sans, Segoe UI Variable, Segoe UI</FontFamily>
     <Style x:Key="KeyboardFocus" TargetType="Control">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Rectangle Stroke="{DynamicResource AppAccent}" StrokeThickness="2" StrokeDashArray="2,2" Margin="2" RadiusX="4" RadiusY="4"/>
+                    <!-- A solid ring just outside the control with a soft halo around it; neither takes clicks or layout room. -->
+                    <Grid IsHitTestVisible="False">
+                        <Border Margin="-6" BorderThickness="4" BorderBrush="{DynamicResource AppAccent}" CornerRadius="{DynamicResource AppRadius}" Opacity="0.25"/>
+                        <Border Margin="-3" BorderThickness="2" BorderBrush="{DynamicResource AppAccent}" CornerRadius="{DynamicResource AppRadiusSmall}"/>
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
     <Style TargetType="Button">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -18,17 +28,22 @@
         <Setter Property="Padding" Value="16,8"/>
         <Setter Property="Background" Value="{DynamicResource AppRaised}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/>
-        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderThickness" Value="2"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Frame" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
-                    </Border>
+                    <Grid>
+                        <!-- A hard shadow just below the button: it takes no layout space, and a press moves the face onto it. -->
+                        <Border x:Name="Shadow" Background="{DynamicResource AppShadow}" CornerRadius="{DynamicResource AppRadiusTiny}" Margin="0,3,0,-3"/>
+                        <Border x:Name="Frame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Background" Value="Transparent"><Setter TargetName="Shadow" Property="Visibility" Value="Hidden"/></Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
                         </Trigger>
@@ -39,7 +54,7 @@
                             <Setter Property="Opacity" Value="{DynamicResource AppDisabledOpacity}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Frame" Property="Opacity" Value="0.7"/>
+                            <Setter TargetName="Frame" Property="RenderTransform"><Setter.Value><TranslateTransform Y="3"/></Setter.Value></Setter>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -56,7 +71,7 @@
         </Style.Triggers>
     </Style>
     <Style TargetType="ToggleButton">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -69,7 +84,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border x:Name="Frame" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="Frame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -95,7 +110,7 @@
         </Setter>
     </Style>
     <Style TargetType="TextBox">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -113,7 +128,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
-                    <Border x:Name="Frame" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <Border x:Name="Frame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                         <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -136,7 +151,7 @@
         </Setter>
     </Style>
     <Style TargetType="ComboBox">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -155,7 +170,7 @@
                         <ToggleButton x:Name="DropDownToggle" Focusable="False" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press">
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="ToggleButton">
-                                    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                                    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource AppRadiusTiny}">
                                         <Grid>
                                             <Path Data="M 0 0 L 5 5 L 10 0" Stroke="{DynamicResource AppText}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,14,0"/>
                                         </Grid>
@@ -208,7 +223,7 @@
         </Setter>
     </Style>
     <Style TargetType="ComboBoxItem">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -223,7 +238,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
-                    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource AppRadiusTiny}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -250,7 +265,7 @@
         </Setter>
     </Style>
     <Style TargetType="CheckBox">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -265,7 +280,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Border x:Name="Frame" Width="20" Height="20" VerticalAlignment="Center" CornerRadius="4" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AppLine}" BorderThickness="1">
+                        <Border x:Name="Frame" Width="20" Height="20" VerticalAlignment="Center" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AppLine}" BorderThickness="1">
                             <Grid>
                                 <Path x:Name="Mark" Data="M 2 7 L 6 11 L 14 3" Stroke="{DynamicResource AppText}" StrokeThickness="2" Visibility="Collapsed" Margin="1"/>
                                 <Path x:Name="IndeterminateMark" Data="M 3 8 L 13 8" Stroke="{DynamicResource AppText}" StrokeThickness="2" Visibility="Collapsed"/>
@@ -301,7 +316,7 @@
         </Setter>
     </Style>
     <Style TargetType="RadioButton">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -316,7 +331,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <Border x:Name="Frame" Width="20" Height="20" VerticalAlignment="Center" CornerRadius="10" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AppLine}" BorderThickness="1">
+                        <Border x:Name="Frame" Width="20" Height="20" VerticalAlignment="Center" CornerRadius="{DynamicResource AppRadius}" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource AppLine}" BorderThickness="1">
                             <Ellipse x:Name="Mark" Fill="{DynamicResource AppText}" Margin="4" Visibility="Collapsed"/>
                         </Border>
                         <ContentPresenter Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
@@ -349,7 +364,7 @@
         </Setter>
     </Style>
     <Style TargetType="ListBox">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppBodyFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -371,7 +386,7 @@
         </Setter>
     </Style>
     <Style TargetType="ListBoxItem">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppBodyFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -386,7 +401,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource AppRadiusTiny}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" RecognizesAccessKey="True"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -410,7 +425,7 @@
         </Setter>
     </Style>
     <Style TargetType="Expander">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppBodyFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -419,7 +434,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Expander">
-                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="8">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource AppRadiusTiny}" Padding="8">
                         <DockPanel>
                             <ToggleButton DockPanel.Dock="Top" HorizontalContentAlignment="Left" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                                 <StackPanel Orientation="Horizontal">
@@ -444,7 +459,7 @@
         </Setter>
     </Style>
     <Style TargetType="TabControl">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppBodyFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -469,7 +484,7 @@
         </Setter>
     </Style>
     <Style TargetType="TabItem">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -483,7 +498,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
-                    <Border x:Name="Frame" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="Frame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                         <ContentPresenter ContentSource="Header" RecognizesAccessKey="True"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -510,7 +525,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
-                    <Border x:Name="ThumbFrame" CornerRadius="4" Background="{DynamicResource AppLine}" Margin="2"/>
+                    <Border x:Name="ThumbFrame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{DynamicResource AppLine}" Margin="2"/>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="ThumbFrame" Property="Background" Value="{DynamicResource AppAccent}"/>
@@ -534,7 +549,7 @@
         </Setter>
     </Style>
     <Style TargetType="ScrollBar">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppBodyFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -576,7 +591,7 @@
         </Setter>
     </Style>
     <Style TargetType="ContextMenu">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
@@ -595,7 +610,7 @@
         </Setter>
     </Style>
     <Style TargetType="MenuItem">
-        <Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource AppText}"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -612,7 +627,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
                     <Grid>
-                        <Border x:Name="Frame" CornerRadius="6" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <Border x:Name="Frame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -693,25 +708,29 @@
         <Setter Property="Padding" Value="12,8"/>
     </Style>
     <!-- Shared design tokens (UI overhaul, ticket #90). Colours stay in ThemePalette; shape tokens live here. -->
-    <CornerRadius x:Key="AppRadius">12</CornerRadius>
-    <CornerRadius x:Key="AppRadiusSmall">8</CornerRadius>
+    <CornerRadius x:Key="AppRadiusTiny">8</CornerRadius>
+    <CornerRadius x:Key="AppRadiusSmall">10</CornerRadius>
+    <CornerRadius x:Key="AppRadius">14</CornerRadius>
+    <CornerRadius x:Key="AppRadiusLarge">18</CornerRadius>
     <Style x:Key="TitleIconButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="Width" Value="32"/><Setter Property="Height" Value="32"/><Setter Property="MinHeight" Value="32"/><Setter Property="Padding" Value="0"/>
         <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="{DynamicResource AppMuted}"/>
         <Setter Property="Focusable" Value="True"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="{StaticResource AppRadiusSmall}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource AppRadiusSmall}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppRaised}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
                 <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="{DynamicResource AppDisabledOpacity}"/></Trigger>
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style x:Key="TitlePillButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="Height" Value="32"/><Setter Property="MinHeight" Value="32"/><Setter Property="Padding" Value="12,0"/><Setter Property="Foreground" Value="{DynamicResource AppMuted}"/>
         <Setter Property="Background" Value="{DynamicResource AppSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/><Setter Property="BorderThickness" Value="1"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-            <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="16" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border>
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource AppRadiusLarge}" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/></Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
                 <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="{DynamicResource AppDisabledOpacity}"/></Trigger>
@@ -719,12 +738,12 @@
     </Style>
     <!-- UI overhaul styles (ticket #90) -->
     <Style x:Key="CardButton" TargetType="Button">
-        <Setter Property="Foreground" Value="{DynamicResource AppText}"/><Setter Property="FontFamily" Value="Segoe UI Variable, Segoe UI"/><Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{DynamicResource AppText}"/><Setter Property="FontFamily" Value="{DynamicResource AppBodyFont}"/><Setter Property="FontSize" Value="14"/>
         <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="8"/><Setter Property="MinHeight" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="VerticalContentAlignment" Value="Top"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="14" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource AppRadiusLarge}" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppSurface}"/></Trigger>
                 <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppSurface}"/></Trigger>
@@ -732,35 +751,39 @@
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style x:Key="ChipRadio" TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/>
         <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="Margin" Value="0,0,8,0"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
-            <Border x:Name="Frame" Height="32" Padding="14,0" CornerRadius="16" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+            <Border x:Name="Frame" Height="32" Padding="14,0" CornerRadius="{DynamicResource AppRadiusLarge}" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
                 <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppRaised}"/><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-    <Style x:Key="ChipToggle" TargetType="ToggleButton">
-        <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/>
-        <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="MinHeight" Value="0"/>
-        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
-            <Border x:Name="Frame" Height="32" Padding="14,0" CornerRadius="16" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+    <!-- A plain tab: words with a line under the chosen one. -->
+    <Style x:Key="TabRadio" TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="Margin" Value="0,0,18,0"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Frame" Height="32" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2"><ContentPresenter VerticalAlignment="Center"/></Border>
             <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
-                <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppRaised}"/><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
+                <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppPrimary}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style x:Key="ChipButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/>
         <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="MinHeight" Value="0"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-            <Border x:Name="Frame" Height="32" Padding="14,0" CornerRadius="16" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+            <Border x:Name="Frame" Height="32" Padding="14,0" CornerRadius="{DynamicResource AppRadiusLarge}" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style x:Key="TabLink" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="MinHeight" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="Padding" Value="16,11"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
@@ -771,21 +794,45 @@
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style x:Key="RailButton" TargetType="Button">
-        <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Background" Value="Transparent"/><Setter Property="MinHeight" Value="0"/><Setter Property="Height" Value="40"/>
-        <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Background" Value="Transparent"/><Setter Property="MinHeight" Value="0"/><Setter Property="Height" Value="44"/><Setter Property="Margin" Value="0,0,0,4"/>
+        <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="ToolTipService.Placement" Value="Right"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="10" Padding="12,0"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/></Border>
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource AppRadius}" Padding="14,0"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left"/></Border>
             <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppSurface}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppRaised}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
+                <Trigger Property="local:Rail.Selected" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppPrimary}"/><Setter Property="Foreground" Value="{DynamicResource AppPrimaryText}"/></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="{DynamicResource AppDisabledOpacity}"/></Trigger>
+            </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="RailIcon" TargetType="Path">
+        <Setter Property="Width" Value="16"/><Setter Property="Height" Value="16"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="IsHitTestVisible" Value="False"/>
+        <Setter Property="LayoutTransform"><Setter.Value><ScaleTransform ScaleX="1.25" ScaleY="1.25"/></Setter.Value></Setter>
+        <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/><Setter Property="StrokeThickness" Value="1.5"/><Setter Property="StrokeLineJoin" Value="Round"/>
+        <Setter Property="StrokeStartLineCap" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/>
+    </Style>
+    <Style x:Key="RailLabel" TargetType="TextBlock">
+        <Setter Property="Visibility" Value="Collapsed"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="14,0,0,0"/>
+        <Style.Triggers><Trigger Property="local:Rail.Wide" Value="True"><Setter Property="Visibility" Value="Visible"/></Trigger></Style.Triggers>
+    </Style>
+    <!-- One fact about a game; a click opens its detail. -->
+    <Style x:Key="FactButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource AppText}"/><Setter Property="Background" Value="{DynamicResource AppSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/><Setter Property="MinHeight" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource AppRadius}" Padding="16,10"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/></Trigger>
                 <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="{DynamicResource AppDisabledOpacity}"/></Trigger>
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style x:Key="HeroIconButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource AppControlFont}"/>
         <Setter Property="Width" Value="44"/><Setter Property="Height" Value="44"/><Setter Property="MinHeight" Value="44"/><Setter Property="Padding" Value="0"/>
-        <Setter Property="Foreground" Value="{DynamicResource AppText}"/><Setter Property="Background" Value="#990E141D"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/><Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Foreground" Value="{DynamicResource AppText}"/><Setter Property="Background" Value="{DynamicResource AppSurface}"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/><Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-            <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource AppRadius}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppRaised}"/></Trigger>
                 <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="{DynamicResource AppDisabledOpacity}"/></Trigger>

@@ -61,7 +61,7 @@ public static class StopRules
     [
         "steam", "steamwebhelper", "steamservice", "epicgameslauncher", "epicwebhelper", "galaxyclient", "galaxyclient helper", "galaxyclientservice",
         "galaxycommunication", "ubisoftconnect", "upc", "eadesktop", "eabackgroundservice", "origin", "battle.net",
-        "explorer", "chrome", "msedge", "firefox", "brave", "opera", "discord", "gamevault"
+        "explorer", "chrome", "msedge", "firefox", "brave", "opera", "discord", "gamevault", "geemo"
     ];
 
     public static bool IsSpared(string programName) => Spared.Contains(Path.GetFileNameWithoutExtension(programName), StringComparer.OrdinalIgnoreCase);

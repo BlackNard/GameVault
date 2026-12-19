@@ -18,7 +18,7 @@ public sealed class RecapViewTests
         new(RecapKind.Title, "Your 2026 in games", "2026", "Use the arrow keys or the buttons to go through it.", []),
         new(RecapKind.Time, "Time played", "7 h 10 min", "across 5 days and 3 games · 5 sessions", []),
         new(RecapKind.TopGames, "Your top games", "", "", [new("A", 1, "6 h"), new("B", 0.2, "1 h"), new("C", 0, "")]),
-        new(RecapKind.Closing, "That was 2026", "Thanks for playing", "Made on this PC from the play GameVault recorded.", [])
+        new(RecapKind.Closing, "That was 2026", "Thanks for playing", "Made on this PC from the play Geemo recorded.", [])
     ];
 
     private static void OnSta(Action action)

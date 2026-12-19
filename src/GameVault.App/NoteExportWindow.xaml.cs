@@ -34,7 +34,7 @@ public partial class NoteExportWindow : UserControl
         var obsidian = FormatChoice.SelectedIndex == ObsidianFormat;
         Packaging.Visibility = obsidian || ScopeChoice.SelectedIndex == 0 ? Visibility.Collapsed : Visibility.Visible;
         DestinationNote.Text = obsidian ? "One note for each entry, in a folder for its game. Notes you changed in Obsidian are never overwritten without asking."
-            : "Your original notes stay in GameVault. Choose a destination outside the app's folder.";
+            : "Your original notes stay in Geemo. Choose a destination outside the app's folder.";
         ExportButton.Content = obsidian ? "Export to Obsidian" : "Choose destination…";
     }
     public event EventHandler<bool>? Completed;
@@ -74,8 +74,8 @@ public partial class NoteExportWindow : UserControl
             if (separate) target = NativePickers.Folder(Window.GetWindow(this)!, "Choose a folder for the exported notes");
             else
             {
-                var dialog = new SaveFileDialog { Title = "Export GameVault notes", Filter = pdf ? "PDF document (*.pdf)|*.pdf" : "Markdown document (*.md)|*.md", DefaultExt = extension,
-                    AddExtension = true, OverwritePrompt = true, FileName = "GameVault-notes" + extension };
+                var dialog = new SaveFileDialog { Title = "Export Geemo notes", Filter = pdf ? "PDF document (*.pdf)|*.pdf" : "Markdown document (*.md)|*.md", DefaultExt = extension,
+                    AddExtension = true, OverwritePrompt = true, FileName = "Geemo-notes" + extension };
                 target = dialog.ShowDialog(Window.GetWindow(this)!) == true ? dialog.FileName : null;
             }
             if (target is null) return;

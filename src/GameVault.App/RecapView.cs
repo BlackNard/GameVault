@@ -33,7 +33,7 @@ public sealed class RecapView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 16;
-        FontFamily = new FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         Focusable = true;
         ThemePalette.Apply(this, theme);
 
@@ -41,7 +41,15 @@ public sealed class RecapView : UserControl
         DockPanel.SetDock(close, Dock.Top);
         close.ToolTip = "Close the recap (Esc)";
         close.Margin = new Thickness(0, 0, 0, 8);
-        root.Children.Add(close);
+        var party = new Image { Width = 112, Height = 128, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 16, 0, 0), IsHitTestVisible = false };
+        GeemoLife.SetRank(party, GeemoStage.Overlay);
+        GeemoLife.SetMood(party, GeemoMood.Party);
+        var head = new Grid();
+        head.Children.Add(party);
+        head.Children.Add(close);
+        close.VerticalAlignment = VerticalAlignment.Top;
+        DockPanel.SetDock(head, Dock.Top);
+        root.Children.Add(head);
 
         var bottom = new Grid { Margin = new Thickness(0, 12, 0, 4) };
         bottom.ColumnDefinitions.Add(new() { Width = new GridLength(1, GridUnitType.Star) });
@@ -150,8 +158,8 @@ public sealed class RecapView : UserControl
             image.CacheOption = BitmapCacheOption.OnLoad;
             image.EndInit();
             image.Freeze();
-            var frame = new Border { Width = 220, Height = 330, CornerRadius = new CornerRadius(10), HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 16),
-                Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill } };
+            var frame = new Border { Width = 220, Height = 330, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 16),
+                Background = new ImageBrush(image) { Stretch = Stretch.UniformToFill } }.Rounded();
             AutomationProperties.SetName(frame, "Cover");
             return frame;
         }

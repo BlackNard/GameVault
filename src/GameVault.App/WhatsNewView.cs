@@ -19,12 +19,15 @@ public sealed class WhatsNewView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new DockPanel();
-        var heading = new TextBlock { Text = "What's new", FontSize = 26, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12) };
+        var heading = new TextBlock { Text = "What's new", FontSize = 26, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 12) }.AsTitle();
         DockPanel.SetDock(heading, Dock.Top);
         root.Children.Add(heading);
+        var hello = GeemoScreen.Saying("Here's what I picked up since last time.", 8);
+        DockPanel.SetDock(hello, Dock.Top);
+        root.Children.Add(hello);
         closeButton.SetResourceReference(StyleProperty, "PrimaryButton");
         DockPanel.SetDock(closeButton, Dock.Bottom);
         root.Children.Add(closeButton);
@@ -37,7 +40,7 @@ public sealed class WhatsNewView : UserControl
         }
         root.Children.Add(new ScrollViewer { Content = list, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
         Content = root;
-        AutomationProperties.SetName(this, "What's new in GameVault");
+        AutomationProperties.SetName(this, "What's new in Geemo");
         closeButton.Click += (_, _) => Completed?.Invoke(this, false);
         KeyDown += (_, e) => { if (e.Key == Key.Escape) { e.Handled = true; Completed?.Invoke(this, false); } };
         Loaded += (_, _) => closeButton.Focus();

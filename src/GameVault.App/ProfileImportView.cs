@@ -6,7 +6,7 @@ using GameVault.Infrastructure.Library;
 
 namespace GameVault.App;
 
-/// <summary>Lists the games found in an old GameVault folder and copies the chosen ones into this library (issue #53). The old folder is only read.</summary>
+/// <summary>Lists the games found in an older folder and copies the chosen ones into this library (issue #53). The old folder is only read.</summary>
 public sealed class ProfileImportView : UserControl
 {
     private readonly Func<IReadOnlyCollection<Guid>, Task<ImportResult>> import;
@@ -25,14 +25,14 @@ public sealed class ProfileImportView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
-        header.Children.Add(new TextBlock { Text = "Import from an old GameVault folder", FontSize = 26, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        header.Children.Add(new TextBlock { Text = "Import from an older folder", FontSize = 26, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
         var ready = scan.Candidates.Count(c => c.Status == ImportStatus.Ready);
         var summary = Muted(scan.Candidates.Length == 0
             ? $"No game profiles were found in {scan.ProfilesFolder}."
@@ -82,7 +82,7 @@ public sealed class ProfileImportView : UserControl
 
     private Border Row(ImportCandidate game)
     {
-        var panel = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) };
+        var panel = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) }.Rounded();
         panel.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var ready = game.Status == ImportStatus.Ready;
         var select = new CheckBox { ToolTip = "Copy this game into your library", VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 4, 12, 0), IsEnabled = ready, IsChecked = ready };

@@ -9,7 +9,7 @@ while($null -ne $ancestor){if($ancestor.Attributes -band [IO.FileAttributes]::Re
 foreach($item in Get-ChildItem -LiteralPath $root -Recurse -Force){
     if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Name -in @('Data','Profiles')){throw 'Personal or redirected publish data refused.'}
 }
-$runtime=Get-Content -LiteralPath (Join-Path $root 'GameVault.runtimeconfig.json') -Raw|ConvertFrom-Json
+$runtime=Get-Content -LiteralPath (Join-Path $root 'Geemo.runtimeconfig.json') -Raw|ConvertFrom-Json
 $folders=@((Get-Content -LiteralPath $AssetsFile -Raw|ConvertFrom-Json).packageFolders.PSObject.Properties.Name)
 $specs=@(
     @{framework='Microsoft.NETCore.App';package='microsoft.netcore.app.runtime.win-x64';source='LICENSE.TXT';destination='licenses/dotnet/LICENSE.txt'},

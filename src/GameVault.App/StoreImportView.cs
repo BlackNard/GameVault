@@ -45,14 +45,14 @@ public sealed class StoreImportView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
-        header.Children.Add(new TextBlock { Text = "Add installed games", FontSize = 26, FontWeight = FontWeights.SemiBold });
+        header.Children.Add(new TextBlock { Text = "Add installed games", FontSize = 26, FontWeight = FontWeights.SemiBold }.AsTitle());
         header.Children.Add(summary);
         root.Children.Add(header);
         var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = list };
@@ -104,7 +104,7 @@ public sealed class StoreImportView : UserControl
 
     private void AddRow(InstalledStoreGame game, StoreGameStatus status, Guid? existingId)
     {
-        var panel = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) };
+        var panel = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) }.Rounded();
         panel.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var select = new CheckBox { ToolTip = "Add this game", VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 4, 12, 0), IsEnabled = status != StoreGameStatus.InLibrary };
         AutomationProperties.SetName(select, "Select " + game.Name);

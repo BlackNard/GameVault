@@ -23,19 +23,19 @@ public partial class App : Application
     /// <summary>Where downloaded update installers are kept (outside the application folder, so the library is never touched).</summary>
     internal static string UpdatesFolder { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GameVault-Updates");
 
-    /// <summary>A verified installer the player asked for. It is started only after this process released the application folder, and only when GameVault really quits.</summary>
+    /// <summary>A verified installer the player asked for. It is started only after this process released the application folder, and only when Geemo really quits.</summary>
     internal static string? PendingUpdateInstaller { get; set; }
 
     /// <summary>True when the player asked to restart and update, so the new version opens when setup finishes. A normal quit installs without reopening.</summary>
     internal static bool RelaunchAfterUpdate { get; set; }
 
-    /// <summary>Set by the main window while automatic updates are on: a verified update that is waiting installs when GameVault quits.</summary>
+    /// <summary>Set by the main window while automatic updates are on: a verified update that is waiting installs when Geemo quits.</summary>
     internal static bool AutoUpdateEnabled { get; set; }
 
     /// <summary>
     /// Starts the installer over the installed copy once this process has released the application folder. It runs for the update the player asked for,
     /// or (automatic updates on) for a verified one that is waiting. The file is checked again here, right before it is started; nothing runs for an
-    /// update that failed too often. A player who simply closes GameVault gets the new version at the next start without a surprise window.
+    /// update that failed too often. A player who simply closes Geemo gets the new version at the next start without a surprise window.
     /// </summary>
     private static void StartPendingUpdate(bool relaunch)
     {
@@ -84,10 +84,10 @@ public partial class App : Application
         var difference = check.Difference!;
         AppLog.Warn("After the update the library differs from before: " + difference.Summary(5));
         var answer = MessageBox.Show(
-            "GameVault was updated, but your library is not exactly as it was before the update:\n\n" + difference.Summary(3) + "\n\n" +
+            "Geemo was updated, but your library is not exactly as it was before the update:\n\n" + difference.Summary(3) + "\n\n" +
             (check.SafetyArchive is { } archive ? "A safety copy of your data was made before the update:\n" + archive + "\n\n" : "") +
-            "You can restore it in Settings, under GameVault data (Restore from a backup…). Open GameVault anyway?\n\nYes opens GameVault. No closes it without changing anything.",
-            "GameVault update check", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            "You can restore it in Settings, under Geemo data (Restore from a backup…). Open Geemo anyway?\n\nYes opens Geemo. No closes it without changing anything.",
+            "Geemo update check", MessageBoxButton.YesNo, MessageBoxImage.Warning);
         if (answer != MessageBoxResult.Yes) return false;
         new PendingUpdateStore(UpdatesFolder).Clear();
         return true;
@@ -115,7 +115,7 @@ public partial class App : Application
             return;
         }
         var paths = ApplicationPaths.FromRoot(AppContext.BaseDirectory);
-        // GameVault already runs from this folder (often just in the tray): bring its window up and end quietly. This comes before anything else, so a second
+        // Geemo already runs from this folder (often just in the tray): bring its window up and end quietly. This comes before anything else, so a second
         // start never installs an update, checks the library or writes into the folder the running copy owns.
         if (ActivateRunningCopy(paths))
         {
@@ -123,7 +123,7 @@ public partial class App : Application
             return;
         }
         AppLog.Initialize(paths.Root);
-        // A verified update that is still waiting (GameVault was not closed normally, or it lives in the tray) installs now, before anything else is opened.
+        // A verified update that is still waiting (Geemo was not closed normally, or it lives in the tray) installs now, before anything else is opened.
         if (UpdatePreferences.ParseAutoUpdate(ReadSettingsText(paths)) && TryInstallWaitingUpdateAtStart())
         {
             Shutdown(0);
@@ -138,6 +138,7 @@ public partial class App : Application
         AppDomain.CurrentDomain.UnhandledException += (_, args) => AppLog.Error("Unhandled error", args.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (_, args) => { AppLog.Error("Unobserved background task error", args.Exception); args.SetObserved(); };
         SplashWindow? splash = null;
+        AppFonts.Plain = FontPreference.Plain(paths);
         var splashShownAt = DateTimeOffset.UtcNow;
         try
         {
@@ -198,10 +199,10 @@ public partial class App : Application
                 return;
             }
             MessageBox.Show(
-                $"GameVault could not open its application folder:\n\n{paths.Root}\n\n" +
-                "Close any other GameVault instance using this folder and try again. " +
-                "If it still cannot open, move or reinstall GameVault into a writable folder.",
-                "GameVault could not start", MessageBoxButton.OK, MessageBoxImage.Warning);
+                $"Geemo could not open its application folder:\n\n{paths.Root}\n\n" +
+                "Close any other Geemo instance using this folder and try again. " +
+                "If it still cannot open, move or reinstall Geemo into a writable folder.",
+                "Geemo could not start", MessageBoxButton.OK, MessageBoxImage.Warning);
             Shutdown(1);
         }
     }
@@ -215,7 +216,7 @@ public partial class App : Application
     [System.Runtime.InteropServices.DllImport("user32.dll")]
     private static extern bool AllowSetForegroundWindow(int processId);
 
-    /// <summary>Called on a background thread when GameVault is started again.</summary>
+    /// <summary>Called on a background thread when Geemo is started again.</summary>
     private bool ShowForAnotherStart() => Dispatcher.Invoke(() =>
     {
         if (Dispatcher.HasShutdownStarted) return false;

@@ -9,7 +9,7 @@ using GameVault.Core;
 
 namespace GameVault.App;
 
-/// <summary>A large screenshot preview inside GameVault with previous and next (issue #60). Left and Right move, Escape closes.</summary>
+/// <summary>A large screenshot preview inside Geemo with previous and next (issue #60). Left and Right move, Escape closes.</summary>
 public sealed class CapturePreviewView : UserControl
 {
     private readonly IReadOnlyList<CaptureMedia> media;
@@ -32,7 +32,7 @@ public sealed class CapturePreviewView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });

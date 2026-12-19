@@ -28,7 +28,7 @@ public partial class MainWindow
         if (!HasFiles(e)) return;
         e.Handled = true;
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] paths || paths.Length == 0) return;
-        if (!DropAllowedNow) { ShowToast("GameVault is busy", "Finish what you are doing, then drop the game again.", true); return; }
+        if (!DropAllowedNow) { ShowToast("Geemo is busy", "Finish what you are doing, then drop the game again.", true); return; }
         HandleDroppedItems(paths);
     }
 

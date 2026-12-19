@@ -74,7 +74,7 @@ public sealed class WikidataProvider : IMatchSearchProvider, IDisposable
             if (document.RootElement.TryGetProperty("query", out var query) && query.TryGetProperty("search", out var hits) && hits.ValueKind == JsonValueKind.Array)
                 foreach (var hit in hits.EnumerateArray().Take(3)) if (Str(hit, "title") is { } title && IsItemId(title)) items.Add(title);
         }
-        catch (JsonException) { throw new IOException("Wikidata sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Wikidata sent an answer Geemo could not read."); }
         return items.Count == 1 ? items[0] : null;
     }
 
@@ -114,7 +114,7 @@ public sealed class WikidataProvider : IMatchSearchProvider, IDisposable
                 result.Add(new(ProviderId, id!, label, Str(item, "description") ?? ""));
             }
         }
-        catch (JsonException) { throw new IOException("Wikidata sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Wikidata sent an answer Geemo could not read."); }
         return result;
     }
 
@@ -138,7 +138,7 @@ public sealed class WikidataProvider : IMatchSearchProvider, IDisposable
             if (!entity.TryGetProperty("claims", out var claims) || claims.ValueKind != JsonValueKind.Object) return new(description, null, [], [], [], null, null, null);
             return new(description, DateOf(claims), EntityIds(claims, "P178"), EntityIds(claims, "P123"), EntityIds(claims, "P136"), Digits(StringValue(claims, "P1733")), Digits(StringValue(claims, "P2725")), Digits(StringValue(claims, "P2816")));
         }
-        catch (JsonException) { throw new IOException("Wikidata sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Wikidata sent an answer Geemo could not read."); }
     }
 
     internal static Dictionary<string, string> ParseLabels(byte[] json)
@@ -151,7 +151,7 @@ public sealed class WikidataProvider : IMatchSearchProvider, IDisposable
             foreach (var entity in entities.EnumerateObject().Take(60))
                 if (entity.Value.TryGetProperty("labels", out var labels) && labels.TryGetProperty("en", out var en) && Str(en, "value") is { Length: > 0 and <= 80 } label) result[entity.Name] = label;
         }
-        catch (JsonException) { throw new IOException("Wikidata sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Wikidata sent an answer Geemo could not read."); }
         return result;
     }
 
