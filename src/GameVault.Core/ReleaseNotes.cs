@@ -11,6 +11,14 @@ public static class ReleaseNotes
 {
     public static IReadOnlyList<ReleaseNote> All { get; } =
     [
+        new("0.2.0",
+            [
+                "A new name, Geemo, and a new look: new layout, new side bar and three new themes beside the fifteen you know.",
+                "Meet Geemo: he talks, moves, has moods and shows you around. Replay his tour from Settings, General.",
+                "He makes little sounds and offers tips. Settings lets you turn them off and choose how much he moves.",
+                "Each theme brings its own font and colours, and clearer highlights."
+            ],
+            []),
         new("0.1.3",
             [
                 "Year recap: slides looking back at your year in games, with your most played game, busiest month, longest streak and more.",
