@@ -743,14 +743,14 @@
                 <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppRaised}"/><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
-    <Style x:Key="ChipToggle" TargetType="ToggleButton">
-        <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/>
-        <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="MinHeight" Value="0"/>
-        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToggleButton">
-            <Border x:Name="Frame" Height="32" Padding="14,0" CornerRadius="{DynamicResource AppRadiusLarge}" BorderThickness="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+    <!-- A plain tab: words with a line under the chosen one. -->
+    <Style x:Key="TabRadio" TargetType="RadioButton">
+        <Setter Property="Foreground" Value="{DynamicResource AppMuted}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/><Setter Property="Margin" Value="0,0,18,0"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Frame" Height="32" Background="Transparent" BorderBrush="Transparent" BorderThickness="0,0,0,2"><ContentPresenter VerticalAlignment="Center"/></Border>
             <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
-                <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="Background" Value="{DynamicResource AppRaised}"/><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
+                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource AppText}"/></Trigger>
+                <Trigger Property="IsChecked" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppPrimary}"/><Setter Property="Foreground" Value="{DynamicResource AppText}"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
             </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
     </Style>
     <Style x:Key="ChipButton" TargetType="Button">

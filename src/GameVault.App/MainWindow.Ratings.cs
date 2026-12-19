@@ -26,16 +26,4 @@ public partial class MainWindow
         finally { HeroRating.IsEnabled = GameList.SelectedItem is LibraryItemView { Game: { IsReadOnly: false, Profile.IsArchived: false } }; }
     }
 
-    private void RatingButtonClicked(object sender, RoutedEventArgs e)
-    {
-        var menu = new ContextMenu { PlacementTarget = RatingButton, Placement = PlacementMode.Bottom, StaysOpen = false };
-        foreach (var filter in RatingFilters.All)
-        {
-            var captured = filter;
-            var entry = new MenuItem { Header = RatingFilters.Label(filter), IsChecked = filter == ratingFilter };
-            entry.Click += (_, _) => { ratingFilter = captured; ApplyFilters((GameList.SelectedItem as LibraryItemView)?.Game.Id); };
-            menu.Items.Add(entry);
-        }
-        menu.IsOpen = true;
-    }
 }

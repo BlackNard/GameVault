@@ -141,6 +141,9 @@ public sealed class PlayStatisticsTests
             Assert.True(game.Removed);
             Assert.Equal(300, game.Days.Sum(d => d.Seconds));
             Assert.False(data.HasSteamTime);
+            // The library banner reads only the days of the games it asks for; an unknown game is left out.
+            var days = await new StatisticsService(store, steam).LoadDaysAsync([id, Guid.NewGuid()], TimeZoneInfo.Utc);
+            Assert.Equal(300, Assert.Single(days).Days.Sum(d => d.Seconds));
         }
         finally { try { Directory.Delete(root, true); } catch (IOException) { } }
     }

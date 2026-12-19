@@ -24,7 +24,7 @@ public sealed class ManualUiBatchTests
   var xml=XDocument.Parse(Source("MainWindow.xaml"));XNamespace ns="http://schemas.microsoft.com/winfx/2006/xaml/presentation",x="http://schemas.microsoft.com/winfx/2006/xaml";
   bool Cover(XElement e)=>e.Attributes().Any(a=>a.Name.LocalName=="Motion.Source"&&a.Value=="{Binding Cover}"); // covers fade in (issue #55)
   var images=xml.Descendants(ns+"Image").Where(e=>Cover(e)||e.Attribute(x+"Name")?.Value=="GameHeroCover").ToArray();Assert.Equal(3,images.Length);Assert.All(images,e=>Assert.Equal("Uniform",e.Attribute("Stretch")?.Value)); // grid card, list row and the game page header: all keep the whole artwork
-  var library=images.First(Cover).Ancestors(ns+"Border").First();Assert.Equal("276",library.Attribute("Height")?.Value);
+  var library=images.First(Cover).Ancestors().First(e=>e.Name.LocalName=="RoundedBorder");Assert.Equal("276",library.Attribute("Height")?.Value);
   var hero=images.Single(e=>e.Attribute(x+"Name")?.Value=="GameHeroCover").Ancestors(ns+"Border").First();Assert.Equal("96",hero.Attribute("Width")?.Value);Assert.Equal("144",hero.Attribute("Height")?.Value);
   var add=xml.Descendants(ns+"Button").Single(e=>e.Attribute(x+"Name")?.Value=="AddButton");Assert.Equal("40",add.Attribute("Height")?.Value);Assert.Equal("Center",add.Attribute("VerticalAlignment")?.Value);
   Assert.DoesNotContain("Advanced privacy",Source("MainWindow.xaml"));Assert.DoesNotContain("ClearLegacyArtworkKey",Source("MainWindow.Navigation.cs"));Assert.Contains("Local profile storage",Source("MainWindow.xaml"));

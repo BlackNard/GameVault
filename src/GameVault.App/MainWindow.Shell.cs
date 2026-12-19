@@ -172,10 +172,7 @@ public partial class MainWindow
                 if (GameList.ItemsSource is not IEnumerable<LibraryItemView> shown || !shown.Contains(item))
                 {
                     // The game is hidden by the current search or filter: show everything of its kind so it can be selected.
-                    initializing = true;
-                    Search.Text = ""; StatusFilter.SelectedIndex = 0; ratingFilter = GameVault.Core.RatingFilters.Any; RemovedFilter.IsChecked = item.Game.Profile?.IsArchived == true;
-                    initializing = false;
-                    ApplyFilters(item.Game.Id);
+                    ShowUnfiltered(item);
                 }
                 GameList.SelectedItem = item;
                 ShowSelection(); ShowGamePage(); ShowGameSection(route.Section ?? "Overview");
@@ -216,6 +213,7 @@ public partial class MainWindow
     {
         var running = launches.GetActiveStates().FirstOrDefault(s => s.Phase == LaunchPhase.Running);
         ShowRailMood(running is not null);
+        UpdateContinuePlay();
         if (running is null)
         {
             nowPlayingGame = null;
