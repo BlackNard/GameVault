@@ -31,6 +31,7 @@ internal static class InlinePrompts
             if (!window.IsLoaded || !window.IsVisible) return MessageBoxResult.Cancel;
             if (window.Content is not Grid root)
                 throw new InvalidOperationException("Inline prompts require the shell's root Grid.");
+            SoundPlayback.App.Play(GameVault.Core.GeemoSound.Dialog);
             return await PresentAsync(window, root, message, title, buttons, defaultResult);
         }
         finally { gate.Release(); }
