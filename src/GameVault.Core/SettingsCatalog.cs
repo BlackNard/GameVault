@@ -57,7 +57,7 @@ public static class SettingsCatalog
         new(Backups, "Export to CSV", "ExportCsvButton", "spreadsheet excel csv export games sessions playtime playthroughs journal lists"),
         new(Backups, "Back up Geemo data", "BackUpDataButton", "export zip library profiles move upgrade new pc sessions notes settings include recorded media"),
         new(Backups, "Restore from a backup", "RestoreDataButton", "import zip recover library replaces replaced replace the whole library keeps a copy"),
-        new(Backups, "Import from an old GameVault folder", "ImportOldFolderButton", "profiles old copy uninstall remains games left behind only new games"),
+        new(Backups, "Import from an older folder", "ImportOldFolderButton", "profiles old copy uninstall remains games left behind only new games"),
         new(Capture, "Recorder, video and audio", "CaptureSettings", "screenshot recording video resolution frame rate fps audio nvidia size silent microphone game sound never stutters gpu nvidia app"),
         new(Capture, "Capture shortcuts", "CaptureSettings", "hotkeys keys keyboard screenshot record overlay xbox game bar amd steam conflict same keys floating controls windowed fullscreen monitor"),
         new(Capture, "Capture troubleshooting", "CaptureSettings", "install runtime visual c++ microsoft administrator media feature pack missing components"),
