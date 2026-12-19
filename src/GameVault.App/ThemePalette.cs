@@ -25,6 +25,7 @@ internal static class ThemePalette
             element.Resources["AppPrimaryText"] = SystemColors.HighlightTextBrush;
             element.Resources["AppWarning"] = SystemColors.WindowTextBrush;
             element.Resources["AppShadow"] = Brushes.Transparent;
+            ApplyGeemo(element, GeemoColours.Original);
             return;
         }
         ApplyDefinition(element, ThemeCatalog.Find(theme));
@@ -51,6 +52,12 @@ internal static class ThemePalette
         var shadow = new SolidColorBrush(Color.FromRgb((byte)(chrome.R * 0.6), (byte)(chrome.G * 0.6), (byte)(chrome.B * 0.6)));
         shadow.Freeze();
         element.Resources["AppShadow"] = shadow;
+        ApplyGeemo(element, GeemoColours.For(t));
+    }
+
+    private static void ApplyGeemo(FrameworkElement element, GeemoColours colours)
+    {
+        foreach (var mood in Enum.GetValues<GeemoMood>()) element.Resources[GeemoArt.Key(mood)] = GeemoArt.Draw(mood, colours);
     }
 
     private static void ApplyShape(FrameworkElement element, ThemeShape shape)

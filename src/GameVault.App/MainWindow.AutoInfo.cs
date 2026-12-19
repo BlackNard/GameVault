@@ -38,7 +38,7 @@ public partial class MainWindow
         lookupQueue.Enqueue(jobs);
         foreach (var job in jobs) lookupsInProgress.Add(job.Id);
         if (GameList.SelectedItem is LibraryItemView shown && jobs.Any(j => j.Id == shown.Game.Id)) _ = RefreshAboutAsync(shown);
-        if (urgent) ShowToast("Looking up game information", jobs.Length == 1 ? jobs[0].Name : $"{jobs.Length} new games");
+        if (urgent) ShowToast(voice.Say(GeemoMoment.LookingUp), jobs.Length == 1 ? jobs[0].Name : $"{jobs.Length} new games");
         if (!autoInfoRunning) _ = RunAutoInfoAsync();
     }
 
@@ -73,7 +73,7 @@ public partial class MainWindow
                         var selected = (GameList.SelectedItem as LibraryItemView)?.Game.Id;
                         if (covers > 0 || heroes > 0) await RefreshLibrary(selected);
                         if (GameList.SelectedItem is LibraryItemView open && open.Game.Id == job.Id) await RefreshAboutAsync(open);
-                        if (job.Urgent) ShowToast("Game information added", job.Name);
+                        if (job.Urgent) ShowToast(voice.Say(GeemoMoment.InfoAdded, job.Name));
                     }
                     else if (job.Urgent && result.Problems.Length > 0)
                         ShowToast("Could not look up " + job.Name, "Check your connection, or use Refresh info later. " + result.Problems[0], true);

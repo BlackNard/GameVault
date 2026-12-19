@@ -77,7 +77,7 @@ public partial class MainWindow
             await discovery.ConfirmAsync(id, sourceId);
             if (launches.GetState(id).IsActive) { ShowToast(name + ": saves chosen", "Backs up when you close the game."); return; }
             var result = await backups.BackUpAsync(id, true);
-            ShowToast(name + ": " + result.Message, isError: result.Phase is BackupPhase.Failed or BackupPhase.Blocked);
+            ShowSavesFound(name, result);
         }
         catch (Exception error) when (IsExpected(error)) { ShowToast("The save folder could not be confirmed", error.Message, true); ShowSaveSources(id); }
     }
@@ -105,7 +105,7 @@ public partial class MainWindow
             {
                 var result = await backups.BackUpAsync(id, true);
                 var name = items.FirstOrDefault(i => i.Game.Id == id)?.Name ?? "Game";
-                ShowToast(name + ": " + result.Message, isError: result.Phase is BackupPhase.Failed or BackupPhase.Blocked);
+                ShowSavesFound(name, result);
             }
             await RefreshLibrary();
         }
@@ -149,5 +149,12 @@ public partial class MainWindow
             }
             catch (Exception error) when (IsExpected(error)) { Infrastructure.Diagnostics.AppLog.Warn("A start-up save check did not finish: " + error.GetType().Name); }
         }
+    }
+
+    // Good news gets Geemo's words; a problem keeps the plain message.
+    private void ShowSavesFound(string name, BackupResult result)
+    {
+        if (result.Phase is BackupPhase.Failed or BackupPhase.Blocked) ShowToast(name + ": " + result.Message, isError: true);
+        else ShowToast(voice.Say(GeemoMoment.SavesFound, name), result.Message);
     }
 }

@@ -46,6 +46,7 @@ public partial class MainWindow
     {
         if (isError) GameVault.Infrastructure.Diagnostics.AppLog.Warn(title + (detail is null ? "" : ": " + detail));
         toastQueue.Add(title, detail, isError, actionLabel, action);
+        if (isError) HideTip();
         SoundPlayback.App.Play(isError ? GeemoSound.Problem : GeemoSound.Notice);
     }
 

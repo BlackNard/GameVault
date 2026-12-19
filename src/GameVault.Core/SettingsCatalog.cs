@@ -38,6 +38,7 @@ public static class SettingsCatalog
         new(Appearance, "Geemo sounds", "SoundsChoice", "sound sounds audio mute quiet silent geemo retro"),
         new(Appearance, "Click sounds", "ClickSoundsChoice", "sound click clicks buttons tabs blip annoying mute"),
         new(Appearance, "Sound volume", "SoundVolumeChoice", "sound volume loud quiet audio"),
+        new(Appearance, "Geemo tips", "GeemoTipsChoice", "tip tips hints help settings geemo per start"),
         new(Appearance, "Theme font on titles", "FontTitlesChoice", "font pixel retro letters titles headings plain theme"),
         new(Appearance, "Theme font on buttons and menus", "FontControlsChoice", "font pixel retro letters buttons menus tabs plain theme"),
         new(Appearance, "Theme font on text", "FontTextChoice", "font pixel retro letters text labels numbers eyes plain theme"),

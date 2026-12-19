@@ -7,11 +7,26 @@ using GameVault.Core;
 namespace GameVault.App;
 
 /// <summary>Geemo, the app's mascot (issue #121): an original vector drawing on a 256 × 256 grid. Its monitor is a letter G, its eyes are two text
-/// cursors and an arcade joystick stands on its head. The colours are its own and do not follow the theme.</summary>
+/// cursors and an arcade joystick stands on its head. His colours follow the theme (<see cref="GeemoColours"/>).</summary>
 public static class GeemoArt
 {
-    private static readonly Brush Screen = Solid("#1a1330"), Glass = Solid("#3d3058"), Body = Solid("#e8694a"), Dark = Solid("#a8432f"), Light = Solid("#ffd36e"),
-        Stick = Solid("#57467a"), Violet = Solid("#6a4fb0"), Lilac = Solid("#8d73d1"), Bone = Solid("#e9dcc0");
+    // The colours being painted with. Drawing happens on one thread at a time per call, so they are kept per thread.
+    [ThreadStatic] private static Paint? paint;
+    private sealed record Paint(Brush Screen, Brush Glass, Brush Body, Brush Dark, Brush Light, Brush Stick, Brush Violet, Brush Lilac, Brush Bone);
+    private static Brush Screen => paint!.Screen;
+    private static Brush Glass => paint!.Glass;
+    private static Brush Body => paint!.Body;
+    private static Brush Dark => paint!.Dark;
+    private static Brush Light => paint!.Light;
+    private static Brush Stick => paint!.Stick;
+    private static Brush Violet => paint!.Violet;
+    private static Brush Lilac => paint!.Lilac;
+    private static Brush Bone => paint!.Bone;
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(GeemoColours, GeemoMood), DrawingImage> drawn = new();
+
+    /// <summary>The resource a view names to show him in the current theme's colours.</summary>
+    public static string Key(GeemoMood mood) => "Geemo" + mood;
 
     // The monitor: its centre, half width, half height and how square it is; then the shoulders, and the middle of the face.
     private const double X = 124, Y = 126, HalfWidth = 75, HalfHeight = 69, Squareness = 4.6, Left = X - HalfWidth, Right = X + HalfWidth, Arm = Y + 32, FaceX = X - 4, FaceY = Y - 9;
@@ -32,8 +47,12 @@ public static class GeemoArt
         _ => new(Eye.Bar, Eye.Bar, Mouth.Half, -12)
     };
 
-    public static DrawingImage Draw(GeemoMood mood)
+    public static DrawingImage Draw(GeemoMood mood, GeemoColours? colours = null) =>
+        drawn.GetOrAdd((colours ?? GeemoColours.Original, mood), key => Render(key.Item2, key.Item1));
+
+    private static DrawingImage Render(GeemoMood mood, GeemoColours c)
     {
+        paint = new(Frozen(c.Screen), Frozen(c.Glass), Frozen(c.Body), Frozen(c.Dark), Frozen(c.Light), Frozen(c.Stick), Frozen(c.Violet), Frozen(c.Lilac), Frozen(c.Bone));
         var look = For(mood);
         var group = new DrawingGroup();
         using (var dc = group.Open())
@@ -208,9 +227,9 @@ public static class GeemoArt
     private static void Line(DrawingContext dc, string path, Brush brush, double width) => dc.DrawGeometry(null, Round(brush, width), Geometry.Parse(path));
     private static void Shape(DrawingContext dc, string path, Brush brush, double edge) => dc.DrawGeometry(brush, Round(brush, edge), Geometry.Parse(path));
 
-    private static Brush Solid(string color)
+    private static Brush Frozen(Color color)
     {
-        var brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(color));
+        var brush = new SolidColorBrush(color);
         brush.Freeze();
         return brush;
     }

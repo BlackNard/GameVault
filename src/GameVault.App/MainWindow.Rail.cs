@@ -40,6 +40,6 @@ public partial class MainWindow
         var mood = playing ? GeemoMood.Playing : GeemoMood.Idle;
         if (mood == railMood) return;
         railMood = mood;
-        RailGeemo.Source = GeemoArt.Draw(mood);
+        RailGeemo.SetResourceReference(System.Windows.Controls.Image.SourceProperty, GeemoArt.Key(mood));
     }
 }

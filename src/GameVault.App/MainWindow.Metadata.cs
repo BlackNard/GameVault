@@ -158,7 +158,7 @@ public partial class MainWindow
         {
             await Metadata.SaveDescriptionAsync(item.Game.Id, DescriptionInput.Text);
             DescriptionEditor.Visibility = Visibility.Collapsed;
-            ShowToast("Description saved", "Your text is never replaced by a lookup.");
+            ShowToast(voice.Say(GeemoMoment.DescriptionSaved), "Your text is never replaced by a lookup.");
         }
         catch (Exception error) when (IsExpected(error)) { ShowToast("Could not save the description", error.Message, true); }
         await RefreshAboutAsync(item);

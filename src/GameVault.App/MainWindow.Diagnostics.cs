@@ -64,7 +64,7 @@ public partial class MainWindow
             var folder = NativePickers.Folder(this, "Choose where to save the diagnostics package");
             if (folder is null) return;
             var zip = await Task.Run(() => DiagnosticsPackage.Create(paths, input, folder));
-            ShowToast("Diagnostics package saved", Path.GetFileName(zip), false, "Show in folder", () => Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{zip}\"") { UseShellExecute = true }));
+            ShowToast(voice.Say(GeemoMoment.DiagnosticsSaved), Path.GetFileName(zip), false, "Show in folder", () => Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{zip}\"") { UseShellExecute = true }));
         }
         catch (Exception error) when (IsExpected(error) || error is System.ComponentModel.Win32Exception or System.Runtime.InteropServices.COMException)
         {

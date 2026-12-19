@@ -109,3 +109,5 @@ A game whose cover the player removed has a `cover-removed.marker` file in its p
 ## Playthroughs, journal and lists
 
 `Profiles/<game>/playthroughs.json` and `journal.json` (schema 1: game id and the records), and `Data/lists.json` (lists and favourites). Records may carry a source and external id for a later import. Separate documents, so older versions ignore them; the data backup includes them.
+
+`Data/tips.json` (Geemo's tips) holds the ids of tips already shown and whether tips are off; an unreadable one means no tips are shown.
