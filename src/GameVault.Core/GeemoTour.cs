@@ -32,7 +32,7 @@ public static class GeemoTour
             ]),
         new(TourPlace.Settings, GeemoMood.Idle, "Too much of me? Say how loud and how lively.",
             [
-                new("Quiet, please", TourAction.SoundsOff, "Mmf. Lips sealed."),
+                new("Mute sounds", TourAction.SoundsOff, "Mmf. Muted. Settings brings my voice back."),
                 new("Sounds on", TourAction.SoundsOn, "Beep boop. Music to my ears."),
                 new("Calm down", TourAction.Calm, "Okay. Sitting nicely."),
                 new("Stay lively", TourAction.Lively, "Wiggle licence granted."),

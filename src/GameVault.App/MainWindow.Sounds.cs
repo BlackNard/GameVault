@@ -62,10 +62,12 @@ public partial class MainWindow
         if (initializing) return;
         var chosen = new SoundSettings(SoundsChoice.IsChecked == true, ClickSoundsChoice.IsChecked == true,
             SoundVolumeChoice.SelectedIndex switch { 0 => 30, 2 => 100, _ => 60 });
+        if (ReferenceEquals(sender, SoundVolumeChoice)) chosen = SoundRules.WithVolume(chosen, chosen.Volume);
         try
         {
             SoundPreference.Save(paths, chosen);
             SoundPlayback.App.Settings = chosen;
+            ShowSoundChoices();
             SoundPlayback.App.Play(GeemoSound.Notice);   // hear the new setting
         }
         catch (Exception error) when (IsExpected(error) || error is System.IO.IOException)

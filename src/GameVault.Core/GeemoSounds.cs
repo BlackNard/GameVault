@@ -7,6 +7,9 @@ public sealed record SoundSettings(bool On = true, bool Clicks = true, int Volum
 
 public static class SoundRules
 {
+    /// <summary>Choosing how loud is asking to hear it, so it also switches sounds on.</summary>
+    public static SoundSettings WithVolume(SoundSettings settings, int volume) => settings with { On = true, Volume = volume };
+
     public static bool IsClick(GeemoSound sound) => sound is GeemoSound.Click or GeemoSound.Tab or GeemoSound.Toggle or GeemoSound.Dialog;
 
     /// <summary>Silent in the background and while a game runs; the start tune is the one that goes with a game.</summary>
