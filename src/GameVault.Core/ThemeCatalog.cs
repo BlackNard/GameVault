@@ -1,7 +1,7 @@
 namespace GameVault.Core;
 
 /// <summary>Corner style: rounded, or square like pixel art.</summary>
-public enum ThemeShape { Soft, Square }
+public enum ThemeShape { Soft, Square, Screen }
 
 /// <summary>
 /// One colour theme as plain data: adding a theme means adding one entry to <see cref="ThemeCatalog.All"/>.
@@ -27,7 +27,7 @@ public static class ThemeCatalog
     [
         new("Retro night", "Retro night", "Geemo's own: deep plum, cream and coral. The default.",
             Chrome: "#1b1528", Background: "#241c33", Text: "#fff7e8", Muted: "#cfc3e0", Surface: "#2e2442", Raised: "#3b2f4f",
-            Line: "#6a5a8a", Accent: "#ffd36e", Primary: "#ff8a70", PrimaryText: "#241c33", Warning: "#ffc5aa", Glow: "#ff8a70"),
+            Line: "#6a5a8a", Accent: "#ffd36e", Primary: "#ff8a70", PrimaryText: "#241c33", Warning: "#ffc5aa", Glow: "#ff8a70", Shape: ThemeShape.Screen),
         new("Cosy cream", "Cosy cream", "Warm paper, terracotta and sage. A light look.",
             Chrome: "#efe2c6", Background: "#f8efdc", Text: "#2b1d15", Muted: "#574336", Surface: "#fff7e8", Raised: "#eadcc0",
             Line: "#b59f7c", Accent: "#8f3420", Primary: "#a8432c", PrimaryText: "#fff7e8", Warning: "#7c3308"),

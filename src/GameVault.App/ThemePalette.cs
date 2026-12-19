@@ -23,6 +23,7 @@ internal static class ThemePalette
             element.Resources["AppPrimary"] = SystemColors.HighlightBrush;
             element.Resources["AppPrimaryText"] = SystemColors.HighlightTextBrush;
             element.Resources["AppWarning"] = SystemColors.WindowTextBrush;
+            element.Resources["AppShadow"] = Brushes.Transparent;
             return;
         }
         ApplyDefinition(element, ThemeCatalog.Find(theme));
@@ -44,15 +45,24 @@ internal static class ThemePalette
         element.Resources["AppPrimary"] = Brush(t.Primary);
         element.Resources["AppPrimaryText"] = Brush(t.PrimaryText);
         element.Resources["AppWarning"] = Brush(t.Warning);
+        var chrome = (Color)ColorConverter.ConvertFromString(t.Chrome);
+        var shadow = new SolidColorBrush(Color.FromRgb((byte)(chrome.R * 0.6), (byte)(chrome.G * 0.6), (byte)(chrome.B * 0.6)));
+        shadow.Freeze();
+        element.Resources["AppShadow"] = shadow;
     }
 
     private static void ApplyShape(FrameworkElement element, ThemeShape shape)
     {
-        var square = shape == ThemeShape.Square;
-        element.Resources["AppRadiusTiny"] = new CornerRadius(square ? 2 : 8);
-        element.Resources["AppRadiusSmall"] = new CornerRadius(square ? 2 : 10);
-        element.Resources["AppRadius"] = new CornerRadius(square ? 4 : 14);
-        element.Resources["AppRadiusLarge"] = new CornerRadius(square ? 4 : 18);
+        var (tiny, small, normal, large) = shape switch
+        {
+            ThemeShape.Square => (2, 2, 4, 4),
+            ThemeShape.Screen => (4, 6, 6, 8),
+            _ => (8, 10, 14, 18),
+        };
+        element.Resources["AppRadiusTiny"] = new CornerRadius(tiny);
+        element.Resources["AppRadiusSmall"] = new CornerRadius(small);
+        element.Resources["AppRadius"] = new CornerRadius(normal);
+        element.Resources["AppRadiusLarge"] = new CornerRadius(large);
     }
 
     private static LinearGradientBrush Gradient(string top, string middle, string bottom)

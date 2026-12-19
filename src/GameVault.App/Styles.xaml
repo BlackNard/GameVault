@@ -22,17 +22,22 @@
         <Setter Property="Padding" Value="16,8"/>
         <Setter Property="Background" Value="{DynamicResource AppRaised}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource AppLine}"/>
-        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderThickness" Value="2"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Frame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
-                    </Border>
+                    <Grid>
+                        <!-- A hard shadow just below the button: it takes no layout space, and a press moves the face onto it. -->
+                        <Border x:Name="Shadow" Background="{DynamicResource AppShadow}" CornerRadius="{DynamicResource AppRadiusTiny}" Margin="0,3,0,-3"/>
+                        <Border x:Name="Frame" CornerRadius="{DynamicResource AppRadiusTiny}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Background" Value="Transparent"><Setter TargetName="Shadow" Property="Visibility" Value="Hidden"/></Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource AppAccent}"/>
                         </Trigger>
@@ -43,7 +48,7 @@
                             <Setter Property="Opacity" Value="{DynamicResource AppDisabledOpacity}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="Frame" Property="Opacity" Value="0.7"/>
+                            <Setter TargetName="Frame" Property="RenderTransform"><Setter.Value><TranslateTransform Y="3"/></Setter.Value></Setter>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
