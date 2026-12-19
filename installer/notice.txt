@@ -10,4 +10,4 @@ This unsigned development installer has automated build checks. Final installati
 
 License
 
-GameVault is source-available, all rights reserved. You may install and use this program for personal, non-commercial purposes, free of charge. You may not copy, modify, redistribute or sell GameVault or its code without the owner's written permission. It is provided as is, without warranty, and its save backups do not replace your own backups. The full license text is the LICENSE file in the GameVault repository on GitHub. Third-party components keep their own licenses (THIRD-PARTY-NOTICES.txt in the install folder).
+Geemo is source-available, all rights reserved. You may install and use this program for personal, non-commercial purposes, free of charge. You may not copy, modify, redistribute or sell Geemo or its code without the owner's written permission. It is provided as is, without warranty, and its save backups do not replace your own backups. The full license text is the LICENSE file in the Geemo repository on GitHub. Third-party components keep their own licenses (THIRD-PARTY-NOTICES.txt in the install folder).

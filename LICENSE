@@ -1,9 +1,9 @@
-GameVault Source-Available License (All Rights Reserved)
+Geemo Source-Available License (All Rights Reserved)
 Version 1.0
 
 Copyright (c) 2026 BlackNard. All rights reserved.
 
-GameVault is source-available, not open source. You can read the code and use
+Geemo is source-available, not open source. You can read the code and use
 the official installer for yourself, but you cannot reuse or redistribute it
 without permission.
 
@@ -11,7 +11,7 @@ without permission.
 
    a. Read the source code in this repository, to learn from it, review it or
       report a problem.
-   b. Download, install and run the official GameVault installers published on
+   b. Download, install and run the official Geemo installers published on
       this project's GitHub Releases page, and use the installed application
       for personal, non-commercial purposes, free of charge.
    c. Report issues and suggest changes through this project's issue tracker.
@@ -34,7 +34,7 @@ without permission.
 
 3. Third-party components
 
-   GameVault includes components written by others. Each is licensed under its
+   Geemo includes components written by others. Each is licensed under its
    own terms, listed in THIRD-PARTY-NOTICES.txt and in the licenses folder of
    the installed application. This license does not change those terms.
 
@@ -43,11 +43,11 @@ without permission.
    If you contribute code, text or other material to this project, you grant
    the copyright holder a perpetual, worldwide, royalty-free, irrevocable
    license, including the right to sublicense, to use, modify and distribute
-   your contribution as part of GameVault.
+   your contribution as part of Geemo.
 
 5. Your data
 
-   GameVault keeps its data (profiles, play history, notes and save backups) on
+   Geemo keeps its data (profiles, play history, notes and save backups) on
    your own computer. This license gives the copyright holder no rights in your
    data, and the data is not part of the software.
 
@@ -56,7 +56,7 @@ without permission.
    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
    IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
    PARTICULAR PURPOSE AND NON-INFRINGEMENT. Back up your game saves
-   independently; GameVault's backups are a convenience, not a guarantee.
+   independently; Geemo's backups are a convenience, not a guarantee.
 
 7. Limitation of liability
 
