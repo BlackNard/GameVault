@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>Backlog, Abandoned and Retired (ticket #94): kept beside the four stored statuses, so older versions still read every game.</summary>
 public sealed class PlayStatusTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault statuses", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo statuses", Guid.NewGuid().ToString("N"));
     private readonly string exe, folder;
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;

@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 [SupportedOSPlatform("windows")]
 public sealed class SingleInstanceTests
 {
-    private static string Folder() => Path.Combine(Path.GetTempPath(), "GameVault single", Guid.NewGuid().ToString("N"));
+    private static string Folder() => Path.Combine(Path.GetTempPath(), "Geemo single", Guid.NewGuid().ToString("N"));
     private static readonly TimeSpan Wait = TimeSpan.FromSeconds(20);
 
     [Fact]

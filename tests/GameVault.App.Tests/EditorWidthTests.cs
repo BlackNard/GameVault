@@ -27,7 +27,7 @@ public sealed class EditorWidthTests
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
         foreach (var element in document.Descendants())
             element.Attributes().Where(a => a.Name == x + "Class" || a.Name.LocalName is "Click" or "TextChanged").Remove();
-        var xaml = document.ToString().Replace("clr-namespace:GameVault.App\"", "clr-namespace:GameVault.App;assembly=GameVault\"");
+        var xaml = document.ToString().Replace("clr-namespace:GameVault.App\"", "clr-namespace:GameVault.App;assembly=Geemo\"");
         xaml = Regex.Replace(xaml, @"\{StaticResource PrimaryButton\}", "{DynamicResource PrimaryButton}");
         var view = (FrameworkElement)XamlReader.Parse(xaml);
         view.Measure(new Size(window, 760)); view.Arrange(new Rect(0, 0, window, 760)); view.UpdateLayout();

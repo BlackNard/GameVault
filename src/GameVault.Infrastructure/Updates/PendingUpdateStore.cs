@@ -13,7 +13,7 @@ namespace GameVault.Infrastructure.Updates;
 public sealed class PendingUpdateStore(string folder)
 {
     public const string FileName = "pending-update.json";
-    private static readonly Regex InstallerFile = new(@"^GameVault-Setup-[0-9.]{5,30}-win-x64\.exe$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+    private static readonly Regex InstallerFile = new(@"^(?:GameVault|Geemo)-Setup-[0-9.]{5,30}-win-x64\.exe$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private string StatePath => Path.Combine(folder, FileName);
     public string InstallerPath(PendingUpdate pending) => Path.Combine(folder, pending.InstallerName);

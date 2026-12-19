@@ -10,7 +10,7 @@ namespace GameVault.App;
 internal static class AppFonts
 {
     // A font in the app is found from this folder; a full address inside the name is only understood by XAML.
-    private static readonly Uri Bundled = new("pack://application:,,,/GameVault;component/Assets/Fonts/");
+    private static readonly Uri Bundled = new("pack://application:,,,/Geemo;component/Assets/Fonts/");
     private const string Fallback = ", Segoe UI Variable, Segoe UI";
 
     /// <summary>The parts shown in the plain font, as saved in the settings.</summary>

@@ -5,7 +5,7 @@ Set-StrictMode -Version Latest
 $module = Join-Path $PSScriptRoot 'InstallerPayload.psm1'
 if (-not (Test-Path $module)) { throw 'Installer payload validator has not been implemented.' }
 Import-Module $module -Force
-$root = Join-Path ([IO.Path]::GetTempPath()) ('GameVault installer tests ' + [guid]::NewGuid().ToString('N'))
+$root = Join-Path ([IO.Path]::GetTempPath()) ('Geemo installer tests ' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $root | Out-Null
 $count = 0
 function Assert-Rejected([scriptblock]$Action, [string]$Pattern) {
@@ -17,12 +17,12 @@ function Assert-Rejected([scriptblock]$Action, [string]$Pattern) {
 function New-Payload([string]$Name) {
     $dir = Join-Path $root $Name
     New-Item -ItemType Directory $dir | Out-Null
-    foreach ($name in @('GameVault.exe','GameVault.dll','GameVault.Capture.dll','ScreenRecorderLib.dll','Prerequisites/VC_redist.x64.exe','licenses/screenrecorderlib/LICENSE.txt','GameVault.deps.json','coreclr.dll','hostfxr.dll','PresentationFramework.dll','THIRD-PARTY-NOTICES.txt','licenses/dotnet/LICENSE.txt','licenses/dotnet/THIRD-PARTY-NOTICES.txt','licenses/windowsdesktop/LICENSE.txt')) {
+    foreach ($name in @('Geemo.exe','Geemo.dll','GameVault.Capture.dll','ScreenRecorderLib.dll','Prerequisites/VC_redist.x64.exe','licenses/screenrecorderlib/LICENSE.txt','Geemo.deps.json','coreclr.dll','hostfxr.dll','PresentationFramework.dll','THIRD-PARTY-NOTICES.txt','licenses/dotnet/LICENSE.txt','licenses/dotnet/THIRD-PARTY-NOTICES.txt','licenses/windowsdesktop/LICENSE.txt')) {
         $file=Join-Path $dir $name
         New-Item -ItemType Directory -Path (Split-Path $file -Parent) -Force | Out-Null
         [IO.File]::WriteAllText($file, 'synthetic payload')
     }
-    [IO.File]::WriteAllText((Join-Path $dir 'GameVault.runtimeconfig.json'), '{"runtimeOptions":{"includedFrameworks":[{"name":"Microsoft.NETCore.App","version":"10.0.0"},{"name":"Microsoft.WindowsDesktop.App","version":"10.0.0"}]}}')
+    [IO.File]::WriteAllText((Join-Path $dir 'Geemo.runtimeconfig.json'), '{"runtimeOptions":{"includedFrameworks":[{"name":"Microsoft.NETCore.App","version":"10.0.0"},{"name":"Microsoft.WindowsDesktop.App","version":"10.0.0"}]}}')
     return $dir
 }
 try {
@@ -43,7 +43,7 @@ try {
     }
     $webRequired=@('Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.Wpf.dll','WebView2Loader.dll','licenses/webview2/LICENSE.txt','licenses/webview2/NOTICE.txt','Microsoft.Windows.SDK.NET.dll','WinRT.Runtime.dll','licenses/windows-sdk/LICENSE.rtf')
     $missingCore=New-Payload 'webview-missing-core'
-    [IO.File]::WriteAllText((Join-Path $missingCore 'GameVault.deps.json'),'{"libraries":{"Microsoft.Web.WebView2/1.0.4314.35":{}}}')
+    [IO.File]::WriteAllText((Join-Path $missingCore 'Geemo.deps.json'),'{"libraries":{"Microsoft.Web.WebView2/1.0.4314.35":{}}}')
     Assert-Rejected {Get-InstallerPayload $missingCore} 'missing Microsoft[.]Web[.]WebView2[.]Core[.]dll'
     foreach($missingWeb in $webRequired|Select-Object -Skip 1){
         $web=New-Payload ('webview-'+[guid]::NewGuid().ToString('N'))
@@ -51,7 +51,7 @@ try {
         Assert-Rejected {Get-InstallerPayload $web} ('missing '+[regex]::Escape($missingWeb))
     }
     $framework = New-Payload 'framework-dependent'
-    [IO.File]::WriteAllText((Join-Path $framework 'GameVault.runtimeconfig.json'),'{"runtimeOptions":{}}')
+    [IO.File]::WriteAllText((Join-Path $framework 'Geemo.runtimeconfig.json'),'{"runtimeOptions":{}}')
     Assert-Rejected { Get-InstallerPayload $framework } 'self-contained'
     foreach ($name in @('Data','Profiles','nested/Profiles','GameProcessFixture.exe','.gamevault.lock','unins000.exe','bad{constant}.dll')) {
         $bad = New-Payload ('bad-'+[guid]::NewGuid().ToString('N'))
@@ -138,7 +138,7 @@ public static class InstallerLeaseTestRelease {
 finally {
     $full = [IO.Path]::GetFullPath($root)
     if ($full.StartsWith([IO.Path]::GetFullPath([IO.Path]::GetTempPath()), [StringComparison]::OrdinalIgnoreCase) -and
-        (Split-Path $full -Leaf) -like 'GameVault installer tests *') {
+        (Split-Path $full -Leaf) -like 'Geemo installer tests *') {
         Remove-Item -LiteralPath $full -Recurse -Force
     }
 }

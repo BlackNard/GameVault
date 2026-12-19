@@ -87,7 +87,7 @@ public sealed class EpicStoreProvider : IGameMetadataProvider, IDisposable
             return new ProviderData(description, date, developers, publishers, Identity: new GameIdentity(EpicSlug: slug, EpicNamespace: pageNamespace is { Length: <= 64 } ns && ns.All(char.IsLetterOrDigit) ? ns : null), HeroUrl: hero,
                 About: aboutText, Platforms: platforms is { Length: > 0 } ? platforms : null, AgeRating: age, Requirements: requirements, Links: [$"Epic Games Store page|https://store.epicgames.com/p/{slug}"]);
         }
-        catch (JsonException) { throw new IOException("Epic sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Epic sent an answer Geemo could not read."); }
     }
 
     private static string? Text(JsonElement item, string name) => item.ValueKind == JsonValueKind.Object && item.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;

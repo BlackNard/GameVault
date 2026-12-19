@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class SplashRulesTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault splash", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo splash", Guid.NewGuid().ToString("N"));
 
     public SplashRulesTests() => Directory.CreateDirectory(root);
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }

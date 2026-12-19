@@ -8,7 +8,7 @@ namespace GameVault.Tests;
 public sealed class AutoUpdateTests : IDisposable
 {
     private const string Name = "GameVault-Setup-0.1.0-win-x64.exe";
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault auto update", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo auto update", Guid.NewGuid().ToString("N"));
 
     public AutoUpdateTests() => Directory.CreateDirectory(root);
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }

@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 
 public sealed class PersistenceTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault persistence", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo persistence", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
 

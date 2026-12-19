@@ -18,7 +18,7 @@ public sealed class GeemoButtonTests
     private static Button Built(string theme, Brush? background = null)
     {
         var button = new Button { Content = "Play" };
-        button.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new Uri("/GameVault;component/Styles.xaml", UriKind.Relative)));
+        button.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new Uri("/Geemo;component/Styles.xaml", UriKind.Relative)));
         ThemePalette.Apply(button, theme);
         button.Style = (Style)button.Resources[typeof(Button)];
         if (background is not null) button.Background = background;

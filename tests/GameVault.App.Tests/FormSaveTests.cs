@@ -8,7 +8,7 @@ using System.Windows.Controls.Primitives;
 
 namespace GameVault.App.Tests;
 
-/// <summary>Saving a form must never crash the app (found in manual testing: saving a new list closed GameVault).</summary>
+/// <summary>Saving a form must never crash the app (found in manual testing: saving a new list closed Geemo).</summary>
 public sealed class FormSaveTests
 {
     private static string Source(string file, [CallerFilePath] string here = "") =>

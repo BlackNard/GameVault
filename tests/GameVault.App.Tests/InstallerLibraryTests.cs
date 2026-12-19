@@ -4,7 +4,7 @@ namespace GameVault.App.Tests;
 
 public sealed class InstallerLibraryTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault installer " + Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo installer " + Guid.NewGuid().ToString("N"));
     private readonly Guid token = Guid.NewGuid();
     private string App => Path.Combine(root, "App with spaces");
     public InstallerLibraryTests() { Directory.CreateDirectory(App); File.WriteAllText(Path.Combine(App, ".installer-fixture-token"), token.ToString("N")); }

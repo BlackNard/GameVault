@@ -18,7 +18,7 @@ public sealed class CaptureSettingsView:UserControl
     {
         resolution.ItemsSource=new[]{"720p","1080p"};rate.ItemsSource=new[]{"30 fps","60 fps"};
         System.Windows.Automation.AutomationProperties.SetName(resolution,"Video size");System.Windows.Automation.AutomationProperties.SetName(rate,"Frame rate");
-        inputs.Children.Add(Row("Video size",resolution,"GameVault's own recorder saves MP4 (H.264) video and PNG screenshots. A game can record with NVIDIA App instead, on its Media tab."));
+        inputs.Children.Add(Row("Video size",resolution,"Geemo's own recorder saves MP4 (H.264) video and PNG screenshots. A game can record with NVIDIA App instead, on its Media tab."));
         inputs.Children.Add(Row("Frame rate",rate,"60 fps costs about twice the graphics power of 30. If a game stutters while recording, choose 30 fps or NVIDIA App.",true));
         audio.SetResourceReference(StyleProperty,"SettingSwitch");
         inputs.Children.Add(Framed(audio,"Only the game's own sound is recorded: never other apps, never the microphone. Off means the video is silent."));

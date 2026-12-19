@@ -50,7 +50,7 @@ public partial class MainWindow
     private async void ObsidianElsewhereClicked(object sender, RoutedEventArgs e)
     {
         if (NativePickers.Folder(this, "Choose where to create the vault folder") is not { } folder) return;
-        await ChangeVaultAsync(() => Obsidian.CreateAsync(Path.Combine(folder, "GameVault Notes")));
+        await ChangeVaultAsync(() => Obsidian.CreateAsync(Path.Combine(folder, "Geemo Notes")));
     }
 
     private async void ObsidianExistingClicked(object sender, RoutedEventArgs e)

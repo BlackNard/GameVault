@@ -7,7 +7,7 @@ using GameVault.Core;
 
 namespace GameVault.App;
 
-// Settings in categories with a search (issue #56). The last page is remembered while GameVault runs; Back, Forward and the command palette can open one.
+// Settings in categories with a search (issue #56). The last page is remembered while Geemo runs; Back, Forward and the command palette can open one.
 public partial class MainWindow
 {
     private string settingsCategory = SettingsCatalog.Appearance;

@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 
 public sealed class WelcomeTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault welcome", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo welcome", Guid.NewGuid().ToString("N"));
 
     public WelcomeTests() => Directory.CreateDirectory(root);
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }

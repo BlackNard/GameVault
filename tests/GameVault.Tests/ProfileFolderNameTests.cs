@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class ProfileFolderNameTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault folder names", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo folder names", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
 
     public ProfileFolderNameTests()

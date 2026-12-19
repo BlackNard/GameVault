@@ -17,7 +17,7 @@ public sealed class HoverCoverageTests
     {
         "Cancel", "Close", "Back", "Back to game", "Back to backups", "Back to covers", "‹ All games", "Previous page", "Refresh", "Cancel download", "Cancel operation",
         "Browse…", "Add game", "Save settings", "Save tags", "Save description", "Save correction", "Read more", "Open game", "Open folder", "Open Saves",
-        "Library", "Settings", "Quit GameVault", "Play", "Status", "Edit game…", "Sessions & notes", "Open install folder",
+        "Library", "Settings", "Quit Geemo", "Play", "Status", "Edit game…", "Sessions & notes", "Open install folder",
         "All", "Playing", "Completed", "On hold", "Not started", "Backlog", "Abandoned", "Retired", "Game status",
         "Acknowledge", "I reviewed the selected copy, destinations and file changes.",
         // the label comes from the item shown

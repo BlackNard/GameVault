@@ -9,13 +9,13 @@
 
 [Setup]
 AppId={{11DE0F05-D06D-4594-A970-85DDE91DC106}
-AppName=GameVault
+AppName=Geemo
 AppVersion={#AppVersion}
-AppVerName=GameVault {#AppVersion} (development)
-AppPublisher=GameVault
+AppVerName=Geemo {#AppVersion} (development)
+AppPublisher=Geemo
 AppPublisherURL=https://github.com/BlackNard/GameVault
-DefaultDirName={localappdata}\Programs\GameVault
-DefaultGroupName=GameVault
+DefaultDirName={localappdata}\Programs\Geemo
+DefaultGroupName=Geemo
 DisableDirPage=no
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -30,7 +30,7 @@ OutputDir={#SetupOutput}
 OutputBaseFilename=GameVault-Setup-{#AppVersion}-win-x64
 Compression=lzma2/fast
 SolidCompression=yes
-UninstallDisplayIcon={app}\GameVault.exe
+UninstallDisplayIcon={app}\Geemo.exe
 CloseApplications=no
 RestartApplications=no
 RestartIfNeededByRun=no
@@ -41,18 +41,28 @@ InfoBeforeFile=notice.txt
 Name: startmenuicon; Description: "Create a Start menu shortcut"; Flags: checkedonce
 Name: desktopicon; Description: "Create a desktop shortcut"; Flags: unchecked
 
+; Installs from before the rename: the old program files and shortcuts go. Data, Profiles and vaults are never touched.
+[InstallDelete]
+Type: files; Name: "{app}\GameVault.exe"
+Type: files; Name: "{app}\GameVault.dll"
+Type: files; Name: "{app}\GameVault.deps.json"
+Type: files; Name: "{app}\GameVault.runtimeconfig.json"
+Type: files; Name: "{app}\GameVault.pdb"
+Type: files; Name: "{userprograms}\GameVault.lnk"
+Type: files; Name: "{userdesktop}\GameVault.lnk"
+
 [Files]
 #include PayloadEntries
 
 [Icons]
-Name: "{userprograms}\GameVault"; Filename: "{app}\GameVault.exe"; WorkingDir: "{app}"; Tasks: startmenuicon
-Name: "{userdesktop}\GameVault"; Filename: "{app}\GameVault.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{userprograms}\Geemo"; Filename: "{app}\Geemo.exe"; WorkingDir: "{app}"; Tasks: startmenuicon
+Name: "{userdesktop}\Geemo"; Filename: "{app}\Geemo.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\Prerequisites\VC_redist.x64.exe"; Parameters: "/install /passive /norestart"; Description: "Install Microsoft Visual C++ x64 runtime for screenshots and recording (administrator approval required)"; Verb: "runas"; Flags: shellexec waituntilterminated postinstall skipifsilent unchecked
-Filename: "{app}\GameVault.exe"; Description: "Launch GameVault"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent unchecked
-; In-place updates started by GameVault itself pass /RELAUNCH=1 so the new version opens when setup finishes (also when silent). Off by default.
-Filename: "{app}\GameVault.exe"; WorkingDir: "{app}"; Flags: nowait; Check: RelaunchRequested
+Filename: "{app}\Geemo.exe"; Description: "Launch Geemo"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent unchecked
+; In-place updates started by Geemo itself pass /RELAUNCH=1 so the new version opens when setup finishes (also when silent). Off by default.
+Filename: "{app}\Geemo.exe"; WorkingDir: "{app}"; Flags: nowait; Check: RelaunchRequested
 
 ; Deliberately no wildcard cleanup / UninstallDelete. Data, Profiles and the
 ; coordination lock are never owned by setup or logged for removal.
@@ -115,7 +125,7 @@ begin
     Exit;
   end;
   if not ForceDirectories(Directory) then begin
-    Result := 'GameVault needs a writable application folder. Choose a folder owned by your Windows account.';
+    Result := 'Geemo needs a writable application folder. Choose a folder owned by your Windows account.';
     Exit;
   end;
   // OPEN_ALWAYS + GENERIC_READ/WRITE + no sharing matches ApplicationWorkspace.
@@ -123,11 +133,11 @@ begin
   ApplicationLease := OpenLease(Directory + '\.gamevault.lock', $C0000000, 0, 0, 4, $80, 0);
   if NativeInt(ApplicationLease) = -1 then begin
     ApplicationLease := 0;
-    Result := 'Quit GameVault using its tray menu and retry. If it is already closed, check that this folder is writable. Setup will not close GameVault or interrupt a game session.';
+    Result := 'Quit Geemo using its tray menu and retry. If it is already closed, check that this folder is writable. Setup will not close Geemo or interrupt a game session.';
   end;
 end;
 
-// /WAITFORPID=<id> (passed by GameVault's own update) makes setup wait, up to a minute, until that GameVault process has ended, so its files are not in use.
+// /WAITFORPID=<id> (passed by Geemo's own update) makes setup wait, up to a minute, until that Geemo process has ended, so its files are not in use.
 function InitializeSetup: Boolean;
 var
   ProcessId: Integer;
@@ -144,7 +154,7 @@ begin
   end;
 end;
 
-// /RELAUNCH=1 (passed by GameVault's own in-place update) starts the new version after a successful install.
+// /RELAUNCH=1 (passed by Geemo's own in-place update) starts the new version after a successful install.
 function RelaunchRequested: Boolean;
 begin
   Result := ExpandConstant('{param:RELAUNCH|0}') = '1';

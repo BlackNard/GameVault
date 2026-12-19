@@ -20,12 +20,12 @@ public sealed partial class LaunchService
         lock (gate)
         {
             if (!tracked.TryGetValue(id, out var game) || !active.TryGetValue(id, out var session)) return new(StopOutcome.NotRunning, "That game is not running.");
-            if (!stopping.Add(id)) return new(StopOutcome.Cancelled, "GameVault is already stopping that game.");
+            if (!stopping.Add(id)) return new(StopOutcome.Cancelled, "Geemo is already stopping that game.");
             (targetPath, starter, finished) = (game.TargetPath, game.Starter, session.Task);
         }
         try
         {
-            if (processes is not IGameProcessControl control) return new(StopOutcome.Failed, "This game cannot be stopped from GameVault. Close it in the game.");
+            if (processes is not IGameProcessControl control) return new(StopOutcome.Failed, "This game cannot be stopped from Geemo. Close it in the game.");
             // A second pass for a forced stop catches a program started while the first one was ending.
             for (var pass = 0; pass < (force ? 2 : 1) && !finished.IsCompleted; pass++)
             {
@@ -56,7 +56,7 @@ public sealed partial class LaunchService
         finally { lock (gate) stopping.Remove(id); }
     }
 
-    /// <summary>The game's own processes: the one GameVault started or found, the game executable it started, and their helpers.</summary>
+    /// <summary>The game's own processes: the one Geemo started or found, the game executable it started, and their helpers.</summary>
     private ProcessIdentity[] Family(IGameProcessControl control, string targetPath, IGameProcess starter)
     {
         var running = control.Running();

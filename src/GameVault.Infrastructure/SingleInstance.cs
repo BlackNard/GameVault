@@ -5,7 +5,7 @@ using System.Text;
 namespace GameVault.Infrastructure;
 
 /// <summary>
-/// One running GameVault per application folder (issue #69): starting it again asks the running one to show its window instead of failing on the folder lock.
+/// One running Geemo per application folder (issue #69): starting it again asks the running one to show its window instead of failing on the folder lock.
 /// The running copy listens on two named events in this Windows session; a second start sets the first and waits briefly for the second as the answer. Nothing is
 /// sent but that signal.
 /// </summary>

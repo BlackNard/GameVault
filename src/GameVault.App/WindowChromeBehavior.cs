@@ -92,7 +92,7 @@ public static class WindowChromeBehavior
         private const uint WmNcDestroy = 0x0082;
         private const uint WmNcMouseMove = 0x00A0;
         private const uint WmNcMouseLeave = 0x02A2;
-        private const nuint SubclassId = 0x47564d58; // GameVault maximize caption.
+        private const nuint SubclassId = 0x47564d58; // Geemo maximize caption.
         private nint handle;
 
         // SetWindowSubclass runs before the WPF HWND procedure, avoiding hook-order dependencies

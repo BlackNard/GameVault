@@ -39,7 +39,7 @@ public sealed class MatchPickerView : UserControl
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
         var title = new TextBlock { Text = "Find the right game", FontSize = 26, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 14) }.AsTitle();
-        SettingHelp.SetText(title, "Search the stores and Wikidata by title, then choose the game you actually have. GameVault remembers your choice and never changes it on its own. Anything you wrote yourself stays.");
+        SettingHelp.SetText(title, "Search the stores and Wikidata by title, then choose the game you actually have. Geemo remembers your choice and never changes it on its own. Anything you wrote yourself stays.");
         header.Children.Add(title);
         var bar = new DockPanel();
         DockPanel.SetDock(searchButton, Dock.Right);

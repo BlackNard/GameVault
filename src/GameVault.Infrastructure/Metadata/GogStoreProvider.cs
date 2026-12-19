@@ -101,7 +101,7 @@ public sealed class GogStoreProvider : IMatchSearchProvider, IDisposable
                     Text(product, "coverVertical"), Text(product, "galaxyBackgroundImage"), Names(product, "tags"), Names(product, "features"), systems, age, Text(product, "storeLink")));
             }
         }
-        catch (JsonException) { throw new IOException("GOG sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("GOG sent an answer Geemo could not read."); }
         return result;
     }
 
@@ -146,7 +146,7 @@ public sealed class GogStoreProvider : IMatchSearchProvider, IDisposable
             }
             return new(overview, full is not null && full != overview ? full : null, developers, publishers, date, languages, features, platforms, screenshots, links.Where(l => !l.StartsWith("GOG store page|", StringComparison.Ordinal)).ToArray(), storeLink);
         }
-        catch (JsonException) { throw new IOException("GOG sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("GOG sent an answer Geemo could not read."); }
     }
 
     private static string? Text(JsonElement item, string name) => item.ValueKind == JsonValueKind.Object && item.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;

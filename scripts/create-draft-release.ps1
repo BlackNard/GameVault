@@ -24,7 +24,7 @@ $existing=Invoke-RestMethod ($api+'/releases?per_page=100') -Headers $headers
 $refs=Invoke-RestMethod ($api+'/git/matching-refs/tags/'+[Uri]::EscapeDataString($Tag)) -Headers $headers
 Assert-TagAvailable -Releases $existing -Refs $refs -Tag $Tag
 $notes=[IO.File]::ReadAllText((Join-Path $BundleDirectory 'RELEASE-NOTES.md'))+"`n`nBuild evidence: https://github.com/$repository/actions/runs/$($manifest.buildRunId)`n"
-$body=@{tag_name=$Tag;target_commitish=$manifest.sourceCommit;name=('GameVault '+$manifest.version);body=$notes;draft=$true;prerelease=$true;make_latest='false'}|ConvertTo-Json -Depth 4
+$body=@{tag_name=$Tag;target_commitish=$manifest.sourceCommit;name=('Geemo '+$manifest.version);body=$notes;draft=$true;prerelease=$true;make_latest='false'}|ConvertTo-Json -Depth 4
 $release=Invoke-RestMethod ($api+'/releases') -Headers $headers -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
 if($release.draft -ne $true -or $null -ne $release.published_at){throw 'GitHub did not return an unpublished draft.'}
 $id=$release.id

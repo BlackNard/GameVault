@@ -24,17 +24,17 @@ function Get-InstallerPayload {
             else { $files.Add($item) }
         }
     }
-    foreach ($name in @('GameVault.exe','GameVault.dll','GameVault.Capture.dll','ScreenRecorderLib.dll','Prerequisites/VC_redist.x64.exe','licenses/screenrecorderlib/LICENSE.txt','GameVault.deps.json','GameVault.runtimeconfig.json',
+    foreach ($name in @('Geemo.exe','Geemo.dll','GameVault.Capture.dll','ScreenRecorderLib.dll','Prerequisites/VC_redist.x64.exe','licenses/screenrecorderlib/LICENSE.txt','Geemo.deps.json','Geemo.runtimeconfig.json',
         'coreclr.dll','hostfxr.dll','PresentationFramework.dll','THIRD-PARTY-NOTICES.txt',
         'licenses/dotnet/LICENSE.txt','licenses/dotnet/THIRD-PARTY-NOTICES.txt','licenses/windowsdesktop/LICENSE.txt')) {
         if (-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) { throw "Payload is missing $name." }
     }
-    if((Test-Path -LiteralPath (Join-Path $root 'Microsoft.Web.WebView2.Core.dll')) -or [IO.File]::ReadAllText((Join-Path $root 'GameVault.deps.json')).Contains('"Microsoft.Web.WebView2/')){
+    if((Test-Path -LiteralPath (Join-Path $root 'Microsoft.Web.WebView2.Core.dll')) -or [IO.File]::ReadAllText((Join-Path $root 'Geemo.deps.json')).Contains('"Microsoft.Web.WebView2/')){
         foreach($name in @('Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.Wpf.dll','WebView2Loader.dll','licenses/webview2/LICENSE.txt','licenses/webview2/NOTICE.txt','Microsoft.Windows.SDK.NET.dll','WinRT.Runtime.dll','licenses/windows-sdk/LICENSE.rtf')){
             if(-not(Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)){throw "Payload is missing $name."}
         }
     }
-    $runtime = Get-Content -Raw -LiteralPath (Join-Path $root 'GameVault.runtimeconfig.json') | ConvertFrom-Json
+    $runtime = Get-Content -Raw -LiteralPath (Join-Path $root 'Geemo.runtimeconfig.json') | ConvertFrom-Json
     if (-not $runtime.runtimeOptions.PSObject.Properties['includedFrameworks']) { throw 'Payload must be self-contained.' }
     $frameworks = @($runtime.runtimeOptions.includedFrameworks | ForEach-Object { $_.name })
     if ('Microsoft.NETCore.App' -notin $frameworks -or 'Microsoft.WindowsDesktop.App' -notin $frameworks) {

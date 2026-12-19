@@ -4,7 +4,7 @@ using GameVault.Infrastructure.Saves;
 
 namespace GameVault.App;
 
-// What the player sees when GameVault finds, or cannot find, a game's saves (issue #111).
+// What the player sees when Geemo finds, or cannot find, a game's saves (issue #111).
 public partial class MainWindow
 {
     private const string SaveNoticeIdPrefix = "saves:";

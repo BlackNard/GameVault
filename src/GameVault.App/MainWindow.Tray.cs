@@ -19,14 +19,14 @@ public partial class MainWindow
             tray=new(()=>PostTray(()=>lifetime.Reopen()),()=>PostTray(RequestQuit),id=>PostTray(()=>ReviewBackupAlert(id)));
             trayTimer.Tick+=TrayTick;trayTimer.Start();UpdateTray();
         }
-        catch(Exception error)when(IsTrayError(error)){DisposeTrayOnApplicationExit();OperationNotice.Text="The tray icon is unavailable. Keep the window open for tracking, or use Quit GameVault. "+error.Message;}
+        catch(Exception error)when(IsTrayError(error)){DisposeTrayOnApplicationExit();OperationNotice.Text="The tray icon is unavailable. Keep the window open for tracking, or use Quit Geemo. "+error.Message;}
 
     }
     private void PostTray(Action action){if(!Dispatcher.HasShutdownStarted)_=Dispatcher.InvokeAsync(()=>{if(!observationStopped&&!stoppingObservation)action();});}
     /// <summary>True once the window has been shown (before that, App waits and shows it when it is ready).</summary>
     internal bool HasBeenShown => new System.Windows.Interop.WindowInteropHelper(this).Handle != IntPtr.Zero;
 
-    /// <summary>GameVault was started again: show this window where the player left it, like choosing it in the tray.</summary>
+    /// <summary>Geemo was started again: show this window where the player left it, like choosing it in the tray.</summary>
     internal void ShowForAnotherStart()
     {
         RestoreWindow();
@@ -55,16 +55,16 @@ public partial class MainWindow
         try
         {
             var result=await lifetime.CloseAsync(settings.CloseToTray,tray?.Available==true);
-            if(result==WindowCloseResult.StayedOpen&&settings.CloseToTray&&tray?.Available!=true)OperationNotice.Text="The tray is unavailable, so GameVault stayed open. Use Quit GameVault to exit.";
+            if(result==WindowCloseResult.StayedOpen&&settings.CloseToTray&&tray?.Available!=true)OperationNotice.Text="The tray is unavailable, so Geemo stayed open. Use Quit Geemo to exit.";
         }
-        catch(Exception error)when(IsTrayError(error)){RestoreWindow();OperationNotice.Text="Could not finish closing GameVault. "+error.Message;}
+        catch(Exception error)when(IsTrayError(error)){RestoreWindow();OperationNotice.Text="Could not finish closing Geemo. "+error.Message;}
     }
     private void QuitClicked(object sender,RoutedEventArgs e)=>RequestQuit();
     private async void RequestQuit()
     {
         if(InlinePrompts.IsOpen(this))return;
         try{await lifetime.QuitAsync();}
-        catch(Exception error)when(IsTrayError(error)){RestoreWindow();OperationNotice.Text="GameVault could not finish quitting. "+error.Message;}
+        catch(Exception error)when(IsTrayError(error)){RestoreWindow();OperationNotice.Text="Geemo could not finish quitting. "+error.Message;}
     }
     private async Task<bool> PrepareToQuitAsync()
     {
@@ -76,7 +76,7 @@ public partial class MainWindow
             if(!await LeaveNotes(detach:false))return false;
             if(activeInlineEditor is InlineEditorSession editor&&!await editor.TryLeaveAsync())return false;
             var count=launches.GetActiveStates().Length;
-            if(count>0&&await InlinePrompts.ShowAsync(this,$"{count} game session(s) are still active or starting.\n\nQuitting finalizes recordings, then stops tracking and automatic backups. GameVault will save a checkpoint and leave the games open. Reopen it to recover supported running sessions.\n\nQuit GameVault?","Quit GameVault?",MessageBoxButton.YesNo,MessageBoxResult.No)!=MessageBoxResult.Yes)return false;
+            if(count>0&&await InlinePrompts.ShowAsync(this,$"{count} game session(s) are still active or starting.\n\nQuitting finalizes recordings, then stops tracking and automatic backups. Geemo will save a checkpoint and leave the games open. Reopen it to recover supported running sessions.\n\nQuit Geemo?","Quit Geemo?",MessageBoxButton.YesNo,MessageBoxResult.No)!=MessageBoxResult.Yes)return false;
             var warnings=await launches.CheckpointActiveAsync();
             if(warnings.Length>0&&await InlinePrompts.ShowAsync(this,"The latest checkpoint could not be fully saved:\n\n"+string.Join("\n",warnings)+"\n\nThe last successful checkpoint is retained. Quit anyway?","Checkpoint needs attention",MessageBoxButton.YesNo,MessageBoxResult.No)!=MessageBoxResult.Yes)return false;
             proceed=true;return true;
@@ -97,7 +97,7 @@ public partial class MainWindow
             }
         }
         catch(Exception error)when(IsTrayError(error))
-        {await InlinePrompts.ShowAsync(this,"Some work could not finish while quitting. Existing checkpoints and recovery copies were preserved.\n\n"+error.Message,"GameVault shutdown needs attention",MessageBoxButton.OK,MessageBoxResult.OK);}
+        {await InlinePrompts.ShowAsync(this,"Some work could not finish while quitting. Existing checkpoints and recovery copies were preserved.\n\n"+error.Message,"Geemo shutdown needs attention",MessageBoxButton.OK,MessageBoxResult.OK);}
         finally
         {
             backups.Changed-=BackupChanged;discovery.Changed-=SourceDiscoveryChanged;discovery.SelectionChanged-=SaveSelectionChanged;launches.StateChanged-=LaunchStateChanged;launches.SessionUpdated-=SessionUpdated;
@@ -122,7 +122,7 @@ public partial class MainWindow
             if(tray?.Available==true&&backupAlerts.TakeNotification(DateTimeOffset.UtcNow,settings.NotifyBackupFailures,active>0) is BackupAlert alert)tray.Notify(alert);
         }
         catch(Exception error)when(IsTrayError(error))
-        {DisposeTrayOnApplicationExit();RestoreWindow();OperationNotice.Text="The tray icon stopped responding. GameVault is still running in this window. "+error.Message;}
+        {DisposeTrayOnApplicationExit();RestoreWindow();OperationNotice.Text="The tray icon stopped responding. Geemo is still running in this window. "+error.Message;}
     }
     private void RecordBackupAlert(BackupResult result)
     {backupAlerts.Record(result,items.FirstOrDefault(i=>i.Game.Id==result.GameId)?.Name??"Game",DateTimeOffset.UtcNow);UpdateTray();SyncBackupNotices();}

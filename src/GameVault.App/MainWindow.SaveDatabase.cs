@@ -14,7 +14,7 @@ public partial class MainWindow
         var status = saveLocations.Status();
         SaveDatabaseStatusText.Text = status.Available
             ? $"{status.Games:N0} games known · downloaded {(status.DownloadedAt is { } at ? at.ToLocalTime().ToString("d MMM yyyy") : "earlier")}. Used offline."
-            : "Not downloaded. Without it GameVault only uses its built-in rules and your own save folders.";
+            : "Not downloaded. Without it Geemo only uses its built-in rules and your own save folders.";
         DownloadSaveDatabaseButton.Content = status.Available ? "Update the save-location database" : "Download the save-location database";
     }
 

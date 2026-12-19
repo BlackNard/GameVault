@@ -129,9 +129,9 @@ public partial class MainWindow
         if (string.Equals(UpdateNoticeCache.Read(paths.Root).DismissedTag, update.Tag, StringComparison.Ordinal)) { notices.Remove(id); return; }
         var ready = IsReady(update);
         var inPlace = ready || CanUpdateInPlace(update);
-        var title = ready ? $"GameVault {update.Version} is ready to install" : $"GameVault {update.Version} is available";
-        var detail = ready ? $"It installs when you close GameVault, so nothing that is running is interrupted. Your games, saves, backups and settings stay as they are. You have {AppVersionInfo.Current}."
-            : inPlace && AutoUpdateOn ? $"You have {AppVersionInfo.Current}. It downloads in the background and installs when you close GameVault."
+        var title = ready ? $"Geemo {update.Version} is ready to install" : $"Geemo {update.Version} is available";
+        var detail = ready ? $"It installs when you close Geemo, so nothing that is running is interrupted. Your games, saves, backups and settings stay as they are. You have {AppVersionInfo.Current}."
+            : inPlace && AutoUpdateOn ? $"You have {AppVersionInfo.Current}. It downloads in the background and installs when you close Geemo."
             : inPlace ? $"You have {AppVersionInfo.Current}. Update now keeps your games, saves, backups and settings."
             : $"You have {AppVersionInfo.Current}. This copy is not the installed one, so the release page has the download.";
         PostNotice(new Notice(id, NoticeKind.Update, title, detail, update.PublishedAt ?? DateTimeOffset.UtcNow, false, ready ? "Restart and update now" : inPlace ? "Update now" : "Open release page"),

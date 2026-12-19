@@ -28,13 +28,13 @@ public sealed class WelcomeView : UserControl
             ThemePalette.Apply(this, theme);
         }
         var root = new StackPanel { MaxWidth = 560, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(embedded ? 0 : 8) };
-        root.Children.Add(new TextBlock { Text = "Welcome to GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
+        root.Children.Add(new TextBlock { Text = "Welcome to Geemo", FontSize = 28, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
         root.Children.Add(GeemoScreen.Saying("Hi, I'm Geemo. Add your games. They stay on this PC, and I look after them."));
         root.Children.Add(Row("", "Add a game", "Browse to a game's .exe and give it a name and cover.", "Add a game", WelcomeAction.AddGame, primary: true));
         root.Children.Add(Row("", "Import from Steam, Epic or GOG", "Find games that are already installed through a store and add them in one go.", "Choose from my stores", WelcomeAction.ImportFromStores));
         root.Children.Add(Row("", "Choose a theme", "Preview colour themes, from calm navy to your favourite game's look.", "Browse themes", WelcomeAction.ChooseTheme));
         root.Children.Add(Row("", "Get save locations (optional)", "Download a list of where thousands of games keep their saves, about 18 MB. It is used offline afterwards.", "Download the list", WelcomeAction.DownloadSaveDatabase));
-        root.Children.Add(Row("", "Used GameVault before?", "Bring your games, playtime and save backups from an old GameVault folder. The old folder is not changed.", "Choose the old folder", WelcomeAction.ImportOldFolder));
+        root.Children.Add(Row("", "Used Geemo before?", "Bring your games, playtime and save backups from an old Geemo folder. The old folder is not changed.", "Choose the old folder", WelcomeAction.ImportOldFolder));
         var footer = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
         var close = new Button { Content = embedded ? "Skip for now" : "Close", MinWidth = 120 };
         AutomationProperties.SetName(close, embedded ? "Skip the welcome" : "Close the welcome");

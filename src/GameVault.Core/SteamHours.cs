@@ -37,7 +37,7 @@ public static class SteamHours
     }
 
     /// <summary>
-    /// GameVault and Steam hours, and their sum as the total (the owner's choice, issue #62). Time that Steam also recorded is therefore in both figures.
+    /// Geemo and Steam hours, and their sum as the total (the owner's choice, issue #62). Time that Steam also recorded is therefore in both figures.
     /// </summary>
     public static PlaytimeTotals Totals(SteamLink link, GameStatistics statistics)
     {

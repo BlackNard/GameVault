@@ -44,7 +44,7 @@ public sealed class CaptureRecorderChoiceTests
         Assert.Empty(chosen); // showing the saved choice is not a change
         var combo = Find<ComboBox>(controls, _ => true);
         Assert.Equal(2, combo.SelectedIndex);
-        Assert.Equal(["Automatic (NVIDIA App if installed)", "GameVault recorder", "NVIDIA App"], combo.Items.Cast<string>().ToArray());
+        Assert.Equal(["Automatic (NVIDIA App if installed)", "Geemo recorder", "NVIDIA App"], combo.Items.Cast<string>().ToArray());
         combo.SelectedIndex = 1;
         Assert.Equal([CaptureSource.GameVault], chosen);
         combo.SelectedIndex = 2;

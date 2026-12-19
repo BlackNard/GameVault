@@ -104,7 +104,7 @@ public sealed class PlayInsightTests
     [Fact]
     public async Task ACompletionDateIsRecordedWhenAGameBecomesCompletedAndForgottenIfThatIsUndone()
     {
-        var root = Path.Combine(Path.GetTempPath(), "GameVault completion", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.GetTempPath(), "Geemo completion", Guid.NewGuid().ToString("N"));
         try
         {
             Directory.CreateDirectory(Path.Combine(root, "game"));

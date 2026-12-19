@@ -4,7 +4,9 @@ Guidance for Claude Code when working in this repository.
 
 ## Project
 
-GameVault is a Windows desktop game launcher (C#/WPF, .NET 10, win-x64 self-contained) for manually added games: it tracks playtime, auto-discovers save locations, keeps dated local backups and session notes, and handles screenshots/recordings. No cloud sync. The repository is public (source-available, all rights reserved: see `LICENSE`); the owner approves/merges PRs and owns release publication. A private archive of the earlier history exists; only this repository is used for work.
+Geemo (GameVault until 0.1.x) is a Windows desktop game launcher (C#/WPF, .NET 10, win-x64 self-contained) for manually added games: it tracks playtime, auto-discovers save locations, keeps dated local backups and session notes, and handles screenshots/recordings. No cloud sync. The repository is public (source-available, all rights reserved: see `LICENSE`); the owner approves/merges PRs and owns release publication. A private archive of the earlier history exists; only this repository is used for work.
+
+**The name:** players see Geemo. Code, project and repository names stay GameVault, and so do the things existing installs rely on: the installer AppId, the setup file name `GameVault-Setup-<version>-win-x64.exe`, lock, mutex and file-marker names, stored values such as `CaptureSource.GameVault`, and the Obsidian `gamevault-*` properties. Do not rename any of these.
 
 ## Commands
 
@@ -58,7 +60,7 @@ PDFsharp stays at 6.2.3: it is the last release checked to be MIT-licensed, and 
 The data root is always `AppContext.BaseDirectory` (never the working directory or a game folder). New data goes in its own small document or marker file where possible: adding a field to an existing document makes older versions treat it as unreadable.
 
 ```
-GameVault.exe
+Geemo.exe
 Data/settings.json  Data/backup-destinations.json  Data/capture-preferences.json  Data/library-views.json  Data/library-tags.json  Data/metadata-settings.json
 Obsidian Vault/ (only when the player creates one)
 Cache/ (downloaded save-location manifest)  Logs/gamevault.log  Logs/running.marker (exists while the app runs; a leftover means the last run ended unexpectedly)
@@ -97,7 +99,7 @@ Headless tests must never show a window or start a browser. To look at a changed
 - `licenses/windows-sdk/LICENSE.rtf` must stay byte-for-byte as shipped (`.gitattributes`).
 - Releases: only the owner publishes, normally with the **Publish release** workflow (`publish.yml`, `scripts/publish-release.ps1`, issue #107): one start runs the checks, draft, smoke test and publish, and leaves nothing behind on failure. A Claude never starts it, with or without dry run, unless its person asks in that moment. Keep it hand-started and owner-only (`ReleasePublishingTests`). Before it: merge the new `GameVaultVersion` and that version's entry in `Core/ReleaseNotes.cs` (also the text of the GitHub page). The manual path (draft with `scripts/create-draft-release.ps1`, smoke by dispatching `build.yml` with `draft_release_id`) is in `docs/release-process.md`; the published app folder is trimmed (English-only framework resources, no `.pdb`): keep it that way.
 - UI direction from the owner: show only what is needed by default and reveal the rest on demand; keep on-screen text short. Explanations go in hover help (`local:SettingHelp.Text`, or the `help` argument of a `FormView` field), not on the page; warnings and anything about what is sent, replaced or removed stay written (issue #102, `HoverHelpTests`). Every new button, switch, choice or field gets hover help unless its words are already clear (`HoverCoverageTests` holds that list); controls built in code are not checked by it.
-- Releases are named `GameVault <version>` and tagged `v<version>`, with no "Preview" or "Update" (owner's choice); do not change the version or tag scheme without asking.
+- Releases are named `Geemo <version>` and tagged `v<version>`, with no "Preview" or "Update" (owner's choice); do not change the version or tag scheme without asking.
 - Keep the same-window UI direction. Themes are plain data in `GameVault.Core/ThemeCatalog.cs` (add a theme by adding one entry; `ThemeTests` checks colour format and text contrast for every entry; the full-window picker with live previews is `ThemePickerView`); resolve routine implementation choices yourself and ask only when a decision is load-bearing.
 - For a reported bug: record exact build/steps/expected/actual, find the failing boundary, add a meaningful regression, fix narrowly, run focused tests, then one full `verify.ps1` for the proposed revision.
 - Start from `README.md`, `docs/development.md`, `docs/persistence.md`, `docs/store-game-launching.md`, `docs/portrait-cover-search.md`, `docs/nvidia-app-capture.md`; read other `docs/*` only as needed (some describe superseded milestones).

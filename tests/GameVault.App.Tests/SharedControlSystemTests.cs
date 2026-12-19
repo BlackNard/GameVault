@@ -17,7 +17,7 @@ public sealed class SharedControlSystemTests
         {
             try
             {
-                var resources = (ResourceDictionary)Application.LoadComponent(new Uri("/GameVault;component/Styles.xaml", UriKind.Relative));
+                var resources = (ResourceDictionary)Application.LoadComponent(new Uri("/Geemo;component/Styles.xaml", UriKind.Relative));
                 Control[] controls = [new Button(), new TextBox(), new ComboBox(), new ComboBoxItem(), new CheckBox(), new RadioButton(), new Expander(), new ScrollBar(), new TabControl(), new TabItem(), new ListBox(), new ListBoxItem(), new ContextMenu(), new MenuItem()];
                 foreach (var control in controls)
                 {

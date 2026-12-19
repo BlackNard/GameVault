@@ -9,7 +9,7 @@ internal sealed class CaptureOverlay:Window
     public CaptureControls Controls{get;}=new();
     public CaptureOverlay(string theme)
     {
-        Title="GameVault capture";Width=310;SizeToContent=SizeToContent.Height;ResizeMode=ResizeMode.NoResize;
+        Title="Geemo capture";Width=310;SizeToContent=SizeToContent.Height;ResizeMode=ResizeMode.NoResize;
         WindowStyle=WindowStyle.None;ShowInTaskbar=false;ShowActivated=false;Topmost=true;
         Left=Math.Max(SystemParameters.WorkArea.Left,SystemParameters.WorkArea.Right-Width-24);Top=SystemParameters.WorkArea.Top+24;
         var border=new Border{Padding=new(16),Child=Controls,BorderThickness=new(1)};border.SetResourceReference(Border.BorderBrushProperty,"AppLine");border.SetResourceReference(Border.BackgroundProperty,"AppSurface");Content=border;

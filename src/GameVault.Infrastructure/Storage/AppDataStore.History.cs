@@ -2,7 +2,7 @@ using GameVault.Core;
 namespace GameVault.Infrastructure.Storage;
 public sealed partial class AppDataStore
 {
-    private const string CorrectionPrefix = "GameVault session correction ";
+    private const string CorrectionPrefix = "Geemo session correction ";
     public Task<HistoryData> LoadHistoryAsync(Guid id, bool includeJournals = true) => Run(() =>
     {
         var game=LoadProfile(id); var warnings=new List<string>(); StoredSession[] journals=[]; TimeCorrection[] corrections=[];

@@ -10,7 +10,7 @@ namespace GameVault.Infrastructure.Updates;
 public readonly record struct DownloadProgress(long Received, long Total);
 
 /// <summary>
-/// Downloads a release's installer so GameVault can update itself in place, and refuses anything it cannot check. Only the file named in the release is fetched,
+/// Downloads a release's installer so Geemo can update itself in place, and refuses anything it cannot check. Only the file named in the release is fetched,
 /// only from this repository's release download address; GitHub redirects such downloads to its own asset hosts, so a redirect is followed (at most three hops)
 /// only to those fixed hosts over HTTPS. The file must be exactly the size GitHub lists and its SHA-256 must match the digest GitHub computed for it and, when the release
 /// publishes one, the <c>.sha256</c> file next to it (if both exist they must agree). A file that fails any check is deleted and never reaches the installer.
@@ -21,7 +21,7 @@ public sealed class UpdateDownloader : IDisposable
     public static readonly string[] AllowedRedirectHosts = ["release-assets.githubusercontent.com", "objects.githubusercontent.com", "github-releases.githubusercontent.com"];
     public const int MaxRedirects = 3;
     public const int MaxChecksumBytes = 4096;
-    private static readonly Regex InstallerFile = new(@"^GameVault-Setup-[0-9.]{5,30}-win-x64\.exe$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+    private static readonly Regex InstallerFile = new(@"^(?:GameVault|Geemo)-Setup-[0-9.]{5,30}-win-x64\.exe$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     private readonly HttpClient client;
     private readonly TimeSpan idleTimeout;
@@ -30,7 +30,7 @@ public sealed class UpdateDownloader : IDisposable
     public UpdateDownloader(HttpMessageHandler? handler = null, TimeSpan? idleTimeout = null, string repository = UpdateChecker.DefaultRepository)
     {
         client = new HttpClient(handler ?? new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, UseProxy = true }) { Timeout = Timeout.InfiniteTimeSpan };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("GameVault", "1"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Geemo", "1"));
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("(desktop game library)"));
         this.idleTimeout = idleTimeout ?? TimeSpan.FromSeconds(60);
         this.repository = repository;
@@ -39,7 +39,7 @@ public sealed class UpdateDownloader : IDisposable
     /// <summary>Downloads and verifies the installer into <paramref name="folder"/> and returns its full path. Throws <see cref="IOException"/> with a plain message otherwise.</summary>
     public async Task<string> DownloadAsync(UpdateInfo update, string folder, IProgress<DownloadProgress>? progress, CancellationToken cancellationToken)
     {
-        var installer = update.Installer ?? throw new IOException("This release has no installer GameVault can run.");
+        var installer = update.Installer ?? throw new IOException("This release has no installer Geemo can run.");
         if (!InstallerFile.IsMatch(installer.Name) || !UpdateChecker.IsDownloadLink(installer.Url, update.Tag, installer.Name, repository) ||
             installer.ChecksumUrl is { } sums && !UpdateChecker.IsDownloadLink(sums, update.Tag, installer.Name + ".sha256", repository) ||
             installer.Size is < UpdateChecker.MinInstallerBytes or > UpdateChecker.MaxInstallerBytes)
@@ -144,7 +144,7 @@ public sealed class UpdateDownloader : IDisposable
                 if (hop == MaxRedirects || target is null) throw new IOException("GitHub redirected the download too many times, so it was stopped.");
                 var next = target.IsAbsoluteUri ? target : new Uri(current, target);
                 if (next.Scheme != Uri.UriSchemeHttps || !next.IsDefaultPort || !string.IsNullOrEmpty(next.UserInfo) || !AllowedRedirectHosts.Contains(next.Host, StringComparer.OrdinalIgnoreCase))
-                    throw new IOException("The download was redirected to an address GameVault does not trust, so it was stopped.");
+                    throw new IOException("The download was redirected to an address Geemo does not trust, so it was stopped.");
                 current = next;
                 continue;
             }
@@ -181,16 +181,16 @@ public sealed class UpdateDownloader : IDisposable
     public void Dispose() => client.Dispose();
 }
 
-/// <summary>Starts a downloaded installer over the installed copy. Only a file in GameVault's own updates folder with the release installer's name is ever started.</summary>
+/// <summary>Starts a downloaded installer over the installed copy. Only a file in Geemo's own updates folder with the release installer's name is ever started.</summary>
 public static class UpdateLauncher
 {
     /// <summary>
     /// Silent setup (a progress window, no wizard, no administrator rights). /RELAUNCH=1 opens the new version when setup finishes (when the player asked to restart and
-    /// update); /WAITFORPID makes setup wait until GameVault's own process has ended so no file is still in use.
+    /// update); /WAITFORPID makes setup wait until Geemo's own process has ended so no file is still in use.
     /// </summary>
     public static string BuildArguments(bool relaunch, int waitForProcessId) =>
         "/SILENT /NORESTART" + (relaunch ? " /RELAUNCH=1" : "") + (waitForProcessId > 0 ? $" /WAITFORPID={waitForProcessId}" : "");
-    private static readonly Regex InstallerFile = new(@"^GameVault-Setup-[0-9.]{5,30}-win-x64\.exe$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
+    private static readonly Regex InstallerFile = new(@"^(?:GameVault|Geemo)-Setup-[0-9.]{5,30}-win-x64\.exe$", RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     public static bool IsStartable(string installerPath, string updatesFolder)
     {
@@ -203,7 +203,7 @@ public static class UpdateLauncher
         catch (Exception error) when (error is ArgumentException or NotSupportedException or PathTooLongException) { return false; }
     }
 
-    /// <summary>Starts the installer detached from this process (it keeps running after GameVault exits). Returns false when the file is not startable or Windows refuses.</summary>
+    /// <summary>Starts the installer detached from this process (it keeps running after Geemo exits). Returns false when the file is not startable or Windows refuses.</summary>
     public static bool Start(string installerPath, string updatesFolder, bool relaunch, int waitForProcessId)
     {
         if (!IsStartable(installerPath, updatesFolder)) return false;

@@ -12,14 +12,14 @@ $originalInstallerState=[IO.File]::ReadAllText($installerState)
 $current=ConvertFrom-Json $originalInstallerState
 $currentManifest=Get-Content -LiteralPath $current.manifest -Raw | ConvertFrom-Json
 $token=[guid]::NewGuid()
-$root=Join-Path ([IO.Path]::GetFullPath($env:RUNNER_TEMP)) ('GameVault installer lifecycle '+$token.ToString('N'))
+$root=Join-Path ([IO.Path]::GetFullPath($env:RUNNER_TEMP)) ('Geemo installer lifecycle '+$token.ToString('N'))
 $default=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs/GameVault'
 $custom=Join-Path $root 'Custom location with spaces/GameVault'
-$programShortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'GameVault.lnk'
-$desktopShortcut=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'GameVault.lnk'
+$programShortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'Geemo.lnk'
+$desktopShortcut=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'Geemo.lnk'
 $registration='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{11DE0F05-D06D-4594-A970-85DDE91DC106}_is1'
 foreach($existing in @($default,$programShortcut,$desktopShortcut,$registration)) {
-    if(Test-Path -LiteralPath $existing){throw "Refusing a runner with a pre-existing GameVault install or shortcut: $existing"}
+    if(Test-Path -LiteralPath $existing){throw "Refusing a runner with a pre-existing Geemo install or shortcut: $existing"}
 }
 New-Item -ItemType Directory $root | Out-Null
 $evidence=Join-Path $repository ('artifacts/installer-lifecycle-'+$token.ToString('N'))
@@ -142,7 +142,7 @@ try {
     Assert-Registration $custom '0.0.1'
     if(-not(Test-Path -LiteralPath $programShortcut) -or -not(Test-Path -LiteralPath $desktopShortcut)){throw 'Requested shortcuts were not created.'}
     $shell=New-Object -ComObject WScript.Shell
-    try {foreach($shortcut in @($programShortcut,$desktopShortcut)){$link=$shell.CreateShortcut($shortcut);try{if($link.TargetPath -ine (Join-Path $custom 'GameVault.exe') -or $link.WorkingDirectory -ine $custom){throw 'Shortcut target/working directory mismatch'}}finally{[Runtime.InteropServices.Marshal]::FinalReleaseComObject($link)|Out-Null}}}finally{[Runtime.InteropServices.Marshal]::FinalReleaseComObject($shell)|Out-Null}
+    try {foreach($shortcut in @($programShortcut,$desktopShortcut)){$link=$shell.CreateShortcut($shortcut);try{if($link.TargetPath -ine (Join-Path $custom 'Geemo.exe') -or $link.WorkingDirectory -ine $custom){throw 'Shortcut target/working directory mismatch'}}finally{[Runtime.InteropServices.Marshal]::FinalReleaseComObject($link)|Out-Null}}}finally{[Runtime.InteropServices.Marshal]::FinalReleaseComObject($shell)|Out-Null}
     Copy-Probe $probePublish $custom
     $seeded=Invoke-Probe $custom 'seed'
     $baseline=$seeded.fingerprint
@@ -174,17 +174,17 @@ try {
     Assert-Preserved $custom $baseline
     $null=Invoke-Probe $custom 'inspect'
     Record 'reinstall-reuses-retained-library' @{fingerprint=$baseline}
-    $invalid=Join-Path $root 'Data/Rejected GameVault'
+    $invalid=Join-Path $root 'Data/Rejected Geemo'
     New-Owned $invalid
     $invalidExit=Invoke-Setup $current.installer $invalid 'data-directory-target-refused' $false
-    if($invalidExit -ne 7 -or (Test-Path -LiteralPath (Join-Path $invalid 'GameVault.exe'))){throw 'Data directory target was not safely refused.'}
+    if($invalidExit -ne 7 -or (Test-Path -LiteralPath (Join-Path $invalid 'Geemo.exe'))){throw 'Data directory target was not safely refused.'}
     $actual=Join-Path $root 'Actual redirected target'
     New-Owned $actual
     [IO.File]::WriteAllText((Join-Path $actual 'untouched.bin'),'Synthetic redirection boundary')
     $redirect=Join-Path $root 'Redirected target'
     New-Item -ItemType Junction -Path $redirect -Target $actual | Out-Null
     $redirectExit=Invoke-Setup $current.installer $redirect 'redirected-target-refused' $false
-    if($redirectExit -ne 7 -or (Test-Path -LiteralPath (Join-Path $actual 'GameVault.exe')) -or
+    if($redirectExit -ne 7 -or (Test-Path -LiteralPath (Join-Path $actual 'Geemo.exe')) -or
         [IO.File]::ReadAllText((Join-Path $actual 'untouched.bin')) -ne 'Synthetic redirection boundary'){throw 'Redirected target was not safely refused.'}
     Assert-Preserved $custom $baseline
     Record 'invalid-and-redirected-targets-refused' @{invalidExit=$invalidExit;redirectExit=$redirectExit}

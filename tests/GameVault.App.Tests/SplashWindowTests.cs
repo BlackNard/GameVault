@@ -42,8 +42,8 @@ public sealed class SplashWindowTests
         Assert.Equal(WindowStartupLocation.CenterScreen, splash.WindowStartupLocation);
         Assert.InRange(splash.Width, 300, 600);
         Assert.InRange(splash.Height, 180, 400);
-        Assert.Equal("GameVault is starting", AutomationProperties.GetName(splash));
-        Assert.Contains(Find<TextBlock>(splash), t => t.Text == "GameVault");
+        Assert.Equal("Geemo is starting", AutomationProperties.GetName(splash));
+        Assert.Contains(Find<TextBlock>(splash), t => t.Text == "Geemo");
         Assert.StartsWith("Loading", AutomationProperties.GetName(Find<GeemoScreen>(splash).Single()));   // typed on Geemo's screen
         Assert.IsType<DrawingImage>(Find<Image>(splash).Single().Source);          // Geemo, drawn, so nothing is read from disk
         Assert.True(splash.Resources.Contains("AppBackground"));      // coloured by the saved theme
@@ -75,7 +75,7 @@ public sealed class SplashWindowTests
         Assert.Contains("SplashPreferences.Parse(ReadSettingsText(paths))", app);
         Assert.Contains("SplashTiming.RemainingDelay(", app);
         Assert.True(app.IndexOf("splash.CloseOnce()", StringComparison.Ordinal) < app.IndexOf("MainWindow.Show()", StringComparison.Ordinal));
-        Assert.True(app.IndexOf("splash?.CloseOnce()", StringComparison.Ordinal) < app.IndexOf("GameVault could not start", StringComparison.Ordinal), "Close it before the error dialog.");
+        Assert.True(app.IndexOf("splash?.CloseOnce()", StringComparison.Ordinal) < app.IndexOf("Geemo could not start", StringComparison.Ordinal), "Close it before the error dialog.");
         Assert.DoesNotContain("preferences.Show", app);                                  // the startup window is always shown
         Assert.DoesNotContain("StartupSplashChoice", Source("MainWindow.xaml"));          // and there is no switch for it
     }

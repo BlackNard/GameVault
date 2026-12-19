@@ -7,7 +7,7 @@ using GameVault.Infrastructure.Metadata;
 namespace GameVault.Infrastructure.Updates;
 
 /// <summary>
-/// Asks GitHub's public releases list whether a newer GameVault than the running one has been published. One anonymous GET to a fixed HTTPS address
+/// Asks GitHub's public releases list whether a newer Geemo than the running one has been published. One anonymous GET to a fixed HTTPS address
 /// through <see cref="PoliteHttp"/> (timeout, size cap, no redirects, no cookies); nothing about the player or the PC is sent. It only reports; it never
 /// downloads or installs anything. Release links are accepted only when they point at this repository's releases on github.com.
 /// </summary>
@@ -29,7 +29,7 @@ public sealed class UpdateChecker(PoliteHttp http, string repository = UpdateChe
         }
         catch (FileNotFoundException) { return new(UpdateStatus.Failed, current.ToString(), Message: "GitHub did not find the releases page"); }
         catch (IOException error) { return new(UpdateStatus.Failed, current.ToString(), Message: error.Message.TrimEnd('.')); }
-        catch (JsonException) { return new(UpdateStatus.Failed, current.ToString(), Message: "GitHub sent an answer GameVault could not read"); }
+        catch (JsonException) { return new(UpdateStatus.Failed, current.ToString(), Message: "GitHub sent an answer Geemo could not read"); }
     }
 
     /// <summary>The newest published (non-draft) release whose version is above <paramref name="current"/>, or null.</summary>
@@ -56,7 +56,7 @@ public sealed class UpdateChecker(PoliteHttp http, string repository = UpdateChe
 
     public const long MinInstallerBytes = 1_000_000;
     public const long MaxInstallerBytes = 400_000_000;
-    private static readonly System.Text.RegularExpressions.Regex InstallerName = new(@"^GameVault-Setup-(?<v>\d{1,6}\.\d{1,6}\.\d{1,6}(?:\.\d{1,6})?)-win-x64\.exe$", System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex InstallerName = new(@"^(?:GameVault|Geemo)-Setup-(?<v>\d{1,6}\.\d{1,6}\.\d{1,6}(?:\.\d{1,6})?)-win-x64\.exe$", System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.Compiled);
     private static readonly System.Text.RegularExpressions.Regex Sha256Digest = new("^sha256:(?<h>[0-9a-fA-F]{64})$", System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.Compiled);
 
     /// <summary>

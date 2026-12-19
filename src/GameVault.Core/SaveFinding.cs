@@ -1,6 +1,6 @@
 namespace GameVault.Core;
 
-/// <summary>How GameVault came to look at a folder (issue #111).</summary>
+/// <summary>How Geemo came to look at a folder (issue #111).</summary>
 public enum SaveCandidateSource { KnownRule, StoreNumber, Database, PublisherFolder, GameNamed, InstallFolder, NameSearch, Activity }
 
 /// <summary>High: selected and backed up. Medium: the player is asked. Low: only listed.</summary>
@@ -129,7 +129,7 @@ public static class GameNameTokens
 public static class SaveActivityFilter
 {
     private static readonly string[] Folders = ["Temp", "Microsoft", "CrashDumps", "D3DSCache", "NVIDIA", "NVIDIA Corporation", "AMD", "Google", "Mozilla", "BraveSoftware",
-        "Opera Software", "discord", "htmlcache", "GameVault", "INetCache", "ShaderCache", "DXCache", "GLCache", "GPUCache"];
+        "Opera Software", "discord", "htmlcache", "GameVault", "Geemo", "INetCache", "ShaderCache", "DXCache", "GLCache", "GPUCache"];
     private static readonly string[] Extensions = [".log", ".tmp", ".etl", ".dmp", ".lock", ".pdb", ".pf"];
 
     /// <summary>Judges only the part of the path below the watched folder. A path outside every watched folder is ignored.</summary>

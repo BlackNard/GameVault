@@ -50,8 +50,8 @@ public sealed class ReleasePublishingTests
     {
         var (code, output) = Pwsh("Get-ReleaseTitle '0.1.1' ''; Get-ReleaseTitle '0.1.1' ' Journal and lists '");
         Assert.True(code == 0, output);
-        Assert.Equal(["GameVault 0.1.1", "Journal and lists"], output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
-        Assert.NotEqual(0, Pwsh("Get-ReleaseTitle '0.1.1' 'GameVault Preview 8'").Code);
+        Assert.Equal(["Geemo 0.1.1", "Journal and lists"], output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        Assert.NotEqual(0, Pwsh("Get-ReleaseTitle '0.1.1' 'Geemo Preview 8'").Code);
     }
 
     [Theory]

@@ -5,7 +5,7 @@ using GameVault.Infrastructure.Storage;
 namespace GameVault.Infrastructure.Saves;
 
 /// <summary>
-/// While a game GameVault started is running, notes which files are written under the watched folders, and at its end keeps the folders that
+/// While a game Geemo started is running, notes which files are written under the watched folders, and at its end keeps the folders that
 /// look like save folders in <c>save-finds.json</c> (issue #111). No watcher exists while no game runs; no file is opened while playing.
 /// </summary>
 public sealed class SaveActivityWatcher : IAsyncDisposable

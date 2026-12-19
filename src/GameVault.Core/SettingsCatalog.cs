@@ -22,12 +22,12 @@ public static class SettingsCatalog
 
     public static readonly IReadOnlyList<SettingsCategory> Categories =
     [
-        new(Appearance, "Appearance", "How GameVault looks and starts.", "\uE790"),
-        new(General, "General", "What GameVault does while it runs in the background.", "\uE713"),
+        new(Appearance, "Appearance", "How Geemo looks and starts.", "\uE790"),
+        new(General, "General", "What Geemo does while it runs in the background.", "\uE713"),
         new(Library, "Library and game info", "Where information about your games comes from, and your saved views.", "\uE8F1", true),
         new(Backups, "Backups and data", "Where save backups go, and backing up, restoring or importing your library.", "\uE74E"),
         new(Capture, "Capture", "Screenshots, recordings and their shortcuts.", "\uE722"),
-        new(Updates, "Updates", "New versions of GameVault.", "\uE895", true),
+        new(Updates, "Updates", "New versions of Geemo.", "\uE895", true),
         new(Advanced, "Advanced", "Help with problems, and where your profiles are stored.", "\uE90F")
     ];
 
@@ -55,9 +55,9 @@ public static class SettingsCatalog
         new(Backups, "Default backup folder", "DefaultBackupLocation", "save backups storage destination drive cloud location future backups original folders"),
         new(Backups, "Obsidian vault", "ObsidianStatusText", "obsidian notes markdown export session review folder create link unlink"),
         new(Backups, "Export to CSV", "ExportCsvButton", "spreadsheet excel csv export games sessions playtime playthroughs journal lists"),
-        new(Backups, "Back up GameVault data", "BackUpDataButton", "export zip library profiles move upgrade new pc sessions notes settings include recorded media"),
+        new(Backups, "Back up Geemo data", "BackUpDataButton", "export zip library profiles move upgrade new pc sessions notes settings include recorded media"),
         new(Backups, "Restore from a backup", "RestoreDataButton", "import zip recover library replaces replaced replace the whole library keeps a copy"),
-        new(Backups, "Import from an old GameVault folder", "ImportOldFolderButton", "profiles old copy uninstall remains games left behind only new games"),
+        new(Backups, "Import from an old Geemo folder", "ImportOldFolderButton", "profiles old copy uninstall remains games left behind only new games"),
         new(Capture, "Recorder, video and audio", "CaptureSettings", "screenshot recording video resolution frame rate fps audio nvidia size silent microphone game sound never stutters gpu nvidia app"),
         new(Capture, "Capture shortcuts", "CaptureSettings", "hotkeys keys keyboard screenshot record overlay xbox game bar amd steam conflict same keys floating controls windowed fullscreen monitor"),
         new(Capture, "Capture troubleshooting", "CaptureSettings", "install runtime visual c++ microsoft administrator media feature pack missing components"),

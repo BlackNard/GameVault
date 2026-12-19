@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 
 public sealed class StarRatingTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault rating", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo rating", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private readonly LibraryService library;

@@ -9,7 +9,7 @@ namespace GameVault.Tests;
 /// <summary>Stop (issue #113): ask the game to close, force it only when told to, and never touch store clients. Fake processes only.</summary>
 public sealed class StopGameTests : IAsyncLifetime
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault stop tests", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo stop tests", Guid.NewGuid().ToString("N"));
     private AppDataStore store = null!; private GameProfile profile = null!; private LaunchService service = null!;
     private readonly Fake processes = new();
     private static readonly TimeSpan Patient = TimeSpan.FromSeconds(60), Brief = TimeSpan.FromMilliseconds(200);

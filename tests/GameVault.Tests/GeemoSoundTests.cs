@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class GeemoSoundTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault sounds", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo sounds", Guid.NewGuid().ToString("N"));
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } }
     private static readonly SoundSettings On = new();
 

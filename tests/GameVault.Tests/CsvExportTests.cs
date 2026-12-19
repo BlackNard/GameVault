@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>CSV export (ticket #98), on a synthetic library.</summary>
 public sealed class CsvExportTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault csv", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo csv", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private readonly LibraryService library;

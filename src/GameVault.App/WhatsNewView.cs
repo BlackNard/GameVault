@@ -40,7 +40,7 @@ public sealed class WhatsNewView : UserControl
         }
         root.Children.Add(new ScrollViewer { Content = list, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled });
         Content = root;
-        AutomationProperties.SetName(this, "What's new in GameVault");
+        AutomationProperties.SetName(this, "What's new in Geemo");
         closeButton.Click += (_, _) => Completed?.Invoke(this, false);
         KeyDown += (_, e) => { if (e.Key == Key.Escape) { e.Handled = true; Completed?.Invoke(this, false); } };
         Loaded += (_, _) => closeButton.Focus();

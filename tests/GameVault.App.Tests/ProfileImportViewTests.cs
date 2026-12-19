@@ -45,7 +45,7 @@ public sealed class ProfileImportViewTests
         while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "GameVault.slnx"))) dir = dir.Parent;
         string Source(string name) => File.ReadAllText(Path.Combine(dir!.FullName, "src", "GameVault.App", name));
         Assert.Contains("x:Name=\"ImportOldFolderButton\"", Source("MainWindow.xaml"));
-        Assert.Contains("Old GameVault folder left behind?", Source("MainWindow.xaml"));
+        Assert.Contains("Old Geemo folder left behind?", Source("MainWindow.xaml"));
         Assert.Contains("case WelcomeAction.ImportOldFolder: ImportOldFolderClicked", Source("MainWindow.Welcome.cs"));
         Assert.Contains("ProfileImportView editor=>editor.CanLeaveAsync", Source("MainWindow.Navigation.cs"));
         var window = Source("MainWindow.ProfileImport.cs");

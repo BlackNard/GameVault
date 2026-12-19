@@ -7,7 +7,7 @@ namespace GameVault.Tests;
 /// <summary>List entries that are not in the library (ticket #97): their cover and details are looked up by title and kept beside the lists.</summary>
 public sealed class ListGameTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault list games", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo list games", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private static readonly byte[] Png = [137, 80, 78, 71, 13, 10, 26, 10, .. new byte[40]];

@@ -1,4 +1,4 @@
-# GameVault interface design — issue #3
+# Geemo interface design — issue #3
 
 Status: revised design approved by the owner on 2026-11-11 and merged through PR #20. The owner retains manual UI testing. The design/prototype do not themselves implement production game operations.
 

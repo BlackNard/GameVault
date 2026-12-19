@@ -1,6 +1,6 @@
 # Installer and releases
 
-GameVault uses **Inno Setup 7.1.1 (x64 compiler)** to package the self-contained .NET 10 Windows x64 application. The setup wizard is implemented for issue #15; installation lifecycle acceptance remains in #16 and the owner's final manual pass. No public release is approved by a successful compile.
+Geemo uses **Inno Setup 7.1.1 (x64 compiler)** to package the self-contained .NET 10 Windows x64 application. The setup wizard is implemented for issue #15; installation lifecycle acceptance remains in #16 and the owner's final manual pass. No public release is approved by a successful compile.
 
 ## Wizard behavior
 
@@ -10,10 +10,10 @@ GameVault uses **Inno Setup 7.1.1 (x64 compiler)** to package the self-contained
 - Start menu shortcut selected by default; desktop shortcut optional. Launch after installation is optional, unchecked by default, and skipped in silent mode.
 - Stable AppId registers per-user version/uninstaller information and allows reinstall/upgrade into the previous folder.
 - `Data` and `Profiles` remain beside the executable, including stable profile IDs, statistics, sessions, notes, covers, recovery state and backups. Neither directory is packaged or registered for uninstall deletion. There is no recursive cleanup of the installation folder. Other files not installed by setup are also left alone. Reinstall into the same folder to reuse retained data.
-- Upgrade/uninstall do not close GameVault automatically. Quit from the tray menu first; closing the window may leave it running. The wizard acquires the same exclusive `.gamevault.lock` used by ApplicationWorkspace. It holds this lease through file replacement/removal and releases it before optional post-install launch. A busy/unwritable folder blocks changes with a retry message. The lock file remains in place to prevent two independent leases.
+- Upgrade/uninstall do not close Geemo automatically. Quit from the tray menu first; closing the window may leave it running. The wizard acquires the same exclusive `.gamevault.lock` used by ApplicationWorkspace. It holds this lease through file replacement/removal and releases it before optional post-install launch. A busy/unwritable folder blocks changes with a retry message. The lock file remains in place to prevent two independent leases.
 - Windows or file permission errors are reported by setup; no reboot-based replacement is requested. No personal-data removal option exists.
 
-The installer does not move an existing portable library into a different installation directory. Keep a complete separate backup before moving libraries; uninstall/reinstall alone is not a library migration tool. A custom install directory must be writable for the same Windows user who will run GameVault.
+The installer does not move an existing portable library into a different installation directory. Keep a complete separate backup before moving libraries; uninstall/reinstall alone is not a library migration tool. A custom install directory must be writable for the same Windows user who will run Geemo.
 
 ## Repeatable development build
 

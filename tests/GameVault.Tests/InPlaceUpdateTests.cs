@@ -12,7 +12,7 @@ public sealed class InPlaceUpdateTests : IDisposable
     private const string Repo = "BlackNard/GameVault";
     private const string Tag = "v0.1.0-preview.3";
     private const string Name = "GameVault-Setup-0.1.0-win-x64.exe";
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault in-place update", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo in-place update", Guid.NewGuid().ToString("N"));
 
     public InPlaceUpdateTests() => Directory.CreateDirectory(root);
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
@@ -417,7 +417,7 @@ public sealed class InPlaceUpdateTests : IDisposable
         Assert.Contains("{param:RELAUNCH|0}", iss);                                                     // off unless /RELAUNCH=1 is passed
         Assert.Contains("Check: RelaunchRequested", iss);
         Assert.Contains("function RelaunchRequested: Boolean;", iss);
-        Assert.Contains("{param:WAITFORPID|0}", iss);                                                   // setup waits for GameVault's own process to end
+        Assert.Contains("{param:WAITFORPID|0}", iss);                                                   // setup waits for Geemo's own process to end
         Assert.Contains("function InitializeSetup: Boolean;", iss);
         Assert.DoesNotContain("UninstallDelete", iss.Replace("; Deliberately no wildcard cleanup / UninstallDelete.", ""));   // data and profiles are still never touched by setup
         Assert.Contains("PrivilegesRequired=lowest", iss);                                              // an update never asks for administrator rights

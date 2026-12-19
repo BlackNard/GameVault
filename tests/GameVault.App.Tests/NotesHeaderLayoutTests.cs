@@ -107,7 +107,7 @@ public sealed class NotesHeaderLayoutTests
         var element = (FrameworkElement)XamlReader.Parse(fragment.ToString());
         System.Windows.Documents.TextElement.SetFontSize(element, 14);
         ThemePalette.Apply(element, theme);
-        element.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new Uri("/GameVault;component/Styles.xaml", UriKind.Relative)));
+        element.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new Uri("/Geemo;component/Styles.xaml", UriKind.Relative)));
         return element;
     }
 

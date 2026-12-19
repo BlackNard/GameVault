@@ -88,7 +88,7 @@ public sealed class GameTitlesTests
     [Fact]
     public async Task RenamingAListGameKeepsItsPlaceAndForgetsWhatWasFetched()
     {
-        var root = Path.Combine(Path.GetTempPath(), "GameVault rename", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.GetTempPath(), "Geemo rename", Guid.NewGuid().ToString("N"));
         try
         {
             var paths = ApplicationPaths.FromRoot(Path.Combine(root, "app"));

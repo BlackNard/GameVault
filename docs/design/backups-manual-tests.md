@@ -6,7 +6,7 @@ The UI shows current work/failure and the last verified success separately. Unch
 
 Incomplete .pending-* folders are preserved and never treated as successful backups. Failed copies, hashes, reads, disk/permission problems and source changes produce retryable diagnostics; prior completed folders remain intact. A failed status-sidecar write cannot undo a completed manifest. Corrupt/future manifests or status files are protected, with no silent reset.
 
-Limits: 32 nonoverlapping sources, 4096 total files, 8192 entries, directory depth 6 and 4 GiB total payload. Narrow the source if these are exceeded. Capture holds read-only source handles that deny writes/deletes, verifies copied hashes, and checks inventory/source hashes before publication. This observes a stable tree; it is not a filesystem-wide transaction. Games launched externally must be closed; GameVault refuses detected active games and concurrent launch/backup operations. Backup logic does not change playtime.
+Limits: 32 nonoverlapping sources, 4096 total files, 8192 entries, directory depth 6 and 4 GiB total payload. Narrow the source if these are exceeded. Capture holds read-only source handles that deny writes/deletes, verifies copied hashes, and checks inventory/source hashes before publication. This observes a stable tree; it is not a filesystem-wide transaction. Games launched externally must be closed; Geemo refuses detected active games and concurrent launch/backup operations. Backup logic does not change playtime.
 
 No retention deletion, restore UI or history browser in this issue. Existing retention fields do not cause cleanup yet. Complete manifests are the basis for later restore/retention tickets. Keep personal profiles and snapshots out of downloadable ZIPs/Git.
 

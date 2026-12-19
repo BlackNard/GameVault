@@ -98,7 +98,7 @@ public sealed class UpdateSafetyTests : IDisposable
             await Task.Delay(1100);                                // archive names carry the second
         }
         var folder = UpdateSafety.SafetyFolder(updates);
-        Assert.Equal(2, Directory.GetFiles(folder, "GameVault-data-*.zip").Length);
+        Assert.Equal(2, Directory.GetFiles(folder, "Geemo-data-*.zip").Length);
         Assert.Equal(2, Directory.GetFiles(folder, "fingerprint-*.txt").Length);
         Assert.True(File.Exists(last));
     }
@@ -127,9 +127,9 @@ public sealed class UpdateSafetyTests : IDisposable
     public void PendingRecordKeepsSafetyFieldsAndRejectsPathsInThem()
     {
         var store = new PendingUpdateStore(updates);
-        var pending = new PendingUpdate("v1", "0.1.0-preview.3", "GameVault-Setup-0.1.0-win-x64.exe", new string('b', 64), 5, DateTimeOffset.UtcNow, SafetyArchive: "GameVault-data-1.zip", FingerprintFile: "fingerprint-1.txt");
+        var pending = new PendingUpdate("v1", "0.1.0-preview.3", "GameVault-Setup-0.1.0-win-x64.exe", new string('b', 64), 5, DateTimeOffset.UtcNow, SafetyArchive: "Geemo-data-1.zip", FingerprintFile: "fingerprint-1.txt");
         store.Write(pending);
-        Assert.Equal("GameVault-data-1.zip", store.Read()!.SafetyArchive);
+        Assert.Equal("Geemo-data-1.zip", store.Read()!.SafetyArchive);
         store.Write(pending with { SafetyArchive = @"..\..\evil.zip" });
         Assert.Null(store.Read()!.SafetyArchive);
     }

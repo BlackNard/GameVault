@@ -121,7 +121,7 @@ public sealed class PlayStatisticsTests
     [Fact]
     public async Task TheServiceCountsRemovedGamesToo()
     {
-        var root = Path.Combine(Path.GetTempPath(), "GameVault statistics", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.GetTempPath(), "Geemo statistics", Guid.NewGuid().ToString("N"));
         try
         {
             Directory.CreateDirectory(Path.Combine(root, "game"));

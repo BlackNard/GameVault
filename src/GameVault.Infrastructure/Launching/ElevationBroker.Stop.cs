@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace GameVault.Infrastructure.Launching;
 
-// Stop for a game that runs as administrator: a one-shot elevated copy of GameVault closes or ends exactly the processes named.
+// Stop for a game that runs as administrator: a one-shot elevated copy of Geemo closes or ends exactly the processes named.
 public static partial class ElevationBroker
 {
     private const string StopHelper = "--stop-helper";
@@ -15,7 +15,7 @@ public static partial class ElevationBroker
 
     internal static async Task StopElevatedAsync(bool force, ProcessIdentity[] processes, CancellationToken token)
     {
-        var app = Environment.ProcessPath ?? throw new IOException("GameVault's executable could not be located.");
+        var app = Environment.ProcessPath ?? throw new IOException("Geemo's executable could not be located.");
         var start = new ProcessStartInfo(app) { UseShellExecute = true, Verb = "runas", WorkingDirectory = AppContext.BaseDirectory };
         foreach (var argument in StopArguments(force, processes)) start.ArgumentList.Add(argument);
         // Declining Windows' prompt throws Win32Exception 1223 here.
@@ -27,7 +27,7 @@ public static partial class ElevationBroker
         if (helper.ExitCode != 0) throw new IOException("The administrator helper could not stop the game.");
     }
 
-    /// <summary>The helper's whole work; it opens no GameVault data. Returns 0 on success.</summary>
+    /// <summary>The helper's whole work; it opens no Geemo data. Returns 0 on success.</summary>
     public static int RunStopHelper(string[] args)
     {
         if (args.Length < 3 || args.Length > MaxStopTargets + 2 || args[0] != StopHelper || args[1] is not ("close" or "end")) return 1;

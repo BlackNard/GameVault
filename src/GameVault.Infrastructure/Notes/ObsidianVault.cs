@@ -10,12 +10,12 @@ namespace GameVault.Infrastructure.Notes;
 public enum ObsidianVaultState { NotLinked, Ready, Missing }
 public sealed record ObsidianVaultStatus(ObsidianVaultState State, string? Path, string? Message = null);
 public enum ObsidianConflictChoice { Cancel, KeepTheirs, Replace }
-/// <summary>A note that was changed outside GameVault since the last export.</summary>
+/// <summary>A note that was changed outside Geemo since the last export.</summary>
 public sealed record ObsidianConflict(string GameName, string Title, string File);
 public sealed record ObsidianExportResult(int Created, int Updated, int Unchanged, int Kept, bool Cancelled, string[] Failures);
 
 /// <summary>
-/// Writes session notes and reviews as plain Markdown into an Obsidian vault (ticket #80). Obsidian itself is not needed. GameVault only adds folders and
+/// Writes session notes and reviews as plain Markdown into an Obsidian vault (ticket #80). Obsidian itself is not needed. Geemo only adds folders and
 /// notes it can recognise again (a marker per vault and game folder, ids in each note), never deletes anything, and never overwrites a note edited elsewhere
 /// without being told to.
 /// </summary>
@@ -85,7 +85,7 @@ public sealed class ObsidianVault(ApplicationPaths paths, AppDataStore store)
         var path = System.IO.Path.TrimEndingDirectorySeparator(System.IO.Path.GetFullPath(folder));
         if (System.IO.Path.GetPathRoot(path) is { } drive && path.Length <= drive.Length) throw new IOException("Choose a folder, not a whole drive.");
         if (Same(path, paths.Root) || Within(path, paths.Data) || Within(path, paths.Profiles) || Within(paths.Root, path))
-            throw new IOException("Choose a folder of its own, outside GameVault's Data and Profiles folders.");
+            throw new IOException("Choose a folder of its own, outside Geemo's Data and Profiles folders.");
         CheckLinks(path);
         return path;
     }
@@ -111,7 +111,7 @@ public sealed class ObsidianVault(ApplicationPaths paths, AppDataStore store)
                 () => group.OrderBy(i => i.Entry.Date).Select(i => new Page(i.Entry.Id.ToString(), group.Key == Guid.Empty ? "" : EntryFolder,
                     SafeName(i.Entry.Title ?? "", "Entry"), Render(i)))))], resolve);
 
-    /// <summary>Writes each note once. <paramref name="resolve"/> is asked before a note changed outside GameVault would be overwritten.</summary>
+    /// <summary>Writes each note once. <paramref name="resolve"/> is asked before a note changed outside Geemo would be overwritten.</summary>
     private async Task<ObsidianExportResult> ExportAsync(Batch[] batches, Func<ObsidianConflict, Task<ObsidianConflictChoice>> resolve)
     {
         var status = await StatusAsync().ConfigureAwait(false);
@@ -138,7 +138,7 @@ public sealed class ObsidianVault(ApplicationPaths paths, AppDataStore store)
                         var text = page.Text;
                         var hash = Hash(text);
                         var candidates = existing.GetValueOrDefault(key) ?? [];
-                        // A copy the player made carries the same ids: the one still as GameVault wrote it comes first.
+                        // A copy the player made carries the same ids: the one still as Geemo wrote it comes first.
                         var file = candidates.OrderByDescending(f => Hash(Read(f)) == written.GetValueOrDefault(key)).ThenBy(f => f, StringComparer.OrdinalIgnoreCase).FirstOrDefault();
                         if (file is null)
                         {
@@ -243,7 +243,7 @@ public sealed class ObsidianVault(ApplicationPaths paths, AppDataStore store)
         return result;
     }
 
-    /// <summary>The note exactly as GameVault writes it. The same saved note always gives the same text.</summary>
+    /// <summary>The note exactly as Geemo writes it. The same saved note always gives the same text.</summary>
     public static string Render(NoteExportEntry entry)
     {
         var note = entry.Note;
@@ -268,7 +268,7 @@ public sealed class ObsidianVault(ApplicationPaths paths, AppDataStore store)
         return text.ToString();
     }
 
-    /// <summary>A journal entry as GameVault writes it.</summary>
+    /// <summary>A journal entry as Geemo writes it.</summary>
     public static string Render(JournalItem item)
     {
         var entry = item.Entry;

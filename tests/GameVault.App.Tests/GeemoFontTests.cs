@@ -19,7 +19,7 @@ public sealed class GeemoFontTests
         if (failure is not null) throw new Xunit.Sdk.XunitException(failure.ToString());
     }
 
-    private static ResourceDictionary Styles() => (ResourceDictionary)Application.LoadComponent(new Uri("/GameVault;component/Styles.xaml", UriKind.Relative));
+    private static ResourceDictionary Styles() => (ResourceDictionary)Application.LoadComponent(new Uri("/Geemo;component/Styles.xaml", UriKind.Relative));
 
     [Theory]
     [InlineData("AppBodyFont", "Nunito", new[] { 400, 600, 700 })]

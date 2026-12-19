@@ -5,7 +5,7 @@ namespace GameVault.Tests;
 
 public sealed class RailPreferenceTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault rail", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo rail", Guid.NewGuid().ToString("N"));
     public void Dispose() { try { Directory.Delete(root, true); } catch (IOException) { } }
 
     [Fact]

@@ -25,7 +25,7 @@ public static class DiagnosticsPackage
         var files = new List<DiagnosticsFile>
         {
             new("environment.txt", redact(string.Join(Environment.NewLine,
-                $"GameVault version: {input.AppVersion}", $"Windows: {input.OsVersion}", $".NET runtime: {input.Runtime}", $"Graphics: {input.Gpu}",
+                $"Geemo version: {input.AppVersion}", $"Windows: {input.OsVersion}", $".NET runtime: {input.Runtime}", $"Graphics: {input.Gpu}",
                 $"NVIDIA App detected: {(input.NvidiaAppDetected ? "yes" : "no")}", $"Capture prerequisites present: {(input.CapturePrerequisitesPresent ? "yes" : "no")}",
                 $"Created: {DateTimeOffset.Now:u}"))),
             new("settings.json", redact(input.SettingsJson)),
@@ -42,7 +42,7 @@ public static class DiagnosticsPackage
         if (string.IsNullOrWhiteSpace(destinationFolder) || !Path.IsPathFullyQualified(destinationFolder) || !Directory.Exists(destinationFolder))
             throw new IOException("Choose an existing folder for the diagnostics package.");
         var files = Build(paths, input);
-        var target = Path.Combine(destinationFolder, $"GameVault-diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
+        var target = Path.Combine(destinationFolder, $"Geemo-diagnostics-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
         var temporary = target + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {

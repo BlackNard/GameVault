@@ -25,7 +25,7 @@ public sealed class SteamStoreProvider : IMatchSearchProvider, IDisposable
     {
         ownsClient = true;
         client = new HttpClient(handler ?? new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, UseProxy = true }) { Timeout = timeout ?? TimeSpan.FromSeconds(10) };
-        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("GameVault", "1"));
+        client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Geemo", "1"));
         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         this.minimumGap = minimumGap ?? TimeSpan.FromMilliseconds(800);
     }
@@ -159,7 +159,7 @@ public sealed class SteamStoreProvider : IMatchSearchProvider, IDisposable
                 if (apps.All(a => a.Id != text)) apps.Add(new(text, itemName.GetString() ?? ""));
             }
         }
-        catch (JsonException) { throw new IOException("Steam sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Steam sent an answer Geemo could not read."); }
         return apps;
     }
 
@@ -230,7 +230,7 @@ public sealed class SteamStoreProvider : IMatchSearchProvider, IDisposable
                 if (++added == 8) break;
             }
         }
-        catch (JsonException) { throw new IOException("Steam sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Steam sent an answer Geemo could not read."); }
     }
 
     private async Task<byte[]> GetBytesAsync(string url, CancellationToken cancellationToken)
@@ -243,7 +243,7 @@ public sealed class SteamStoreProvider : IMatchSearchProvider, IDisposable
             lastRequest = DateTime.UtcNow;
             using var message = new HttpRequestMessage(HttpMethod.Get, url);
             using var response = await client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
-            if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new IOException("Steam asked GameVault to slow down. Try again in a few minutes.");
+            if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new IOException("Steam asked Geemo to slow down. Try again in a few minutes.");
             if (!response.IsSuccessStatusCode) throw new IOException($"Steam answered with status {(int)response.StatusCode}.");
             if (response.Content.Headers.ContentLength > MaxResponseBytes) throw new IOException("Steam sent an unexpectedly large answer.");
             await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
@@ -286,7 +286,7 @@ public sealed class SteamStoreProvider : IMatchSearchProvider, IDisposable
                 AgeRating: details.AgeRating, CriticScore: details.CriticScore, CriticUrl: details.CriticUrl, Requirements: details.Requirements, Links: details.Links,
                 AchievementCount: details.Achievements, DlcCount: details.Dlc, Screenshots: details.Screenshots);
         }
-        catch (JsonException) { throw new IOException("Steam sent an answer GameVault could not read."); }
+        catch (JsonException) { throw new IOException("Steam sent an answer Geemo could not read."); }
     }
 
     private sealed record Extra(string[]? Features, string[]? Platforms, string[]? Languages, string? AgeRating, int? CriticScore, string? CriticUrl, string? Requirements, string[]? Links, int? Achievements, int? Dlc, string[]? Screenshots);

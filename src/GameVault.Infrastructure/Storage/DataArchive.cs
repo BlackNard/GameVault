@@ -16,7 +16,7 @@ public sealed record DataArchiveInfo(DataArchiveManifest Manifest, string[] Warn
 public sealed record DataRestoreResult(string ReplacedFolder, int FileCount);
 
 /// <summary>
-/// One-step backup of GameVault's own data (<c>Data</c> and <c>Profiles</c>) into a zip with a hashed manifest, and a restore that validates the zip
+/// One-step backup of Geemo's own data (<c>Data</c> and <c>Profiles</c>) into a zip with a hashed manifest, and a restore that validates the zip
 /// completely before it touches the library, keeps whatever it replaces, and never merges histories (ticket #89).
 /// </summary>
 public static class DataArchive
@@ -28,7 +28,7 @@ public static class DataArchive
     public static IReadOnlyList<string> Enumerate(ApplicationPaths paths, bool includeBulky)
     {
         var result = new List<string>();
-        // An Obsidian vault kept inside the GameVault folder holds the player's notes, so it belongs in the backup too.
+        // An Obsidian vault kept inside the Geemo folder holds the player's notes, so it belongs in the backup too.
         foreach (var top in new[] { paths.Data, paths.Profiles, VaultFolder(paths) })
         {
             if (!Directory.Exists(top) || (File.GetAttributes(top) & FileAttributes.ReparsePoint) != 0) continue;
@@ -72,9 +72,9 @@ public static class DataArchive
             throw new IOException("Choose an existing folder for the backup.");
         var destination = Path.GetFullPath(destinationFolder);
         foreach (var inside in new[] { paths.Data, paths.Profiles, VaultFolder(paths) })
-            if (IsInside(destination, inside)) throw new IOException("Save the backup outside GameVault's own Data, Profiles and Obsidian Vault folders.");
+            if (IsInside(destination, inside)) throw new IOException("Save the backup outside Geemo's own Data, Profiles and Obsidian Vault folders.");
 
-        var finalPath = Path.Combine(destination, $"GameVault-data-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
+        var finalPath = Path.Combine(destination, $"Geemo-data-{DateTime.Now:yyyyMMdd-HHmmss}.zip");
         var temporary = finalPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
         var files = new List<DataArchiveFile>();
         try
@@ -150,17 +150,17 @@ public static class DataArchive
         }
         catch (Exception error) when (error is InvalidDataException or JsonException or ArgumentException or NotSupportedException)
         {
-            throw new IOException("This is not a valid GameVault data backup.", error);
+            throw new IOException("This is not a valid Geemo data backup.", error);
         }
     }
 
     private static async Task<DataArchiveManifest> ReadManifestAsync(ZipArchive zip, CancellationToken cancel)
     {
-        var entry = zip.GetEntry(ManifestName) ?? throw new IOException("This is not a GameVault data backup: it has no manifest.");
+        var entry = zip.GetEntry(ManifestName) ?? throw new IOException("This is not a Geemo data backup: it has no manifest.");
         if (entry.Length > 64 * 1024 * 1024) throw new IOException("The backup manifest is too large.");
         using var stream = entry.Open();
         var manifest = await JsonSerializer.DeserializeAsync<DataArchiveManifest>(stream, Json, cancel) ?? throw new IOException("The backup manifest is empty.");
-        if (manifest.SchemaVersion != 1) throw new IOException($"This backup uses an unsupported format version ({manifest.SchemaVersion}). Use a compatible GameVault version.");
+        if (manifest.SchemaVersion != 1) throw new IOException($"This backup uses an unsupported format version ({manifest.SchemaVersion}). Use a compatible Geemo version.");
         if (manifest.Files is null) throw new IOException("The backup manifest is incomplete.");
         return manifest;
     }

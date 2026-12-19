@@ -1,13 +1,13 @@
 # Issue #16 installer lifecycle checks
 
-The automated gate combines local headless fixture tests, payload/lease checks, and actual silent Inno setup/uninstall execution on a disposable GitHub-hosted Windows runner. `scripts/verify-installer-lifecycle.ps1` refuses local and self-hosted execution before creating directories or starting an installer. It also refuses pre-existing GameVault default installations, registration and shortcuts.
+The automated gate combines local headless fixture tests, payload/lease checks, and actual silent Inno setup/uninstall execution on a disposable GitHub-hosted Windows runner. `scripts/verify-installer-lifecycle.ps1` refuses local and self-hosted execution before creating directories or starting an installer. It also refuses pre-existing Geemo default installations, registration and shortcuts.
 
 ## Scenarios
 
 - Fresh default per-user install and custom folder containing spaces; explicit payload hashes, shortcut targets/working directories and per-user version registration.
 - Synthetic prior version 0.0.1 built from the current source, upgraded to the current product version. This is packaging lifecycle coverage, not a historical release compatibility claim.
 - Two stable profiles, two completed sessions (7,200 total seconds), two session notes, covers, unknown retained files, and four backup payloads (two pinned, two unpinned).
-- Windowless fixture starts its apphost inside the installed folder. Only fixture entry files are copied; runtime and GameVault infrastructure are loaded from the actual installed payload and their locations are asserted. This shows bundled runtime use without launching a game or GameVault UI. It is not a substitute for a development-tools-free Windows image.
+- Windowless fixture starts its apphost inside the installed folder. Only fixture entry files are copied; runtime and Geemo infrastructure are loaded from the actual installed payload and their locations are asserted. This shows bundled runtime use without launching a game or Geemo UI. It is not a substitute for a development-tools-free Windows image.
 - Actual setup and uninstaller refuse an active application-directory lease while the windowless fixture continues running. Existing payload and complete library hashes remain intact.
 - A real installed assembly is locked during upgrade, forcing an installation failure; Data/Profiles fingerprints must remain unchanged. No disk-filling operation is performed or claimed.
 - Successful upgrade reads the library through installed storage code and preserves byte-identical relative file/directory names and SHA-256 hashes across complete Data/Profiles.
@@ -21,7 +21,7 @@ Local verification adds four synthetic fixture tests and five PowerShell guard/f
 ## Still pending before closing #16 / release
 
 - Clean supported Windows client machines without development tools, and the supported Windows 10/11 matrix (the hosted Windows runner records its own OS, not client coverage).
-- Interactive wizard cancellation before/during installation, optional launch, visual behavior, and real GameVault launch on that clean machine.
+- Interactive wizard cancellation before/during installation, optional launch, visual behavior, and real Geemo launch on that clean machine.
 - Final owner functionality/UI/game checks and performance acceptance remain governed by #14/#18 and the existing deferred-manual workflow.
 
 Issue #16 stays open for this final acceptance. Passing automated lifecycle checks does not approve a public release or signing.

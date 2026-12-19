@@ -5,7 +5,7 @@ namespace GameVault.Infrastructure.Library;
 
 public enum ImportStatus { Ready, AlreadyInLibrary, CannotImport }
 
-/// <summary>One profile folder found in an old GameVault folder.</summary>
+/// <summary>One profile folder found in an old Geemo folder.</summary>
 public sealed record ImportCandidate(Guid? Id, string Folder, string Name, ImportStatus Status, string? Reason,
     string? ExecutablePath, bool ExecutableExists, long PlayedSeconds, int Sessions, int Backups, long Bytes);
 
@@ -14,7 +14,7 @@ public sealed record ImportScan(string ProfilesFolder, ImportCandidate[] Candida
 public sealed record ImportResult(Guid[] Imported, string[] Failures);
 
 /// <summary>
-/// Brings game profiles from an old GameVault folder into this library (issue #53). It only ever adds: the old folder is never written to, an existing profile is
+/// Brings game profiles from an old Geemo folder into this library (issue #53). It only ever adds: the old folder is never written to, an existing profile is
 /// never overwritten or merged, and each game is copied to a temporary folder, checked, and only then moved into place. Settings are not imported.
 /// </summary>
 public sealed class ProfileImporter(ApplicationPaths paths, AppDataStore store)
@@ -22,7 +22,7 @@ public sealed class ProfileImporter(ApplicationPaths paths, AppDataStore store)
     private const string StagingPrefix = ".import-staging-";
     private const long SpareBytes = 50L * 1024 * 1024;
 
-    /// <summary>Reads the old folder (a GameVault folder or its Profiles folder) and says what can be imported. Writes nothing there.</summary>
+    /// <summary>Reads the old folder (a Geemo folder or its Profiles folder) and says what can be imported. Writes nothing there.</summary>
     public async Task<ImportScan> ScanAsync(string folder, CancellationToken cancel = default)
     {
         var source = Source(folder);
@@ -70,9 +70,9 @@ public sealed class ProfileImporter(ApplicationPaths paths, AppDataStore store)
         if (string.Equals(Path.GetFileName(chosen), "Profiles", StringComparison.OrdinalIgnoreCase) && Path.GetDirectoryName(chosen) is { } parent) chosen = parent;
         var source = ApplicationPaths.FromRoot(chosen);
         if (Overlaps(source.Profiles, paths.Profiles) || string.Equals(source.Root, paths.Root, StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("That is the library GameVault is using now. Choose the folder of the old copy.");
+            throw new ArgumentException("That is the library Geemo is using now. Choose the folder of the old copy.");
         if (!Directory.Exists(source.Profiles))
-            throw new ArgumentException("No game profiles were found there. Choose the old GameVault folder (the one with a Profiles folder inside).");
+            throw new ArgumentException("No game profiles were found there. Choose the old Geemo folder (the one with a Profiles folder inside).");
         if (IsLink(source.Root) || IsLink(source.Profiles)) throw new ArgumentException("Linked folders are not supported. Choose the real folder.");
         return source;
     }
@@ -97,11 +97,11 @@ public sealed class ProfileImporter(ApplicationPaths paths, AppDataStore store)
             if (IsLink(folder)) return Refuse("Linked folders are not supported.");
             var profile = documents.Read<GameProfile>(Path.Combine(folder, "profile.json"), p => StorageValidation.Profile(p, id));
             if (profile.State != DocumentState.Ready || profile.Value is not { } game)
-                return Refuse(profile.Message ?? "Its profile is missing, damaged or from a newer version of GameVault.");
+                return Refuse(profile.Message ?? "Its profile is missing, damaged or from a newer version of Geemo.");
             name = game.Name;
             var statistics = documents.Read<GameStatistics>(Path.Combine(folder, "statistics.json"), s => StorageValidation.Statistics(s, id));
             if (statistics.State != DocumentState.Ready || statistics.Value is not { } played)
-                return Refuse(statistics.Message ?? "Its playtime file is missing, damaged or from a newer version of GameVault.");
+                return Refuse(statistics.Message ?? "Its playtime file is missing, damaged or from a newer version of Geemo.");
             var (files, bytes) = Walk(folder, cancel);
             if (files is null) return Refuse("It contains linked files or folders, which are not supported.");
             var seconds = played.Adjustments.Aggregate(played.Sessions.Aggregate(0L, (total, s) => total + s.DurationSeconds), (total, a) => total + a.Seconds);

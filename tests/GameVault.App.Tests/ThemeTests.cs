@@ -208,7 +208,7 @@ public sealed class ThemeTests
     [Fact]
     public async Task The_chosen_theme_is_saved_and_restored_after_restart()
     {
-        var root = Path.Combine(Path.GetTempPath(), "GameVault theme", Guid.NewGuid().ToString("N"));
+        var root = Path.Combine(Path.GetTempPath(), "Geemo theme", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(root);
         try
         {

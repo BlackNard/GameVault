@@ -9,7 +9,7 @@ try
 {
     foreach(var name in new[]{"Microsoft.Windows.SDK.NET","WinRT.Runtime"})
         if(!File.Exists(Path.Combine(root,name+".dll")))throw new FileNotFoundException("Published browser dependency is missing: "+name);
-    var app=context.LoadFromAssemblyPath(Path.Combine(root,"GameVault.dll"));
+    var app=context.LoadFromAssemblyPath(Path.Combine(root,"Geemo.dll"));
     var check=app.GetType("GameVault.App.Artwork.BrowserDependencies",throwOnError:true)!.GetMethod("Verify",BindingFlags.Public|BindingFlags.Static)!;
     check.Invoke(null,null);
     Console.WriteLine("Published browser composition dependencies resolve without opening a browser or window.");

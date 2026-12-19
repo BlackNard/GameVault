@@ -4,7 +4,7 @@ Issue #4 adds a versioned local JSON repository. The executable remains the anch
 
 ```text
 GameVault/
-  GameVault.exe
+  Geemo.exe
   Data/settings.json
   Profiles/<game name>/
     profile.json
@@ -14,7 +14,7 @@ GameVault/
     Backups/
 ```
 
-Profile folders are named after the game (for example `Profiles/TEKKEN 8/`); a second game with the same name becomes `TEKKEN 8 (2)`. The stable game ID is stored in `profile.json` and repeated in the small `.gamevault-id` marker so a folder is still identified if profile.json is damaged. Folders created by earlier versions were named by the GUID; they are still recognised and each is renamed once at startup. Renaming a game renames its folder. A folder that is in use (for example open in Explorer) keeps its current name and is renamed on a later start or save; it is never deleted or replaced. Folders GameVault cannot identify, or that repeat another folder's ID, are reported and left unchanged. Code never builds a profile path from the name or the GUID directly: use `ProfileFolders.Resolve`. External backup destinations keep `<chosen-root>/<stable-id>/Backups`.
+Profile folders are named after the game (for example `Profiles/TEKKEN 8/`); a second game with the same name becomes `TEKKEN 8 (2)`. The stable game ID is stored in `profile.json` and repeated in the small `.gamevault-id` marker so a folder is still identified if profile.json is damaged. Folders created by earlier versions were named by the GUID; they are still recognised and each is renamed once at startup. Renaming a game renames its folder. A folder that is in use (for example open in Explorer) keeps its current name and is renamed on a later start or save; it is never deleted or replaced. Folders Geemo cannot identify, or that repeat another folder's ID, are reported and left unchanged. Code never builds a profile path from the name or the GUID directly: use `ProfileFolders.Resolve`. External backup destinations keep `<chosen-root>/<stable-id>/Backups`.
 
 Only the app's own managed files are written. Configuring executable/working/save paths does not create, move, read, or delete the actual game or its saves in this issue.
 
@@ -24,7 +24,7 @@ Issue #6 adds an optional per-profile `launch.json` containing `schemaVersion`, 
 
 All serialized documents require `schemaVersion` and all of their constructor fields. Unknown fields, malformed values, missing fields, mismatched game IDs, invalid enum values, unsafe game paths, or invalid statistics are rejected without resetting data. Unsupported older/newer schema versions are read-only; no migration is currently required or implemented.
 
-- **settings.json:** `schemaVersion`, `theme` (the id of a theme in `ThemeCatalog`, for example Midnight), `defaultBackupLimit` (positive integer), `keepAllBackups`, `reduceMotion`, optional `closeToTray`, `notifyBackupFailures` and `welcomeDismissed` (true once the first-run welcome was skipped; missing means false). Optional `showSplash` (no longer used: the startup window is always shown; kept so old files load). Optional `checkForUpdates` (the update check at start and every few hours; missing means true) and `autoUpdate` (download updates in the background and install them when GameVault is closed; missing means true). Updates keep their own state outside the application folder, in `%LOCALAPPDATA%\GameVault-Updates` (`pending-update.json`, the installer and the `Safety` folder with the pre-update data copy and library fingerprint, see `docs/update-check.md`). New installations default to Midnight and 20 unpinned backups. These are defaults/configuration; actual backup retention is implemented in its own ticket.
+- **settings.json:** `schemaVersion`, `theme` (the id of a theme in `ThemeCatalog`, for example Midnight), `defaultBackupLimit` (positive integer), `keepAllBackups`, `reduceMotion`, optional `closeToTray`, `notifyBackupFailures` and `welcomeDismissed` (true once the first-run welcome was skipped; missing means false). Optional `showSplash` (no longer used: the startup window is always shown; kept so old files load). Optional `checkForUpdates` (the update check at start and every few hours; missing means true) and `autoUpdate` (download updates in the background and install them when Geemo is closed; missing means true). Updates keep their own state outside the application folder, in `%LOCALAPPDATA%\GameVault-Updates` (`pending-update.json`, the installer and the `Safety` folder with the pre-update data copy and library fingerprint, see `docs/update-check.md`). New installations default to Midnight and 20 unpinned backups. These are defaults/configuration; actual backup retention is implemented in its own ticket.
 - **profile.json:** `schemaVersion`, stable `id`, `name`, absolute `executablePath` and `workingDirectory`, absolute `saveSources`, `status` (NotStarted/Playing/Completed/OnHold), `backupLimit`, `keepAllBackups`, and `isArchived`.
 - **statistics.json:** `schemaVersion`, matching `gameId`, `sessions` (ID/start/end/duration seconds) and `adjustments` (ID/signed seconds/reason). Timing and correction UI remain future features; this issue preserves their records without inventing playtime.
 
@@ -56,7 +56,7 @@ Automated tests cover defaults, persisted themes/preferences, profile round-trip
 
 The owner performs manual UI checks:
 
-- Change to Crimson, close GameVault, reopen it, and confirm the selection/colors return.
+- Change to Crimson, close Geemo, reopen it, and confirm the selection/colors return.
 - Switch back to Midnight and repeat.
 - Close immediately after a theme change; the pending save should finish before shutdown.
 - Confirm that Data/settings.json and Profiles are beside the executable.
@@ -76,7 +76,7 @@ A game whose cover the player removed has a `cover-removed.marker` file in its p
 
 ## Importing from an old folder
 
-`ProfileImporter` (Settings > GameVault data) adds profiles from another GameVault folder. It only reads the source, refuses the current library, links, and profile or statistics documents that are not valid for this version, and never overwrites a game with the same ID or program. Each game is copied to `.import-staging-<id>` beside `Profiles`, checked, then moved into place. Settings and backup destinations are not imported; backups kept in external folders stay there.
+`ProfileImporter` (Settings > Geemo data) adds profiles from another Geemo folder. It only reads the source, refuses the current library, links, and profile or statistics documents that are not valid for this version, and never overwrites a game with the same ID or program. Each game is copied to `.import-staging-<id>` beside `Profiles`, checked, then moved into place. Settings and backup destinations are not imported; backups kept in external folders stay there.
 
 ## Capture folders
 
@@ -96,7 +96,7 @@ A game whose cover the player removed has a `cover-removed.marker` file in its p
 
 ## Obsidian vault
 
-`Data/obsidian.json` (schema 1) holds the linked vault (relative when inside the GameVault folder) and its id; `Profiles/<game>/obsidian-export.json` holds a hash of what was last written for each note. The default vault is `Obsidian Vault/` inside the app folder: updates and uninstalling leave it, and the data backup and restore include it (a backup that contains it cannot be restored by older versions). A vault elsewhere is not part of the backup.
+`Data/obsidian.json` (schema 1) holds the linked vault (relative when inside the Geemo folder) and its id; `Profiles/<game>/obsidian-export.json` holds a hash of what was last written for each note. The default vault is `Obsidian Vault/` inside the app folder: updates and uninstalling leave it, and the data backup and restore include it (a backup that contains it cannot be restored by older versions). A vault elsewhere is not part of the backup.
 
 ## Status detail
 
@@ -104,7 +104,7 @@ A game whose cover the player removed has a `cover-removed.marker` file in its p
 
 ## Save finds
 
-`Profiles/<game>/save-finds.json` (schema 1, strict) holds the folders that had save files written while the game ran (`path`, `files`, `sessions`, `lastSeen`, `shared`: another game ran at the same time) and the folders the player rejected with "Not this folder". At most 64 of each. While it cannot be read, no folder is newly selected. Folders GameVault selects itself are stored in `save-discovery.json` with the existing origin `KnownRule`, so older versions still read it. `Data/save-watch-off.marker` turns off watching while playing.
+`Profiles/<game>/save-finds.json` (schema 1, strict) holds the folders that had save files written while the game ran (`path`, `files`, `sessions`, `lastSeen`, `shared`: another game ran at the same time) and the folders the player rejected with "Not this folder". At most 64 of each. While it cannot be read, no folder is newly selected. Folders Geemo selects itself are stored in `save-discovery.json` with the existing origin `KnownRule`, so older versions still read it. `Data/save-watch-off.marker` turns off watching while playing.
 
 ## Playthroughs, journal and lists
 

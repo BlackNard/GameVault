@@ -82,7 +82,7 @@ public partial class WebCoverSearchView : UserControl, IDisposable
                 {
                     CreationProperties = new CoreWebView2CreationProperties
                     {
-                        UserDataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GameVault", "WebCoverSearch"),
+                        UserDataFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Geemo", "WebCoverSearch"),
                         IsInPrivateModeEnabled = true
                     }
                 };
@@ -105,8 +105,8 @@ public partial class WebCoverSearchView : UserControl, IDisposable
                 browser?.Dispose(); browser = null; BrowserHost.Children.Clear();
                 var runtimeMissing=error is WebView2RuntimeNotFoundException;
                 Notice.Text = runtimeMissing
-                    ? "Microsoft Edge WebView2 Runtime is unavailable. Use Browse image, or open Microsoft's runtime download page. GameVault will not install it automatically."
-                    : "Google Images could not start because a browser component is unavailable. Use the latest clean GameVault build, or Browse an image. Other app features remain available.";
+                    ? "Microsoft Edge WebView2 Runtime is unavailable. Use Browse image, or open Microsoft's runtime download page. Geemo will not install it automatically."
+                    : "Google Images could not start because a browser component is unavailable. Use the latest clean Geemo build, or Browse an image. Other app features remain available.";
                 RuntimeHelp.Visibility = runtimeMissing ? Visibility.Visible : Visibility.Collapsed;
             }
         }

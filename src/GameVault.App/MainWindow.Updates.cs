@@ -25,7 +25,7 @@ internal static class AppVersionInfo
 }
 
 // Updates (issues #38 and #42): one anonymous check against the GitHub releases list, then, like a store launcher, the update downloads in the background,
-// is verified, and installs over the installed copy when GameVault is closed (or on Restart and update now). Data and Profiles are never touched.
+// is verified, and installs over the installed copy when Geemo is closed (or on Restart and update now). Data and Profiles are never touched.
 public partial class MainWindow
 {
     private UpdateInfo? availableUpdate;
@@ -60,7 +60,7 @@ public partial class MainWindow
     internal Task<UpdateCheckResult>? StartupCheck { get; set; }
 
     /// <summary>
-    /// Shows what the start-up check found (it ran before the window opened, so a newer release is already in the bell); then, while GameVault stays open
+    /// Shows what the start-up check found (it ran before the window opened, so a newer release is already in the bell); then, while Geemo stays open
     /// (for example in the tray), it looks again every few hours.
     /// </summary>
     private async void StartUpdateCheckLater(object? sender, RoutedEventArgs e)
@@ -96,7 +96,7 @@ public partial class MainWindow
         if (AutoUpdateRules.HasGivenUp(pending, running))
         {
             var page = new UpdateInfo(pending.Version, pending.Tag, $"https://github.com/{UpdateChecker.DefaultRepository}/releases/tag/{pending.Tag}", true, null);
-            PostNotice(new Notice(UpdateIdPrefix + pending.Tag, NoticeKind.Update, $"GameVault {pending.Version} could not be installed automatically",
+            PostNotice(new Notice(UpdateIdPrefix + pending.Tag, NoticeKind.Update, $"Geemo {pending.Version} could not be installed automatically",
                 "The installer did not finish after several tries. Your current version keeps working; the release page has the download.", DateTimeOffset.UtcNow, true, "Open release page"),
                 () => OpenReleasePage(page));
             store.Clear();
@@ -105,7 +105,7 @@ public partial class MainWindow
         if (!store.IsIntact(pending)) { store.Clear(); return; }
         readyUpdate = pending;
         availableUpdate ??= new UpdateInfo(pending.Version, pending.Tag, $"https://github.com/{UpdateChecker.DefaultRepository}/releases/tag/{pending.Tag}", true, null);
-        ShowUpdateSettingsState($"Version {pending.Version} is ready and installs when you close GameVault (you have {AppVersionInfo.Current}).", true);
+        ShowUpdateSettingsState($"Version {pending.Version} is ready and installs when you close Geemo (you have {AppVersionInfo.Current}).", true);
         ShowUpdateNotice(availableUpdate);
     }
 
@@ -117,7 +117,7 @@ public partial class MainWindow
             version <= running || !UpdateChecker.IsReleaseLink(latest.Url)) return;
         availableUpdate = latest;
         ShowUpdateSettingsState(readyUpdate is { } ready && IsReady(latest)
-            ? $"Version {ready.Version} is ready and installs when you close GameVault (you have {AppVersionInfo.Current})."
+            ? $"Version {ready.Version} is ready and installs when you close Geemo (you have {AppVersionInfo.Current})."
             : $"Version {latest.Version} is available (you have {AppVersionInfo.Current}).", true);
         ShowUpdateNotice(latest);
     }
@@ -131,7 +131,7 @@ public partial class MainWindow
         return await Task.Run(() => new UpdateChecker(http).CheckAsync(AppVersionInfo.Current, CancellationToken.None));
     }
 
-    /// <summary>Bringing a running GameVault back is a start to the player, so it looks again if the last look was a while ago.</summary>
+    /// <summary>Bringing a running Geemo back is a start to the player, so it looks again if the last look was a while ago.</summary>
     private void CheckWhenReopened()
     {
         if (!stoppingObservation && !quitPreparing && IsLoaded &&
@@ -185,7 +185,7 @@ public partial class MainWindow
         updatingInPlace = true;
         UpdateNowButton.IsEnabled = CheckForUpdatesButton.IsEnabled = false;
         var progress = new Progress<DownloadProgress>(p => UpdateStatusText.Text = p.Total > 0
-            ? $"Downloading GameVault {update.Version}{(quiet ? " in the background" : "")}… {p.Received * 100 / p.Total}%" : "Downloading…");
+            ? $"Downloading Geemo {update.Version}{(quiet ? " in the background" : "")}… {p.Received * 100 / p.Total}%" : "Downloading…");
         try
         {
             string installer;
@@ -194,14 +194,14 @@ public partial class MainWindow
             var pending = new PendingUpdate(update.Tag, update.Version, Path.GetFileName(installer), PendingUpdateStore.HashFile(installer), new FileInfo(installer).Length, DateTimeOffset.UtcNow);
             PendingUpdates.Write(pending);
             readyUpdate = pending;
-            ShowUpdateSettingsState($"Version {update.Version} is ready and installs when you close GameVault (you have {AppVersionInfo.Current}).", true);
+            ShowUpdateSettingsState($"Version {update.Version} is ready and installs when you close Geemo (you have {AppVersionInfo.Current}).", true);
             ShowUpdateNotice(update);
             return pending;
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidOperationException)
         {
             AppLog.Warn("Update download failed: " + error.Message);
-            ShowUpdateSettingsState("The update could not be downloaded: " + error.Message.TrimEnd('.') + ". Your current version is untouched; GameVault will try again later.", true);
+            ShowUpdateSettingsState("The update could not be downloaded: " + error.Message.TrimEnd('.') + ". Your current version is untouched; Geemo will try again later.", true);
             if (!quiet) ShowToast("The update was not downloaded", error.Message + " Your current version is untouched.", true);
             return null;
         }
@@ -220,7 +220,7 @@ public partial class MainWindow
     }
 
     /// <summary>
-    /// Update now / Restart and update now: use the verified download (or download it first), quit GameVault normally and let the installer replace the files over the
+    /// Update now / Restart and update now: use the verified download (or download it first), quit Geemo normally and let the installer replace the files over the
     /// installed copy and reopen the new version. Any failure leaves the current version running.
     /// </summary>
     private async Task BeginUpdateAsync(UpdateInfo update)
@@ -229,7 +229,7 @@ public partial class MainWindow
         if (updatingInPlace) { UpdateStatusText.Text = "The update is still downloading. It will be ready in a moment."; return; }
         if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this))
         {
-            ShowToast("GameVault is busy", "Finish what you are doing, then choose Update now again.", true);
+            ShowToast("Geemo is busy", "Finish what you are doing, then choose Update now again.", true);
             return;
         }
         var pending = IsReady(update) ? readyUpdate : await DownloadAsync(update, quiet: false);
@@ -243,15 +243,15 @@ public partial class MainWindow
         }
         var (canPrepare, reason) = await Task.Run(() => (UpdateSafety.CanPrepare(paths, App.UpdatesFolder, out var why), why));
         if (!canPrepare) { UpdateStatusText.Text = reason + " Nothing was changed."; return; }
-        UpdateStatusText.Text = "Closing GameVault to install the update…";
+        UpdateStatusText.Text = "Closing Geemo to install the update…";
         App.PendingUpdateInstaller = PendingUpdates.InstallerPath(pending);
         App.RelaunchAfterUpdate = true;
         var result = await lifetime.QuitAsync();
         if (result != WindowCloseResult.Quit)
         {
-            App.PendingUpdateInstaller = null;     // GameVault stayed open (a game or a backup is still running): nothing may start later by surprise
+            App.PendingUpdateInstaller = null;     // Geemo stayed open (a game or a backup is still running): nothing may start later by surprise
             App.RelaunchAfterUpdate = false;
-            UpdateStatusText.Text = $"Version {pending.Version} is ready, but GameVault stayed open (a game or a backup is still running). It installs when you close GameVault.";
+            UpdateStatusText.Text = $"Version {pending.Version} is ready, but Geemo stayed open (a game or a backup is still running). It installs when you close Geemo.";
         }
     }
 
@@ -265,7 +265,7 @@ public partial class MainWindow
     /// <summary>Opens the release page in the player's browser, only for a link that points at this repository's releases on github.com.</summary>
     private void OpenReleasePage(UpdateInfo update)
     {
-        if (!UpdateChecker.IsReleaseLink(update.Url)) { ShowToast("Could not open the release page", "The link was not a GameVault release link.", true); return; }
+        if (!UpdateChecker.IsReleaseLink(update.Url)) { ShowToast("Could not open the release page", "The link was not a Geemo release link.", true); return; }
         try { Process.Start(new ProcessStartInfo(update.Url) { UseShellExecute = true }); }
         catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException) { ShowToast("Could not open the release page", error.Message, true); }
     }
@@ -283,9 +283,9 @@ public partial class MainWindow
             await store.SaveSettingsAsync(updated);
             settings = updated;
             App.AutoUpdateEnabled = AutoUpdateOn;
-            OperationNotice.Text = !check ? "GameVault will not check for new versions on its own."
-                : auto ? "GameVault will keep itself up to date: updates download in the background and install when you close it."
-                : "GameVault will tell you when a new version is available and wait for you to choose Update now.";
+            OperationNotice.Text = !check ? "Geemo will not check for new versions on its own."
+                : auto ? "Geemo will keep itself up to date: updates download in the background and install when you close it."
+                : "Geemo will tell you when a new version is available and wait for you to choose Update now.";
         }
         catch (Exception error) when (IsExpected(error))
         {

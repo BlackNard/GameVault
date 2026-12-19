@@ -57,7 +57,7 @@ public static class NoteExports
     public static string Markdown(IReadOnlyList<NoteExportEntry> entries)
     {
         if (entries.Count == 0) throw new ArgumentException("There are no saved notes to export.");
-        var text = new StringBuilder("# GameVault notes\n\n");
+        var text = new StringBuilder("# Geemo notes\n\n");
         foreach (var entry in Sort(entries))
         {
             text.Append("## ").Append(Escape(entry.GameName)).Append("\n\n");
@@ -87,7 +87,7 @@ public static class NoteExports
         var target = Path.GetFullPath(destination);
         var sourceRoot = Path.TrimEndingDirectorySeparator(source.Root);
         if (target.Equals(sourceRoot, StringComparison.OrdinalIgnoreCase) || target.StartsWith(sourceRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("Choose an export destination outside the GameVault app/profile folder to protect your original data.");
+            throw new ArgumentException("Choose an export destination outside the Geemo app/profile folder to protect your original data.");
         if (!separate && !target.EndsWith(extension, StringComparison.OrdinalIgnoreCase)) throw new ArgumentException("The destination extension does not match the chosen format.");
         var paths = new List<string>(); var failures = new List<string>();
         var batches = separate ? Sort(entries).Select(e => new[] { e }).ToArray() : [Sort(entries).ToArray()];

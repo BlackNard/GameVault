@@ -19,10 +19,10 @@ public sealed class BackupGuideTests
         Assert.Contains("Click=\"OpenBackupGuideClicked\"", xaml);
         Assert.Contains("Click=\"GuideGoToDataClicked\"", xaml);
         var guide = xaml[xaml.IndexOf("x:Name=\"BackupGuide\"", StringComparison.Ordinal)..xaml.IndexOf("x:Name=\"SetBackups\"", StringComparison.Ordinal)];
-        foreach (var name in new[] { "Back up now", "Backup history", "Back up GameVault data", "Restore from a backup", "Include game backups", "Backup storage" })
+        foreach (var name in new[] { "Back up now", "Backup history", "Back up Geemo data", "Restore from a backup", "Include game backups", "Backup storage" })
             Assert.Contains(name, guide);
         // every button the guide names exists in the app
-        foreach (var name in new[] { "Content=\"Back up now\"", "Content=\"Backup history\"", "Content=\"Back up GameVault data…\"", "Content=\"Restore from a backup…\"", "Include game backups and recorded media" })
+        foreach (var name in new[] { "Content=\"Back up now\"", "Content=\"Backup history\"", "Content=\"Back up Geemo data…\"", "Content=\"Restore from a backup…\"", "Include game backups and recorded media" })
             Assert.Contains(name, xaml);
         Assert.Contains("BackupGuide.IsExpanded = true", Source("MainWindow.BackupGuide.cs"));
     }

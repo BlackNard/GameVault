@@ -20,7 +20,7 @@ public sealed record CaptureOptions(CaptureAudioMode Audio = CaptureAudioMode.No
 public sealed record CaptureMedia(Guid Id, Guid ProfileId, Guid SessionId, DateTimeOffset CapturedUtc,
  CaptureMediaKind Kind, CaptureMediaStatus Status, string FilePath, string? Error = null, string? SourceFingerprint = null, string? Warning = null);
 
-/// <summary>Which recorder a game uses. Auto means NVIDIA App when it is installed, otherwise GameVault's own recorder.</summary>
+/// <summary>Which recorder a game uses. Auto means NVIDIA App when it is installed, otherwise Geemo's own recorder.</summary>
 public enum CaptureSource { Auto, GameVault, NvidiaApp }
 public sealed record CaptureSourceSettings(int SchemaVersion, Guid GameId, CaptureSource Source);
 public sealed record NvidiaAppInfo(bool Installed, bool Running, string? CaptureFolder)

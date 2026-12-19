@@ -4,10 +4,10 @@ using GameVault.Infrastructure.Storage;
 
 namespace GameVault.Tests;
 
-/// <summary>A save folder GameVault found but may not use yet must be asked for plainly, not reported as a broken backup.</summary>
+/// <summary>A save folder Geemo found but may not use yet must be asked for plainly, not reported as a broken backup.</summary>
 public sealed class SaveConfirmationTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault confirm", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo confirm", Guid.NewGuid().ToString("N"));
     private readonly Guid id = Guid.NewGuid();
     private ApplicationPaths Paths => ApplicationPaths.FromRoot(Path.Combine(root, "app"));
     private AppDataStore Store => new(Paths);

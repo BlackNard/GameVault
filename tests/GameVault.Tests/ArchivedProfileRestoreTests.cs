@@ -6,7 +6,7 @@ namespace GameVault.Tests;
 
 public sealed class ArchivedProfileRestoreTests : IDisposable
 {
-    private readonly string root = Path.Combine(Path.GetTempPath(), "GameVault restore", Guid.NewGuid().ToString("N"));
+    private readonly string root = Path.Combine(Path.GetTempPath(), "Geemo restore", Guid.NewGuid().ToString("N"));
     private readonly ApplicationPaths paths;
     private readonly AppDataStore store;
     private readonly LibraryService service;
