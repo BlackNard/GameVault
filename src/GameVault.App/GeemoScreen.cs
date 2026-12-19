@@ -31,7 +31,9 @@ public sealed class GeemoScreen : UserControl
 
     private readonly TextBlock words;
     private readonly Image? picture;
-    internal void Face(string key) => picture?.SetResourceReference(Image.SourceProperty, key);
+    internal void Face(GeemoMood mood) { if (picture is not null) GeemoLife.SetMood(picture, mood); }
+    internal Image? Picture => picture;
+    internal int Rank { set { if (picture is not null) GeemoLife.SetRank(picture, value); } }
     /// <summary>How many lines of words the screen has room for.</summary>
     internal int Lines { set => words.MaxHeight = value * 22; }
 
@@ -39,6 +41,14 @@ public sealed class GeemoScreen : UserControl
     internal string Shown => typed.Text;
 
     public GeemoScreen() : this(true) { }
+
+    /// <summary>A screen that already has its line: for welcome and empty pages built in code.</summary>
+    public static GeemoScreen Saying(string words, double bottom = 16)
+    {
+        var screen = new GeemoScreen { Lines = 3, MaxWidth = 420, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, bottom) };
+        screen.Say(words);
+        return screen;
+    }
 
     public GeemoScreen(bool mascot)
     {
@@ -62,9 +72,15 @@ public sealed class GeemoScreen : UserControl
         screen.MouseLeftButtonUp += (_, _) => ShowAll();
         var row = new DockPanel();
         var geemo = new Image { Width = 44, Height = 52, Margin = new Thickness(0, 0, 10, 0) };
-        geemo.SetResourceReference(Image.SourceProperty, GeemoArt.Key(GeemoMood.Idle));
+        GeemoLife.SetMood(geemo, GeemoMood.Idle);
         DockPanel.SetDock(geemo, Dock.Left);
-        if (mascot) { row.Children.Add(geemo); picture = geemo; }
+        if (mascot)
+        {
+            row.Children.Add(geemo);
+            picture = geemo;
+            GeemoLife.SetBody(geemo, this);
+            GeemoLife.SetRank(geemo, GeemoStage.PageMiddle);
+        }
         row.Children.Add(screen);
         Content = row;
         timer.Tick += (_, _) => Type(TypingRules.Visible(clock.Elapsed, line.Length));

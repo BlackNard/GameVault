@@ -104,7 +104,7 @@ public sealed class StoreImportView : UserControl
 
     private void AddRow(InstalledStoreGame game, StoreGameStatus status, Guid? existingId)
     {
-        var panel = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) };
+        var panel = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) }.Rounded();
         panel.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var select = new CheckBox { ToolTip = "Add this game", VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 4, 12, 0), IsEnabled = status != StoreGameStatus.InLibrary };
         AutomationProperties.SetName(select, "Select " + game.Name);

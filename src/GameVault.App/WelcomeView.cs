@@ -29,13 +29,7 @@ public sealed class WelcomeView : UserControl
         }
         var root = new StackPanel { MaxWidth = 560, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(embedded ? 0 : 8) };
         root.Children.Add(new TextBlock { Text = "Welcome to GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
-        var intro = new TextBlock
-        {
-            Text = "Your games, saves and notes live on this PC. Start by adding the games you play. You can always do more later.",
-            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 20)
-        };
-        intro.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
-        root.Children.Add(intro);
+        root.Children.Add(GeemoScreen.Saying("Hi, I'm Geemo. Add your games. They stay on this PC, and I look after them."));
         root.Children.Add(Row("", "Add a game", "Browse to a game's .exe and give it a name and cover.", "Add a game", WelcomeAction.AddGame, primary: true));
         root.Children.Add(Row("", "Import from Steam, Epic or GOG", "Find games that are already installed through a store and add them in one go.", "Choose from my stores", WelcomeAction.ImportFromStores));
         root.Children.Add(Row("", "Choose a theme", "Preview colour themes, from calm navy to your favourite game's look.", "Browse themes", WelcomeAction.ChooseTheme));
@@ -61,14 +55,14 @@ public sealed class WelcomeView : UserControl
 
     private Border Row(string glyph, string title, string description, string buttonText, WelcomeAction action, bool primary = false)
     {
-        var card = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) };
+        var card = new Border { BorderThickness = new Thickness(1), Padding = new Thickness(14), Margin = new Thickness(0, 0, 0, 10) }.Rounded();
         card.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         card.SetResourceReference(Border.BackgroundProperty, "AppSurface");
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(40) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var icon = new TextBlock { Text = glyph, FontFamily = new System.Windows.Media.FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 22, VerticalAlignment = VerticalAlignment.Center }.AsTitle();
+        var icon = new TextBlock { Text = glyph, FontFamily = new System.Windows.Media.FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 22, VerticalAlignment = VerticalAlignment.Center };
         icon.SetResourceReference(TextBlock.ForegroundProperty, "AppAccent");
         grid.Children.Add(icon);
         var text = new StackPanel { Margin = new Thickness(4, 0, 12, 0) };

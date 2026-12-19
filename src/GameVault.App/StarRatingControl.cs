@@ -48,7 +48,7 @@ public sealed class StarRatingControl : UserControl
         var layout = new StackPanel { Orientation = Orientation.Horizontal };
         layout.Children.Add(row);
         layout.Children.Add(caption);
-        var frame = new Border { BorderThickness = new Thickness(1), BorderBrush = Brushes.Transparent, CornerRadius = new CornerRadius(6), Padding = new Thickness(2), Child = layout, HorizontalAlignment = HorizontalAlignment.Left };
+        var frame = new Border { BorderThickness = new Thickness(1), BorderBrush = Brushes.Transparent, Padding = new Thickness(2), Child = layout, HorizontalAlignment = HorizontalAlignment.Left }.Rounded("AppRadiusSmall");
         Content = frame;
         GotKeyboardFocus += (_, _) => frame.SetResourceReference(Border.BorderBrushProperty, "AppAccent");
         LostKeyboardFocus += (_, _) => frame.BorderBrush = Brushes.Transparent;

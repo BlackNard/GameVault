@@ -93,6 +93,7 @@ public sealed class JournalView : UserControl
         notice.Text = string.Join("\n", lines);
         notice.Visibility = lines.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         entries.Children.Clear();
+        if (feed.Items.Length == 0) entries.Children.Add(GeemoScreen.Saying("Your journal is blank. Tell me about a game."));
         DateOnly? heading = null;
         foreach (var item in items.Take(shown))
         {
@@ -137,7 +138,7 @@ public sealed class JournalView : UserControl
         if (entry.Note is { Length: > 0 } note)
             text.Children.Add(new TextBlock { Text = note.Length > 600 ? note[..600] + "…" : note, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap });
         panel.Children.Add(text);
-        var card = new Border { Child = panel, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 0, 8) };
+        var card = new Border { Child = panel, BorderThickness = new Thickness(1), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 0, 8) }.Rounded();
         card.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         card.SetResourceReference(Border.BackgroundProperty, "AppSurface");
         return card;
