@@ -37,7 +37,9 @@ public sealed class SplashWindow : Window
         frame.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
         var lift = new TranslateTransform();
-        stack.Children.Add(new Image { Source = GeemoArt.Draw(GeemoMood.Hello), Width = 132, Height = 132, HorizontalAlignment = HorizontalAlignment.Center, RenderTransform = lift });
+        var geemo = new Image { Width = 132, Height = 132, HorizontalAlignment = HorizontalAlignment.Center, RenderTransform = lift };
+        geemo.SetResourceReference(Image.SourceProperty, GeemoArt.Key(GeemoMood.Hello));
+        stack.Children.Add(geemo);
         var moving = !reduceMotion && SystemParameters.ClientAreaAnimation;
         // Loading is not idle, so Geemo may hop while it lasts.
         if (moving) lift.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(0, -9, TimeSpan.FromMilliseconds(380)) { AutoReverse = true, RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever, EasingFunction = new System.Windows.Media.Animation.QuadraticEase() });

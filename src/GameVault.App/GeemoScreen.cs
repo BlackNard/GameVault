@@ -28,7 +28,6 @@ public sealed class GeemoScreen : UserControl
     public static Brush AmberBrush { get; } = SystemParameters.HighContrast ? SystemColors.WindowTextBrush : Frozen(0xE9, 0xC0, 0x78, 0xFF);
     public static Brush SoftBrush { get; } = SystemParameters.HighContrast ? SystemColors.WindowTextBrush : Frozen(0xD8, 0xCB, 0xB5, 0xFF);
     public static Brush ProblemBrush { get; } = SystemParameters.HighContrast ? SystemColors.HighlightBrush : Frozen(0xFF, 0x8A, 0x70, 0xFF);
-    public static ImageSource Face { get; } = GeemoArt.Draw(GeemoMood.Idle);
 
     private readonly TextBlock words;
     /// <summary>How many lines of words the screen has room for.</summary>
@@ -60,7 +59,8 @@ public sealed class GeemoScreen : UserControl
         screen.SetResourceReference(Border.CornerRadiusProperty, "AppRadius");
         screen.MouseLeftButtonUp += (_, _) => ShowAll();
         var row = new DockPanel();
-        var geemo = new Image { Source = GeemoArt.Draw(GeemoMood.Idle), Width = 44, Height = 52, Margin = new Thickness(0, 0, 10, 0) };
+        var geemo = new Image { Width = 44, Height = 52, Margin = new Thickness(0, 0, 10, 0) };
+        geemo.SetResourceReference(Image.SourceProperty, GeemoArt.Key(GeemoMood.Idle));
         DockPanel.SetDock(geemo, Dock.Left);
         if (mascot) row.Children.Add(geemo);
         row.Children.Add(screen);

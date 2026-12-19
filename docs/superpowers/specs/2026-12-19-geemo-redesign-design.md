@@ -44,6 +44,8 @@ GameVault has grown from keeping saves into a launcher for PC players' offline g
 
 ## Geemo as a character
 
+**He changes colour (owner's choice, stage 7).** Every picture of Geemo in the app wears the chosen theme's colours; Retro night is his own. The program and taskbar icon stay his own colours.
+
 Owner's requirement: Geemo is part of almost every interaction, so using the app feels like dealing with Geemo.
 
 **Tone (owner's choice).** Mostly a cheerful buddy, sometimes a cheeky sidekick with a joke to lighten the mood. About one light moment in four is cheeky, never the same joke twice in a row. Jokes appear only where nothing is at stake: success messages, game start, empty states, welcome, What's new, the year recap and idle greetings. Never in problems, warnings or confirmations.
