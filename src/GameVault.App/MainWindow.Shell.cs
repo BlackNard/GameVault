@@ -46,7 +46,7 @@ public partial class MainWindow
     {
         if (isError) GameVault.Infrastructure.Diagnostics.AppLog.Warn(title + (detail is null ? "" : ": " + detail));
         toastQueue.Add(title, detail, isError, actionLabel, action);
-        if (isError) HideTip();
+        if (isError) { HideTip(); problemUntil = DateTimeOffset.UtcNow + ProblemLasts; }
         SoundPlayback.App.Play(isError ? GeemoSound.Problem : GeemoSound.Notice);
     }
 
@@ -216,7 +216,7 @@ public partial class MainWindow
     private void UpdateNowPlaying()
     {
         var running = launches.GetActiveStates().FirstOrDefault(s => s.Phase == LaunchPhase.Running);
-        ShowRailMood(running is not null);
+        UpdateMood(running is not null);
         UpdateContinuePlay();
         UpdateGeemo();
         if (running is null)
