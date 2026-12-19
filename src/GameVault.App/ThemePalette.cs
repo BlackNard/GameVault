@@ -57,7 +57,11 @@ internal static class ThemePalette
 
     private static void ApplyGeemo(FrameworkElement element, GeemoColours colours)
     {
-        foreach (var mood in Enum.GetValues<GeemoMood>()) element.Resources[GeemoArt.Key(mood)] = GeemoArt.Draw(mood, colours);
+        foreach (var mood in Enum.GetValues<GeemoMood>())
+        {
+            element.Resources[GeemoArt.Key(mood)] = GeemoArt.Draw(mood, colours);
+            element.Resources[GeemoArt.BlinkKey(mood)] = GeemoArt.Draw(mood, colours, blink: true);
+        }
     }
 
     private static void ApplyShape(FrameworkElement element, ThemeShape shape)

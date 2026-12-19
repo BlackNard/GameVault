@@ -30,6 +30,8 @@ public sealed class GeemoScreen : UserControl
     public static Brush ProblemBrush { get; } = SystemParameters.HighContrast ? SystemColors.HighlightBrush : Frozen(0xFF, 0x8A, 0x70, 0xFF);
 
     private readonly TextBlock words;
+    private readonly Image? picture;
+    internal void Face(string key) => picture?.SetResourceReference(Image.SourceProperty, key);
     /// <summary>How many lines of words the screen has room for.</summary>
     internal int Lines { set => words.MaxHeight = value * 22; }
 
@@ -62,7 +64,7 @@ public sealed class GeemoScreen : UserControl
         var geemo = new Image { Width = 44, Height = 52, Margin = new Thickness(0, 0, 10, 0) };
         geemo.SetResourceReference(Image.SourceProperty, GeemoArt.Key(GeemoMood.Idle));
         DockPanel.SetDock(geemo, Dock.Left);
-        if (mascot) row.Children.Add(geemo);
+        if (mascot) { row.Children.Add(geemo); picture = geemo; }
         row.Children.Add(screen);
         Content = row;
         timer.Tick += (_, _) => Type(TypingRules.Visible(clock.Elapsed, line.Length));

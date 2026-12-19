@@ -23,7 +23,9 @@ public static class GeemoArt
     private static Brush Lilac => paint!.Lilac;
     private static Brush Bone => paint!.Bone;
 
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(GeemoColours, GeemoMood), DrawingImage> drawn = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(GeemoColours, GeemoMood, bool), DrawingImage> drawn = new();
+
+    public static string BlinkKey(GeemoMood mood) => Key(mood) + "Blink";
 
     /// <summary>The resource a view names to show him in the current theme's colours.</summary>
     public static string Key(GeemoMood mood) => "Geemo" + mood;
@@ -47,13 +49,14 @@ public static class GeemoArt
         _ => new(Eye.Bar, Eye.Bar, Mouth.Half, -12)
     };
 
-    public static DrawingImage Draw(GeemoMood mood, GeemoColours? colours = null) =>
-        drawn.GetOrAdd((colours ?? GeemoColours.Original, mood), key => Render(key.Item2, key.Item1));
+    public static DrawingImage Draw(GeemoMood mood, GeemoColours? colours = null, bool blink = false) =>
+        drawn.GetOrAdd((colours ?? GeemoColours.Original, mood, blink), key => Render(key.Item2, key.Item1, key.Item3));
 
-    private static DrawingImage Render(GeemoMood mood, GeemoColours c)
+    private static DrawingImage Render(GeemoMood mood, GeemoColours c, bool blink)
     {
         paint = new(Frozen(c.Screen), Frozen(c.Glass), Frozen(c.Body), Frozen(c.Dark), Frozen(c.Light), Frozen(c.Stick), Frozen(c.Violet), Frozen(c.Lilac), Frozen(c.Bone));
         var look = For(mood);
+        if (blink) look = look with { LeftEye = Eye.Line, RightEye = Eye.Line };
         var group = new DrawingGroup();
         using (var dc = group.Open())
         {

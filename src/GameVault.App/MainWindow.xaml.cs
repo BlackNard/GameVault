@@ -97,6 +97,7 @@ public partial class MainWindow : Window
         InitializeShell();
         InitializeSounds();
         InitializeTips();
+        InitializeMoods();
     }
 
     private async void LoadLibrary(object sender, RoutedEventArgs e)
@@ -549,7 +550,7 @@ public partial class MainWindow : Window
     private void BackupChanged(object? sender,BackupResult result)
     {
         if(Dispatcher.HasShutdownStarted)return;
-        _=Dispatcher.InvokeAsync(()=>{if(stoppingObservation)return;SoundForBackup(result.Phase);RecordBackupAlert(result);ShowContinueSaves(result);if(backupsView is not null&&backupsView.GameId==result.GameId&&result.Phase!=BackupPhase.Working)_=backupsView.RefreshAsync();if(OverviewVisible&&overviewKind==NavKind.Backups&&result.Phase!=BackupPhase.Working)_=RefreshOverviewAsync();if(GameList.SelectedItem is LibraryItemView item&&item.Game.Id==result.GameId){backupViewRevision++;ApplyBackupSummary(result);}UpdateButtons();});
+        _=Dispatcher.InvokeAsync(()=>{if(stoppingObservation)return;SoundForBackup(result.Phase);MoodForBackup(result);RecordBackupAlert(result);ShowContinueSaves(result);if(backupsView is not null&&backupsView.GameId==result.GameId&&result.Phase!=BackupPhase.Working)_=backupsView.RefreshAsync();if(OverviewVisible&&overviewKind==NavKind.Backups&&result.Phase!=BackupPhase.Working)_=RefreshOverviewAsync();if(GameList.SelectedItem is LibraryItemView item&&item.Game.Id==result.GameId){backupViewRevision++;ApplyBackupSummary(result);}UpdateButtons();});
     }
     private void ApplyBackupSummary(BackupResult result)
     {

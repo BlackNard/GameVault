@@ -30,9 +30,10 @@ public partial class MainWindow
             {
                 var view = new RecapView(settings.Theme, slides, CoverOf);
                 SoundPlayback.App.Play(GameVault.Core.GeemoSound.Recap);
+                recapOpen = true; UpdateNowPlaying();
                 await ShowInlineEditorAsync(view, h => view.Completed += h, h => view.Completed -= h);
             }
-            finally { editorOpen = false; CompleteInlineEditor(); UpdateButtons(); ContinueDeferredQuit(); }
+            finally { editorOpen = false; recapOpen = false; CompleteInlineEditor(); UpdateButtons(); ContinueDeferredQuit(); }
         }
         catch (Exception error) when (IsExpected(error) || error is IOException) { ShowToast("The recap could not be shown", error.Message, true); }
     }
