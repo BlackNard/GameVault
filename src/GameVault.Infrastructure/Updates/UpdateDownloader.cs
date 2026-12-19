@@ -25,9 +25,9 @@ public sealed class UpdateDownloader : IDisposable
 
     private readonly HttpClient client;
     private readonly TimeSpan idleTimeout;
-    private readonly string repository;
+    private readonly string? repository;
 
-    public UpdateDownloader(HttpMessageHandler? handler = null, TimeSpan? idleTimeout = null, string repository = UpdateChecker.DefaultRepository)
+    public UpdateDownloader(HttpMessageHandler? handler = null, TimeSpan? idleTimeout = null, string? repository = null)
     {
         client = new HttpClient(handler ?? new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, UseProxy = true }) { Timeout = Timeout.InfiniteTimeSpan };
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Geemo", "1"));

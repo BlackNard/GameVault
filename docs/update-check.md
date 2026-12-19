@@ -36,3 +36,5 @@ After an update, the first start shows the notes of every version since the one 
 The app's own version is `GameVaultVersion` from `Directory.Build.props` (shown by `AppVersionInfo.Current`), and the release tag is `v<version>`. **Raise it for every release** before the build the release is made from (see `docs/release-process.md`). Builds made after publishing and before the next raise report the published number and are not offered an update by themselves.
 
 If the repository is renamed again, update `UpdateChecker.DefaultRepository`.
+
+The repository may be renamed to `BlackNard/Geemo`: from 1.0.0 the app asks that name when `BlackNard/GameVault` has moved or is gone, and trusts links of both. Copies older than 1.0.0 do not follow a rename. Never create a new repository under either name once renamed.

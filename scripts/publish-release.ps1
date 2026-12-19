@@ -10,7 +10,7 @@ Import-Module (Join-Path $PSScriptRoot 'ReleasePackaging.psm1') -Force
 Import-Module (Join-Path $PSScriptRoot 'ReleasePublishing.psm1') -Force
 $root = Split-Path $PSScriptRoot -Parent
 
-if ($env:GITHUB_ACTIONS -cne 'true' -or $env:GITHUB_REPOSITORY -cne 'BlackNard/GameVault') { throw 'Releases are published only by the Publish release workflow of BlackNard/GameVault.' }
+if ($env:GITHUB_ACTIONS -cne 'true' -or $env:GITHUB_REPOSITORY -cnotin @('BlackNard/GameVault','BlackNard/Geemo')) { throw 'Releases are published only by the Publish release workflow of BlackNard/GameVault.' }
 if ($env:GITHUB_REF -cne 'refs/heads/main') { throw 'Start the workflow on the main branch.' }
 if ($env:GITHUB_ACTOR -cne $env:GITHUB_REPOSITORY_OWNER -or $env:GITHUB_TRIGGERING_ACTOR -cne $env:GITHUB_REPOSITORY_OWNER) { throw 'Only the repository owner publishes releases.' }
 if ([string]::IsNullOrWhiteSpace($env:GH_TOKEN) -or $env:GITHUB_SHA -notmatch '^[a-f0-9]{40}$') { throw 'The workflow did not provide its token and commit.' }

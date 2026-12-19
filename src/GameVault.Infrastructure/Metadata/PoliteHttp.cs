@@ -26,6 +26,9 @@ public sealed class PoliteHttp : IDisposable
         this.minimumGap = minimumGap ?? TimeSpan.FromMilliseconds(800);
     }
 
+    /// <summary>Set in an error's data when the address answered "look elsewhere", which is never followed.</summary>
+    public const string Redirected = "redirected";
+
     public string ServiceName { get; }
 
     public async Task<byte[]> GetBytesAsync(string url, CancellationToken cancellationToken, int maxBytes = DefaultMaxBytes, string? accept = null)
@@ -41,7 +44,7 @@ public sealed class PoliteHttp : IDisposable
             using var response = await client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
             if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new IOException($"{ServiceName} asked Geemo to slow down. Try again later.");
             if (response.StatusCode == HttpStatusCode.NotFound) throw new FileNotFoundException($"{ServiceName} does not know this game.");
-            if ((int)response.StatusCode is >= 300 and < 400) throw new IOException($"{ServiceName} redirected the request, so it was not followed.");
+            if ((int)response.StatusCode is >= 300 and < 400) throw new IOException($"{ServiceName} redirected the request, so it was not followed.") { Data = { [Redirected] = true } };
             if (!response.IsSuccessStatusCode) throw new IOException($"{ServiceName} answered with status {(int)response.StatusCode}.");
             if (response.Content.Headers.ContentLength > maxBytes) throw new IOException($"{ServiceName} sent an unexpectedly large answer.");
             await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
