@@ -20,6 +20,7 @@ public static class SoundSynth
         GeemoSound.SavesBackedUp => (false, [(659, 90), (880, 90), (1319, 200)]),
         GeemoSound.Notice => (false, [(784, 90), (1047, 160)]),
         GeemoSound.Problem => (true, [(330, 140), (247, 260)]),
+        GeemoSound.Talk => (false, [(520, 40), (700, 35), (600, 40), (820, 55)]),
         _ => (true, [(523, 110), (523, 70), (659, 110), (784, 110), (1047, 360)]),
     };
 

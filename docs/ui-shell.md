@@ -37,3 +37,5 @@ Continue-playing row, saved filter views, settings search, and the global Backup
 4. Do something that reports a result (back up, save): a toast appears; a failure stays until dismissed.
 5. Launch a game: the chip with its running time appears in the title bar.
 6. Drag the title bar and use the window buttons: the new title bar controls must not block moving or maximizing the window.
+
+- **Geemo's tour (issue #141):** `Core/GeemoTour` holds the stops and replies, `TourView` draws the dim, the light and his hops, `MainWindow.Tour` opens pages by pressing the side bar buttons. Shown once (`Data/tour-seen.txt`), replayed from Settings, General; What's new and tips wait for it.

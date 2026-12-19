@@ -38,7 +38,7 @@ public partial class MainWindow
         _ = Dispatcher.InvokeAsync(() => OfferTip(true), DispatcherPriority.Background);
     }
 
-    private bool TipWouldBeInTheWay() => !IsLoaded || !IsActive || busy || editorOpen || quitPreparing || stoppingObservation
+    private bool TipWouldBeInTheWay() => tourDue || tour is not null || !IsLoaded || !IsActive || busy || editorOpen || quitPreparing || stoppingObservation
         || InlinePrompts.IsOpen(this) || launches.GetActiveStates().Length > 0 || toastQueue.Items.Any(t => t.IsError);
 
     private async void OfferTip(bool afterClicks)
