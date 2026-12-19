@@ -16,7 +16,7 @@ Part of the UI overhaul (ticket #90, phases 2 and 3). The logic lives in `GameVa
 ## Library, game page, rail, settings and drawer (UI overhaul, same PR)
 - **Library:** search box with placeholder, status chips (All, Playing, Completed, On hold, Not started) and a Removed chip, a cover-grid / compact-list switch, cover cards with a status badge, and hover actions (Play and a more-actions menu). Right-click a card or row for Play, Back up now, Open install folder, Edit, Sessions & notes, Remove. The chips drive the original (now hidden) status filter and removed checkbox, so filtering behaves as before. Artwork is still shown whole (Stretch Uniform).
 - **Game page:** a hero banner (soft backdrop from the cover), large Play button, icon buttons for Edit, Open install folder, Back up now and More (launch settings, remove), a facts row (playtime, latest session) and underline tabs. The separate Back button is gone: use the title bar history or the breadcrumb.
-- **Left rail:** icons, a Recent list (the last four games you opened this session) and highlighting of the current section.
+- **Side bar (issue #123, `MainWindow.Rail.cs`, `Rail.cs`):** 72 px of icons with Geemo on top, the last four games you opened this session, and the current place filled with the main colour. The arrows at the bottom show or hide the names; the choice is kept in `Data/rail-wide.marker`. Geemo holds a controller while a game runs. The page sits in a rounded frame inside the window.
 - **Settings:** a section menu (Appearance, Backups, Background, Capture, Storage) that scrolls to the section.
 - **Edit game, Launch settings and Add game** open in a right-hand drawer over the page instead of replacing it. The page behind is disabled while the drawer is open.
 

@@ -45,6 +45,7 @@ public sealed class SplashWindowTests
         Assert.Equal("GameVault is starting", AutomationProperties.GetName(splash));
         Assert.Contains(Find<TextBlock>(splash), t => t.Text == "GameVault");
         Assert.Contains(Find<TextBlock>(splash), t => t.Text.StartsWith("Loading"));
+        Assert.IsType<DrawingImage>(Find<Image>(splash).Single().Source);          // Geemo, drawn, so nothing is read from disk
         Assert.True(splash.Resources.Contains("AppBackground"));      // coloured by the saved theme
     });
 

@@ -1,15 +1,13 @@
-using System.IO;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using GameVault.Core;
 
 namespace GameVault.App;
 
 /// <summary>
-/// The small startup window: logo, name and a short status line, in the saved theme. It is shown before anything is read, never takes
+/// The small startup window: Geemo, the name and a short status line, in the saved theme. It is shown before anything is read, never takes
 /// focus, has no taskbar button and no animation when the player asked for reduced motion.
 /// </summary>
 public sealed class SplashWindow : Window
@@ -27,19 +25,19 @@ public sealed class SplashWindow : Window
         ShowInTaskbar = false;
         ShowActivated = false;
         Width = 460;
-        Height = 280;
+        Height = 320;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         FontFamily = new FontFamily("Segoe UI Variable, Segoe UI");
         ThemePalette.Apply(this, theme);
         AutomationProperties.SetName(this, "GameVault is starting");
 
-        var frame = new Border { CornerRadius = new CornerRadius(14), BorderThickness = new Thickness(1), Margin = new Thickness(8) };
+        var frame = new Border { BorderThickness = new Thickness(1), Margin = new Thickness(8) };
+        frame.SetResourceReference(Border.CornerRadiusProperty, "AppRadiusLarge");
         frame.SetResourceReference(Border.BackgroundProperty, "AppBackground");
         frame.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
-        var logo = Logo();
-        if (logo is not null) stack.Children.Add(new Image { Source = logo, Width = 88, Height = 88, HorizontalAlignment = HorizontalAlignment.Center });
-        var name = new TextBlock { Text = "GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 14, 0, 0) };
+        stack.Children.Add(new Image { Source = GeemoArt.Draw(GeemoMood.Hello), Width = 132, Height = 132, HorizontalAlignment = HorizontalAlignment.Center });
+        var name = new TextBlock { Text = "GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0) };
         name.SetResourceReference(TextBlock.ForegroundProperty, "AppText");
         stack.Children.Add(name);
         status.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
@@ -65,13 +63,4 @@ public sealed class SplashWindow : Window
         catch (InvalidOperationException) { }
     }
 
-    private static BitmapSource? Logo()
-    {
-        try
-        {
-            var decoder = BitmapDecoder.Create(new Uri("pack://application:,,,/Assets/GameVault.ico"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-            return decoder.Frames.OrderByDescending(f => f.PixelWidth).FirstOrDefault();
-        }
-        catch (Exception error) when (error is IOException or NotSupportedException or InvalidOperationException or UriFormatException or System.Runtime.InteropServices.COMException) { return null; }
-    }
 }

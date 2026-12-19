@@ -115,7 +115,7 @@ public partial class MainWindow
     private void UpdateTray()
     {
         if(stoppingObservation||observationStopped||quitPreparing)return;
-        var pending=backupAlerts.Alerts;TrayAlertsButton.Visibility=pending.Length>0?Visibility.Visible:Visibility.Collapsed;TrayAlertsButton.Content=$"Backup alerts ({pending.Length})";
+        var pending=backupAlerts.Alerts;TrayAlertsButton.Visibility=pending.Length>0?Visibility.Visible:Visibility.Collapsed;TrayAlertsText.Text=$"Backup alerts ({pending.Length})";
         try
         {
             var active=launches.GetActiveStates().Length;tray?.Update(active,pending);

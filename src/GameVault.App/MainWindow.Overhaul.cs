@@ -151,10 +151,10 @@ public partial class MainWindow
 
     private void UpdateRailSelection(NavRoute route)
     {
-        void Mark(Button button, bool on)
+        static void Mark(Button button, bool on)
         {
-            if (on) { button.SetResourceReference(Control.BackgroundProperty, "AppRaised"); button.SetResourceReference(Control.ForegroundProperty, "AppText"); }
-            else { button.ClearValue(Control.BackgroundProperty); button.ClearValue(Control.ForegroundProperty); }
+            Rail.SetSelected(button, on);
+            System.Windows.Automation.AutomationProperties.SetItemStatus(button, on ? "Selected" : "");
         }
         Mark(LibraryNav, route.Kind is NavKind.Library or NavKind.Game);
         Mark(SettingsNav, route.Kind == NavKind.Settings);
