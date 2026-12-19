@@ -29,6 +29,7 @@ public partial class MainWindow
     {
         ToastHost.ItemsSource = toastViews;
         InitializeNotices();
+        InitializeRail();
         toastQueue.Changed += (_, _) => SyncToasts();
         // Every message the app already writes to the old status line becomes a toast; the old line stays hidden.
         DependencyPropertyDescriptor.FromProperty(TextBlock.TextProperty, typeof(TextBlock)).AddValueChanged(OperationNotice, (_, _) => OperationNoticeChanged());
@@ -214,6 +215,7 @@ public partial class MainWindow
     private void UpdateNowPlaying()
     {
         var running = launches.GetActiveStates().FirstOrDefault(s => s.Phase == LaunchPhase.Running);
+        ShowRailMood(running is not null);
         if (running is null)
         {
             nowPlayingGame = null;
