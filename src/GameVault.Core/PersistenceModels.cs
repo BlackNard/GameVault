@@ -12,7 +12,7 @@ public sealed record StoredDocument<T>(T? Value, DocumentState State, string? Me
 public sealed record AppSettings(int SchemaVersion, string Theme, int DefaultBackupLimit,
     bool KeepAllBackups, bool ReduceMotion, bool CloseToTray = true, bool NotifyBackupFailures = true, bool WelcomeDismissed = false, bool ShowSplash = true, bool CheckForUpdates = true, bool AutoUpdate = true)
 {
-    public static AppSettings Default => new(1, "Midnight", 20, false, false);
+    public static AppSettings Default => new(1, ThemeCatalog.DefaultId, 20, false, false);
 }
 
 public sealed record GameProfile(int SchemaVersion, Guid Id, string Name, string ExecutablePath,

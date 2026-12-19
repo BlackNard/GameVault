@@ -36,8 +36,8 @@ GameVault has grown from keeping saves into a launcher for PC players' offline g
 ## Brand
 
 - **Name:** Geemo. Line: "Game more".
-- **Mascot:** cream monitor with a dark screen, a face drawn in amber, coral cheeks and a power dot, on a small stand. Vector (XAML), so it follows any size. The app icon is the screen and face only, redrawn for 16, 24, 32, 48 and 256 px.
-- **Mascot states:** idle (smile), playing (happy eyes), resting (asleep, no play for 7 days), working (during a backup), problem (worried), party (year recap). A state change is a short cross-fade; otherwise it is still.
+- **Mascot** (redesigned 2026-12-19 after research; the first cream monitor was too close to Apple's Happy Mac): a flat matte coral monitor whose frame is a letter **G**, a dark screen, two amber **text-cursor bars** for eyes, a small half smile, an arcade **joystick** on its head, plain arms and violet feet. Restrained, dry and confident rather than sweet. Vector, its own colours in every theme. The icon has separate drawings for 48 px and up (head and joystick), 24 to 32 px (G and face) and 16 px (G and eyes).
+- **Mascot states:** idle, hello, cheeky, playing (gamepad), resting (asleep, joystick down, no play for 7 days), working (holding a save disk), problem and party (year recap). The joystick tilts with the mood. A state change is a short cross-fade; otherwise it is still.
 - **Where it appears:** top of the side rail, startup window, empty states, welcome, What's new, year recap, notifications about saves. Never over a game.
 - **Words:** short, friendly, plain. Warnings stay literal.
 - **Type:** a rounded free font for headings, Segoe UI for body text, a free pixel font only for small accents in Arcade. Each font's licence is checked (SIL OFL expected) and listed in the third-party notices before it is added.

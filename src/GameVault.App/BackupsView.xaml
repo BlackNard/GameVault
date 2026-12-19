@@ -39,7 +39,7 @@
      <ListBox x:Name="HistoryList" MaxHeight="420" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" SelectionChanged="SelectionChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.ScrollUnit="Pixel" AutomationProperties.Name="Completed save backups">
       <ListBox.ItemTemplate>
        <DataTemplate>
-        <Border BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,6">
+        <Border BorderThickness="1" CornerRadius="{DynamicResource AppRadiusSmall}" Padding="14,10" Margin="0,0,0,6">
          <Border.Style>
           <Style TargetType="Border">
            <Setter Property="Background" Value="{DynamicResource AppSurface}"/>

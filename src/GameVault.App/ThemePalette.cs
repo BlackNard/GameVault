@@ -9,6 +9,7 @@ internal static class ThemePalette
     public static void Apply(FrameworkElement element, string theme)
     {
         element.Resources["AppDisabledOpacity"] = SystemParameters.HighContrast ? 1.0 : 0.45;
+        ApplyShape(element, ThemeCatalog.Find(theme).Shape);
         if (SystemParameters.HighContrast)
         {
             element.Resources["AppBackground"] = SystemColors.WindowBrush;
@@ -30,6 +31,7 @@ internal static class ThemePalette
     /// <summary>Puts one theme's colours into the element's resources. Also used by the theme picker to preview a theme inside a small card.</summary>
     public static void ApplyDefinition(FrameworkElement element, ThemeDefinition t)
     {
+        ApplyShape(element, t.Shape);
         element.Resources["AppChrome"] = Brush(t.Chrome);
         element.Resources["AppBackground"] = t.BackgroundGradient is { Count: 3 } g ? Gradient(g[0], g[1], g[2]) : Brush(t.Background);
         element.Resources["AppText"] = Brush(t.Text);
@@ -42,6 +44,15 @@ internal static class ThemePalette
         element.Resources["AppPrimary"] = Brush(t.Primary);
         element.Resources["AppPrimaryText"] = Brush(t.PrimaryText);
         element.Resources["AppWarning"] = Brush(t.Warning);
+    }
+
+    private static void ApplyShape(FrameworkElement element, ThemeShape shape)
+    {
+        var square = shape == ThemeShape.Square;
+        element.Resources["AppRadiusTiny"] = new CornerRadius(square ? 2 : 8);
+        element.Resources["AppRadiusSmall"] = new CornerRadius(square ? 2 : 10);
+        element.Resources["AppRadius"] = new CornerRadius(square ? 4 : 14);
+        element.Resources["AppRadiusLarge"] = new CornerRadius(square ? 4 : 18);
     }
 
     private static LinearGradientBrush Gradient(string top, string middle, string bottom)
