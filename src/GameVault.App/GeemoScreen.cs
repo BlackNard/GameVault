@@ -25,12 +25,14 @@ public sealed class GeemoScreen : UserControl
     internal Func<bool> Animate { get; set; } = () => Motion.Enabled;
     internal string Shown => typed.Text;
 
-    public GeemoScreen()
+    public GeemoScreen() : this(true) { }
+
+    public GeemoScreen(bool mascot)
     {
         Focusable = false;
         var text = new TextBlock { FontSize = 17, LineHeight = 22, MaxHeight = 44, LineStackingStrategy = LineStackingStrategy.BlockLineHeight, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis };
         text.Inlines.Add(typed); text.Inlines.Add(rest);
-        text.SetResourceReference(TextElement.FontFamilyProperty, "AppTitleFont");
+        text.SetResourceReference(TextElement.FontFamilyProperty, "AppGeemoFont");
         var contrast = SystemParameters.HighContrast;
         text.Foreground = contrast ? SystemColors.WindowTextBrush : Frozen(0xE9, 0xC0, 0x78, 0xFF);
         var inside = new Grid();
@@ -47,7 +49,7 @@ public sealed class GeemoScreen : UserControl
         var row = new DockPanel();
         var geemo = new Image { Source = GeemoArt.Draw(GeemoMood.Idle), Width = 44, Height = 52, Margin = new Thickness(0, 0, 10, 0) };
         DockPanel.SetDock(geemo, Dock.Left);
-        row.Children.Add(geemo);
+        if (mascot) row.Children.Add(geemo);
         row.Children.Add(screen);
         Content = row;
         timer.Tick += (_, _) => Type(TypingRules.Visible(clock.Elapsed, line.Length));

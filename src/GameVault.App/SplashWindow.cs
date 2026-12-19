@@ -13,7 +13,7 @@ namespace GameVault.App;
 public sealed class SplashWindow : Window
 {
     private bool closed;
-    private readonly TextBlock status = new() { Text = "Loading your library…", Margin = new Thickness(0, 6, 0, 18), HorizontalAlignment = HorizontalAlignment.Center };
+    private readonly GeemoScreen status = new(mascot: false) { Margin = new Thickness(0, 10, 0, 18), HorizontalAlignment = HorizontalAlignment.Center };
 
     public SplashWindow(string theme, bool reduceMotion)
     {
@@ -25,10 +25,10 @@ public sealed class SplashWindow : Window
         ShowInTaskbar = false;
         ShowActivated = false;
         Width = 460;
-        Height = 320;
+        Height = 360;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         AutomationProperties.SetName(this, "GameVault is starting");
 
         var frame = new Border { BorderThickness = new Thickness(1), Margin = new Thickness(8) };
@@ -36,11 +36,16 @@ public sealed class SplashWindow : Window
         frame.SetResourceReference(Border.BackgroundProperty, "AppBackground");
         frame.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
-        stack.Children.Add(new Image { Source = GeemoArt.Draw(GeemoMood.Hello), Width = 132, Height = 132, HorizontalAlignment = HorizontalAlignment.Center });
+        var lift = new TranslateTransform();
+        stack.Children.Add(new Image { Source = GeemoArt.Draw(GeemoMood.Hello), Width = 132, Height = 132, HorizontalAlignment = HorizontalAlignment.Center, RenderTransform = lift });
+        var moving = !reduceMotion && SystemParameters.ClientAreaAnimation;
+        // Loading is not idle, so Geemo may hop while it lasts.
+        if (moving) lift.BeginAnimation(TranslateTransform.YProperty, new System.Windows.Media.Animation.DoubleAnimation(0, -9, TimeSpan.FromMilliseconds(380)) { AutoReverse = true, RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever, EasingFunction = new System.Windows.Media.Animation.QuadraticEase() });
+        status.Animate = () => moving;
+        status.Say("Loading your library…");
         var name = new TextBlock { Text = "GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0) }.AsTitle();
         name.SetResourceReference(TextBlock.ForegroundProperty, "AppText");
         stack.Children.Add(name);
-        status.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
         stack.Children.Add(status);
         var bar = new ProgressBar { Width = 160, Height = 3, IsIndeterminate = !reduceMotion, Value = reduceMotion ? 100 : 0, Maximum = 100, Focusable = false, BorderThickness = new Thickness(0) };
         bar.SetResourceReference(ForegroundProperty, "AppPrimary");
@@ -52,7 +57,7 @@ public sealed class SplashWindow : Window
 
     public bool IsClosed => closed;
 
-    public void ShowStatus(string text) => status.Text = text;
+    public void ShowStatus(string text) => status.Say(text);
 
     /// <summary>Closes the window once; calling it again (for example from a failure path) does nothing.</summary>
     public void CloseOnce()

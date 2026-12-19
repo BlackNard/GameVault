@@ -93,14 +93,29 @@ public partial class MainWindow
         }, DispatcherPriority.Loaded);
     }
 
-    private void PixelFontChanged(object sender, RoutedEventArgs e)
+    private (System.Windows.Controls.CheckBox Choice, FontArea Area)[] FontChoices =>
+        [(FontTitlesChoice, FontArea.Titles), (FontControlsChoice, FontArea.Controls), (FontTextChoice, FontArea.Text), (FontGeemoChoice, FontArea.Geemo)];
+
+    private void ShowFontChoices()
+    {
+        var was = initializing; initializing = true;
+        foreach (var (choice, area) in FontChoices) choice.IsChecked = !AppFonts.Plain.Contains(area);
+        initializing = was;
+    }
+
+    private void FontChoiceChanged(object sender, RoutedEventArgs e)
     {
         if (initializing) return;
-        var on = PixelFontChoice.IsChecked == true;
-        try { PixelFontPreference.Set(paths, on); AppFonts.Apply(Application.Current.Resources, on); }
+        var (choice, area) = FontChoices.Single(c => ReferenceEquals(c.Choice, sender));
+        try
+        {
+            FontPreference.Set(paths, area, choice.IsChecked == true);
+            AppFonts.Plain = FontPreference.Plain(paths);
+            ThemePalette.Apply(this, settings.Theme);
+        }
         catch (Exception error) when (IsExpected(error) || error is System.IO.IOException)
         {
-            initializing = true; PixelFontChoice.IsChecked = PixelFontPreference.IsOn(paths); initializing = false;
+            ShowFontChoices();
             ShowToast("Could not save the setting", error.Message, true);
         }
     }

@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using GameVault.Core;
 
 namespace GameVault.App.Tests;
 
@@ -35,14 +36,36 @@ public sealed class GeemoFontTests
     });
 
     [Fact]
-    public void PixelSettingSwapsOnlyTheTitleFont() => Sta(() =>
+    public void OnlyTheRetroThemesUsePixelLettersAndEveryFontExists() => Sta(() =>
     {
-        var resources = new ResourceDictionary();
-        resources.MergedDictionaries.Add(Styles());
-        AppFonts.Apply(resources, false);
-        Assert.Same(resources["AppBodyFont"], resources["AppTitleFont"]);
-        AppFonts.Apply(resources, true);
-        Assert.Same(resources["AppPixelFont"], resources["AppTitleFont"]);
+        Assert.Equal(["Retro night", "Arcade"], ThemeCatalog.All.Where(t => t.Font == ThemeFonts.Pixel).Select(t => t.Id));
+        Assert.All(ThemeCatalog.All, theme => Assert.NotEmpty(AppFonts.Family(theme.Font).GetTypefaces()));
+        var installed = Fonts.SystemFontFamilies.SelectMany(f => f.FamilyNames.Values).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Assert.All(ThemeCatalog.All.Select(t => t.Font).Where(f => f is not (ThemeFonts.Pixel or ThemeFonts.Round or ThemeFonts.System or "Bahnschrift SemiCondensed" or "Sitka Text" or "Sitka Display")),
+            font => Assert.Contains(font, installed));
+    });
+
+    [Fact]
+    public void APlainPartGetsTheRoundFontAndTheRestKeepTheThemes() => Sta(() =>
+    {
+        var before = AppFonts.Plain;
+        try
+        {
+            AppFonts.Plain = new HashSet<FontArea> { FontArea.Text };
+            var resources = new ResourceDictionary();
+            AppFonts.Apply(resources, ThemeCatalog.Find("Retro night"));
+            Assert.Contains("Nunito", ((FontFamily)resources["AppBodyFont"]).Source);
+            foreach (var key in new[] { "AppTitleFont", "AppControlFont", "AppGeemoFont" }) Assert.Contains("Pixelify", ((FontFamily)resources[key]).Source);
+        }
+        finally { AppFonts.Plain = before; }
+    });
+
+    [Fact]
+    public void EveryNamedButtonStyleSaysWhichFontItUses() => Sta(() =>
+    {
+        var styles = Styles();
+        foreach (var key in new[] { "ChipRadio", "TabRadio", "ChipButton", "TabLink", "RailButton", "TitleIconButton", "TitlePillButton", "HeroIconButton" })
+            Assert.Contains(((Style)styles[key]).Setters.OfType<Setter>(), s => s.Property == Control.FontFamilyProperty);
     });
 
     [Fact]
@@ -50,7 +73,7 @@ public sealed class GeemoFontTests
     {
         var app = Path.Combine(Root(), "src", "GameVault.App");
         var offenders = Directory.EnumerateFiles(app, "*", SearchOption.AllDirectories)
-            .Where(f => (f.EndsWith(".cs") || f.EndsWith(".xaml")) && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.EndsWith("PdfNoteWriter.cs") && !f.EndsWith("Styles.xaml"))
+            .Where(f => (f.EndsWith(".cs") || f.EndsWith(".xaml")) && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.EndsWith("PdfNoteWriter.cs") && !f.EndsWith("Styles.xaml") && !f.EndsWith("AppFonts.cs") && !f.EndsWith("ThemeFonts.cs"))
             .Where(f => File.ReadAllText(f).Contains("Segoe UI")).Select(Path.GetFileName).ToList();
         Assert.Empty(offenders);
         Assert.DoesNotContain("Setter Property=\"FontFamily\" Value=\"Segoe UI", File.ReadAllText(Path.Combine(app, "Styles.xaml")));

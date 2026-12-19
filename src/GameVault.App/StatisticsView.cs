@@ -287,7 +287,7 @@ public sealed partial class StatisticsView : UserControl
         var caption = Muted(label);
         caption.FontSize = 12;
         panel.Children.Add(caption);
-        panel.Children.Add(new TextBlock { Text = value, FontSize = 22, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 2, 0, 0) }.AsTitle());
+        panel.Children.Add(new TextBlock { Text = value, FontSize = 22, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 2, 0, 0) });
         if (detail is not null) { var small = Muted(detail); small.FontSize = 12; panel.Children.Add(small); }
         var card = new Border { Child = panel, CornerRadius = new CornerRadius(10), BorderThickness = new Thickness(1), Padding = new Thickness(16, 10, 16, 10), Margin = new Thickness(0, 0, 12, 10), MinWidth = 150 };
         card.SetResourceReference(Border.BorderBrushProperty, "AppLine");

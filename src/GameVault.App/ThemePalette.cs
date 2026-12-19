@@ -10,6 +10,7 @@ internal static class ThemePalette
     {
         element.Resources["AppDisabledOpacity"] = SystemParameters.HighContrast ? 1.0 : 0.45;
         ApplyShape(element, ThemeCatalog.Find(theme).Shape);
+        AppFonts.Apply(element.Resources, ThemeCatalog.Find(theme));
         if (SystemParameters.HighContrast)
         {
             element.Resources["AppBackground"] = SystemColors.WindowBrush;
@@ -33,6 +34,7 @@ internal static class ThemePalette
     public static void ApplyDefinition(FrameworkElement element, ThemeDefinition t)
     {
         ApplyShape(element, t.Shape);
+        AppFonts.Apply(element.Resources, t);
         element.Resources["AppChrome"] = Brush(t.Chrome);
         element.Resources["AppBackground"] = t.BackgroundGradient is { Count: 3 } g ? Gradient(g[0], g[1], g[2]) : Brush(t.Background);
         element.Resources["AppText"] = Brush(t.Text);
