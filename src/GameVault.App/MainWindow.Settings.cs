@@ -1,3 +1,4 @@
+using GameVault.Infrastructure.Storage;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -90,6 +91,18 @@ public partial class MainWindow
             target.BringIntoView();
             if (!target.Focus()) target.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
         }, DispatcherPriority.Loaded);
+    }
+
+    private void PixelFontChanged(object sender, RoutedEventArgs e)
+    {
+        if (initializing) return;
+        var on = PixelFontChoice.IsChecked == true;
+        try { PixelFontPreference.Set(paths, on); AppFonts.Apply(Application.Current.Resources, on); }
+        catch (Exception error) when (IsExpected(error) || error is System.IO.IOException)
+        {
+            initializing = true; PixelFontChoice.IsChecked = PixelFontPreference.IsOn(paths); initializing = false;
+            ShowToast("Could not save the setting", error.Message, true);
+        }
     }
 
     private async void ReduceMotionChanged(object sender, RoutedEventArgs e)

@@ -45,14 +45,14 @@ public sealed class StoreImportView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
-        header.Children.Add(new TextBlock { Text = "Add installed games", FontSize = 26, FontWeight = FontWeights.SemiBold });
+        header.Children.Add(new TextBlock { Text = "Add installed games", FontSize = 26, FontWeight = FontWeights.SemiBold }.AsTitle());
         header.Children.Add(summary);
         root.Children.Add(header);
         var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, Content = list };

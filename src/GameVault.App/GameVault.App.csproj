@@ -36,5 +36,11 @@
   </ItemGroup>
   <ItemGroup><Content Include="../../THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><Resource Include="Assets/GameVault.ico" /></ItemGroup>
+  <ItemGroup><Resource Include="Assets/Fonts/*.ttf" /></ItemGroup>
+  <!-- The fonts' licence texts travel with the app. -->
+  <ItemGroup>
+    <Content Include="Assets/Fonts/OFL-Nunito.txt" Link="licenses/fonts/OFL-Nunito.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets/Fonts/OFL-PixelifySans.txt" Link="licenses/fonts/OFL-PixelifySans.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
   <ItemGroup><EmbeddedResource Include="../../scripts/capture-runtime.json" LogicalName="GameVault.CaptureRuntime.json" /></ItemGroup>
 </Project>

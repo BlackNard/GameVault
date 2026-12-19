@@ -150,7 +150,7 @@ public partial class MainWindow
             var caption = Muted(label);
             caption.FontSize = 12;
             panel.Children.Add(caption);
-            panel.Children.Add(new TextBlock { Text = GameOverviewRules.Hours(seconds.Value), FontSize = 22, Margin = new Thickness(0, 2, 0, 0) });
+            panel.Children.Add(new TextBlock { Text = GameOverviewRules.Hours(seconds.Value), FontSize = 22, Margin = new Thickness(0, 2, 0, 0) }.AsTitle());
             var card = new Border { CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 10, 10), MinWidth = 130, Child = panel };
             card.SetResourceReference(Border.BorderBrushProperty, "AppLine");
             card.SetResourceReference(Border.BackgroundProperty, "AppSurface");

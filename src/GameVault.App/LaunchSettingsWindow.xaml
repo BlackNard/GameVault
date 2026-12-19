@@ -1,12 +1,12 @@
 <UserControl x:Class="GameVault.App.LaunchSettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:GameVault.App" Background="{DynamicResource AppBackground}"
-        Foreground="{DynamicResource AppText}" FontFamily="Segoe UI Variable, Segoe UI" FontSize="14">
+        Foreground="{DynamicResource AppText}" FontFamily="{DynamicResource AppBodyFont}" FontSize="14">
     <Grid Margin="0">
         <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
-                <TextBlock Text="Launch settings" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock FontFamily="{DynamicResource AppTitleFont}" Text="Launch settings" FontSize="26" FontWeight="SemiBold" />
                 <TextBlock x:Name="GameTitle" FontSize="18" Margin="0,8,0,20" TextWrapping="Wrap" />
                 <StackPanel x:Name="Fields">
                     <CheckBox x:Name="UseLaunchExecutable" local:SettingHelp.Text="GameVault detects Steam and Epic installations and starts them through their client. Playtime starts when the game itself is detected. If tracking stops while your game is still running, turn this off and choose the actual game executable below. Store clients may show sign-in or update prompts." Content="Choose the game process automatically" IsChecked="True" Checked="TrackingChoiceChanged" Unchecked="TrackingChoiceChanged" Margin="0,0,0,12" />

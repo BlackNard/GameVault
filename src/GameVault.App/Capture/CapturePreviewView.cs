@@ -32,7 +32,7 @@ public sealed class CapturePreviewView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new Grid();
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });

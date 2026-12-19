@@ -27,7 +27,7 @@ public sealed class SplashWindow : Window
         Width = 460;
         Height = 320;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        FontFamily = new FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         AutomationProperties.SetName(this, "GameVault is starting");
 
@@ -37,7 +37,7 @@ public sealed class SplashWindow : Window
         frame.SetResourceReference(Border.BorderBrushProperty, "AppLine");
         var stack = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center };
         stack.Children.Add(new Image { Source = GeemoArt.Draw(GeemoMood.Hello), Width = 132, Height = 132, HorizontalAlignment = HorizontalAlignment.Center });
-        var name = new TextBlock { Text = "GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0) };
+        var name = new TextBlock { Text = "GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 8, 0, 0) }.AsTitle();
         name.SetResourceReference(TextBlock.ForegroundProperty, "AppText");
         stack.Children.Add(name);
         status.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
