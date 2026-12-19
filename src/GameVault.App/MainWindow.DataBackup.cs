@@ -1,3 +1,4 @@
+using GameVault.Core;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
@@ -39,7 +40,7 @@ public partial class MainWindow
             if (folder is null) return;
             var version = typeof(MainWindow).Assembly.GetName().Version?.ToString() ?? "unknown";
             var zip = await Task.Run(() => DataArchive.CreateAsync(paths, folder, bulky, version));
-            ShowToast("GameVault data backed up", Path.GetFileName(zip), false, "Show in folder", () => Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{zip}\"") { UseShellExecute = true }));
+            ShowToast(voice.Say(GeemoMoment.DataBackedUp), Path.GetFileName(zip), false, "Show in folder", () => Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{zip}\"") { UseShellExecute = true }));
         }
         catch (Exception error) when (IsExpected(error) || error is System.ComponentModel.Win32Exception or System.Runtime.InteropServices.COMException)
         {

@@ -96,6 +96,7 @@ public partial class MainWindow : Window
         InitializeCaptureFeatures();
         InitializeShell();
         InitializeSounds();
+        InitializeTips();
     }
 
     private async void LoadLibrary(object sender, RoutedEventArgs e)
@@ -291,6 +292,7 @@ public partial class MainWindow : Window
     {
         if (stoppingObservation) return;
         SoundForLaunch(state.GameId, state.Phase);
+        if (state.IsActive) HideTip();
         try
         {
             if (state.Phase == LaunchPhase.Running)
@@ -321,7 +323,7 @@ public partial class MainWindow : Window
         {
             var configuration = await launchSettings.LoadAsync(item.Game.Id);
             var dialog = new LaunchSettingsWindow(settings.Theme, item.Game.Profile, launchSettings, configuration);
-            if (await ShowInlineEditorAsync(dialog,h=>dialog.Completed+=h,h=>dialog.Completed-=h)) { OperationNotice.Text = "Launch settings saved."; _ = RefreshPlayActionsAsync(item); }
+            if (await ShowInlineEditorAsync(dialog,h=>dialog.Completed+=h,h=>dialog.Completed-=h)) { OperationNotice.Text = voice.Say(GeemoMoment.LaunchSettingsSaved) + "."; _ = RefreshPlayActionsAsync(item); }
         }
         catch (Exception error) when (IsExpected(error)) { OperationNotice.Text = error.Message; }
         finally { editorOpen = false; EndOperation(); CompleteInlineEditor(); }
@@ -425,7 +427,7 @@ public partial class MainWindow : Window
             Motion.CrossFade(this, () => ThemePalette.Apply(this, theme));
             if (captureOverlay is not null) ThemePalette.Apply(captureOverlay, theme);
             ThemeName.Text = ThemeCatalog.Find(theme).Name;
-            OperationNotice.Text = "Theme saved. It will be restored next time you open GameVault.";
+            OperationNotice.Text = voice.Say(GeemoMoment.ThemeSaved) + ".";
             return null;
         }
         catch (Exception error) when (IsExpected(error)) { return "Could not save the theme. " + error.Message; }

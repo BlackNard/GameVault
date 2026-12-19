@@ -63,7 +63,7 @@ public partial class MainWindow
         current => Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{current.FilePath}\"") { UseShellExecute = true }), "Could not show the file");
 
     private async void CopyCapturePath(CaptureMedia media) => await WithCaptureAsync(media,
-        current => { Clipboard.SetText(current.FilePath); ShowToast("Path copied", Path.GetFileName(current.FilePath)); }, "Could not copy the path");
+        current => { Clipboard.SetText(current.FilePath); ShowToast(voice.Say(GeemoMoment.PathCopied), Path.GetFileName(current.FilePath)); }, "Could not copy the path");
 
     private void OpenCaptureFolderClicked(object sender, RoutedEventArgs e)
     {
@@ -75,7 +75,7 @@ public partial class MainWindow
         try
         {
             var folder = Path.Combine(ProfileFolders.Resolve(paths, game), "Media");
-            if (!Directory.Exists(folder)) { ShowToast("No captures yet", "The folder is created with the first screenshot or recording."); return; }
+            if (!Directory.Exists(folder)) { ShowToast(voice.Say(GeemoMoment.NoCaptures), "The folder is created with the first screenshot or recording."); return; }
             if ((File.GetAttributes(folder) & FileAttributes.ReparsePoint) != 0) throw new IOException("Linked folders are not opened.");
             Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true });
         }
