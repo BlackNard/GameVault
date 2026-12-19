@@ -2,6 +2,18 @@ Third-party components bundled with GameVault
 
 GameVault itself is licensed under the GameVault Source-Available License (all rights reserved), see LICENSE in the project repository. The components below belong to their own owners and are licensed under their own terms.
 
+Nunito (font)
+https://github.com/googlefonts/nunito
+Copyright 2014 The Nunito Project Authors. SIL Open Font License 1.1: licenses/fonts/OFL-Nunito.txt
+
+Pixelify Sans (font)
+https://github.com/eifetx/Pixelify-Sans
+Copyright 2021 The Pixelify Sans Project Authors. SIL Open Font License 1.1: licenses/fonts/OFL-PixelifySans.txt
+
+Space Mono (font)
+https://github.com/googlefonts/spacemono
+Copyright 2016 The Space Mono Project Authors. SIL Open Font License 1.1: licenses/fonts/OFL-SpaceMono.txt
+
 PDFsharp 6.2.3
 https://github.com/empira/PDFsharp/tree/v6.2.3
 Pinned to this MIT-licensed release. License terms for later versions may differ.

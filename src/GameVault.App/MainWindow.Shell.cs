@@ -215,6 +215,7 @@ public partial class MainWindow
         var running = launches.GetActiveStates().FirstOrDefault(s => s.Phase == LaunchPhase.Running);
         ShowRailMood(running is not null);
         UpdateContinuePlay();
+        UpdateGeemo();
         if (running is null)
         {
             nowPlayingGame = null;

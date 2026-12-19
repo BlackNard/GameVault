@@ -27,10 +27,10 @@ public sealed class FormView : UserControl
         SetResourceReference(BackgroundProperty, "AppBackground");
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         ThemePalette.Apply(this, theme);
         var root = new DockPanel();
-        var heading = new TextBlock { Text = title, FontSize = 24, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 16) };
+        var heading = new TextBlock { Text = title, FontSize = 24, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 16) }.AsTitle();
         DockPanel.SetDock(heading, Dock.Top);
         root.Children.Add(heading);
         var footer = new DockPanel { Margin = new Thickness(0, 16, 0, 0) };

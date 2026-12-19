@@ -334,7 +334,7 @@ public sealed partial class ListsView : UserControl
             header.Children.Add(button);
         }
         header.Children.Add(new TextBlock { Text = title, FontSize = 30, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, MaxWidth = 700,
-            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 18, 0) });
+            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 18, 0) }.AsTitle());
         return header;
     }
 

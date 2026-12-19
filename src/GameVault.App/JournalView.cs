@@ -30,7 +30,7 @@ public sealed class JournalView : UserControl
     public JournalView()
     {
         var page = new StackPanel { MinWidth = 640, MaxWidth = 860, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 32) };
-        page.Children.Add(new TextBlock { Text = "Journal", FontSize = 30, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 14) });
+        page.Children.Add(new TextBlock { Text = "Journal", FontSize = 30, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 14) }.AsTitle());
         var filters = new WrapPanel();
         AutomationProperties.SetName(gameChoice, "Game");
         AutomationProperties.SetName(monthChoice, "Period");

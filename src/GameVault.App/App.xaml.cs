@@ -138,6 +138,7 @@ public partial class App : Application
         AppDomain.CurrentDomain.UnhandledException += (_, args) => AppLog.Error("Unhandled error", args.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (_, args) => { AppLog.Error("Unobserved background task error", args.Exception); args.SetObserved(); };
         SplashWindow? splash = null;
+        AppFonts.Plain = FontPreference.Plain(paths);
         var splashShownAt = DateTimeOffset.UtcNow;
         try
         {

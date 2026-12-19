@@ -56,7 +56,8 @@ public sealed class ThemeTests
         Assert.True(ThemeCatalog.IsKnown("Midnight") && ThemeCatalog.IsKnown("Cosy cream") && ThemeCatalog.IsKnown("Arcade"));
         Assert.Equal(18, ThemeCatalog.All.Count);
         Assert.Equal(ThemeShape.Square, ThemeCatalog.Find("Arcade").Shape);
-        Assert.All(ThemeCatalog.All.Where(t => t.Id != "Arcade"), t => Assert.Equal(ThemeShape.Soft, t.Shape));
+        Assert.Equal(ThemeShape.Screen, ThemeCatalog.Find("Retro night").Shape);
+        Assert.All(ThemeCatalog.All.Where(t => t.Id is not ("Arcade" or "Retro night")), t => Assert.Equal(ThemeShape.Soft, t.Shape));
         Assert.Equal(ThemeCatalog.DefaultId, AppSettings.Default.Theme);
     }
 
@@ -111,7 +112,7 @@ public sealed class ThemeTests
             ThemePalette.Apply(element, theme);
             return [.. new[] { "AppRadiusTiny", "AppRadiusSmall", "AppRadius", "AppRadiusLarge" }.Select(k => ((CornerRadius)element.Resources[k]).TopLeft)];
         }
-        Assert.Equal([8, 10, 14, 18], Radii("Retro night"));
+        Assert.Equal([4, 6, 6, 8], Radii("Retro night"));
         Assert.Equal([8, 10, 14, 18], Radii("Midnight"));
         Assert.Equal([2, 2, 4, 4], Radii("Arcade"));
     });

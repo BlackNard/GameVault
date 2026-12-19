@@ -21,14 +21,14 @@ public sealed class WelcomeView : UserControl
         Embedded = embedded;
         SetResourceReference(ForegroundProperty, "AppText");
         FontSize = 14;
-        FontFamily = new System.Windows.Media.FontFamily("Segoe UI Variable, Segoe UI");
+        SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "AppBodyFont");
         if (!embedded)
         {
             SetResourceReference(BackgroundProperty, "AppBackground");
             ThemePalette.Apply(this, theme);
         }
         var root = new StackPanel { MaxWidth = 560, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(embedded ? 0 : 8) };
-        root.Children.Add(new TextBlock { Text = "Welcome to GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        root.Children.Add(new TextBlock { Text = "Welcome to GameVault", FontSize = 28, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
         var intro = new TextBlock
         {
             Text = "Your games, saves and notes live on this PC. Start by adding the games you play. You can always do more later.",
@@ -68,7 +68,7 @@ public sealed class WelcomeView : UserControl
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(40) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var icon = new TextBlock { Text = glyph, FontFamily = new System.Windows.Media.FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 22, VerticalAlignment = VerticalAlignment.Center };
+        var icon = new TextBlock { Text = glyph, FontFamily = new System.Windows.Media.FontFamily("Segoe Fluent Icons, Segoe MDL2 Assets"), FontSize = 22, VerticalAlignment = VerticalAlignment.Center }.AsTitle();
         icon.SetResourceReference(TextBlock.ForegroundProperty, "AppAccent");
         grid.Children.Add(icon);
         var text = new StackPanel { Margin = new Thickness(4, 0, 12, 0) };

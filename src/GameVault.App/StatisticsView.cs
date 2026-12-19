@@ -46,7 +46,7 @@ public sealed partial class StatisticsView : UserControl
     public StatisticsView()
     {
         var page = new StackPanel { MaxWidth = 960, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 32) };
-        page.Children.Add(new TextBlock { Text = "Statistics", FontSize = 30, FontWeight = FontWeights.SemiBold });
+        page.Children.Add(new TextBlock { Text = "Statistics", FontSize = 30, FontWeight = FontWeights.SemiBold }.AsTitle());
         notice.Margin = new Thickness(0, 6, 0, 16);
         page.Children.Add(notice);
         recapButton.SetResourceReference(StyleProperty, "PrimaryButton");

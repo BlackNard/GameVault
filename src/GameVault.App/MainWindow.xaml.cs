@@ -73,6 +73,7 @@ public partial class MainWindow : Window
         Motion.ReduceMotion = settings.ReduceMotion;
         ReduceMotionChoice.IsChecked = settings.ReduceMotion;
         WatchSavesSwitch.IsChecked = SaveWatchSetting.IsOn(paths);
+        ShowFontChoices();
         CloseToTrayChoice.IsChecked=settings.CloseToTray;BackupNotificationsChoice.IsChecked=settings.NotifyBackupFailures;CheckForUpdatesChoice.IsChecked=settings.CheckForUpdates;AutoUpdateChoice.IsChecked=settings.AutoUpdate;
         MinHeight = Math.Min(MinHeight, SystemParameters.WorkArea.Height);
         MinWidth = Math.Min(MinWidth, SystemParameters.WorkArea.Width);
@@ -160,6 +161,7 @@ public partial class MainWindow : Window
         SyncChips();
         UpdateFilterButtons();
         UpdateContinueRow();
+        UpdateGeemo();
     }
 
     private Guid playStateGame;
@@ -207,6 +209,7 @@ public partial class MainWindow : Window
             LaunchNotice.Text = launch.Message;
             ShowPlayState(profile.Id, stoppingGames.Contains(profile.Id) ? "Stopping…" : launch.Phase switch { LaunchPhase.Starting => "Starting…", LaunchPhase.Running => "Stop", _ => "Play" });
         }
+        UpdateGeemo();
         UpdateTagsUi(item);
         _ = RefreshAboutAsync(item);
         _ = RefreshPlayActionsAsync(item);

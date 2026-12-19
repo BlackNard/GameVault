@@ -35,6 +35,10 @@ public static class SettingsCatalog
     [
         new(Appearance, "Color theme", "BrowseThemesButton", "themes colour look dark skin appearance preview every theme"),
         new(Appearance, "Reduce motion", "ReduceMotionChoice", "animation animations motion transitions fade slide windows accessibility"),
+        new(Appearance, "Theme font on titles", "FontTitlesChoice", "font pixel retro letters titles headings plain theme"),
+        new(Appearance, "Theme font on buttons and menus", "FontControlsChoice", "font pixel retro letters buttons menus tabs plain theme"),
+        new(Appearance, "Theme font on text", "FontTextChoice", "font pixel retro letters text labels numbers eyes plain theme"),
+        new(Appearance, "Theme font on Geemo's screen", "FontGeemoChoice", "font pixel retro letters geemo screen plain theme"),
         new(General, "Keep running in the tray", "CloseToTrayChoice", "close minimise minimize background tray tracking window closing leaves it tracking"),
         new(General, "Backup notifications", "BackupNotificationsChoice", "notify alerts bell attention failed"),
         new(Library, "Game information sources", "MetadataSources", "metadata description steam gog wikidata howlongtobeat providers lookup automatic look up information automatically cover automatically titles sent only fill empty never replaced install size on disk"),
