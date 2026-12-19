@@ -32,7 +32,7 @@ public sealed class GeemoArtTests
     public void EveryMoodHasItsOwnFace() => OnSta(() =>
     {
         var faces = Enum.GetValues<GeemoMood>().Select(m => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Render(m, 96)))).ToArray();
-        Assert.Equal(6, faces.Length);
+        Assert.Equal(8, faces.Length);
         Assert.Equal(faces.Length, faces.Distinct().Count());
     });
 
