@@ -42,6 +42,27 @@ GameVault has grown from keeping saves into a launcher for PC players' offline g
 - **Words:** short, friendly, plain. Warnings stay literal.
 - **Type:** a rounded free font for headings, Segoe UI for body text, a free pixel font only for small accents in Arcade. Each font's licence is checked (SIL OFL expected) and listed in the third-party notices before it is added.
 
+## Geemo as a character
+
+Owner's requirement: Geemo is part of almost every interaction, so using the app feels like dealing with Geemo.
+
+**Voice.** Geemo speaks in the first person in messages, notifications, empty states, welcome, confirmations, What's new and the year recap ("I found your Frostpunk saves and backed them up."). Rules:
+
+- The fact comes first, in plain words: which game, what happened, what the choice does. Character is the flavour around it, never instead of it.
+- Warnings and anything deleted, replaced, sent or forced (restore, remove, Force stop, updates) stay direct; no jokes there or in errors.
+- Short. No baby talk, no guilt ("you haven't played in a week"), no line that must be read twice.
+- Button and field labels stay ordinary words ("Play", "Back up now"), so the app is scannable.
+- Common messages have a few variants; the words live in one place (`Core`), where tests check length and that names and numbers are present.
+
+**Sounds.** Short soft retro blips for button presses, tab and menu changes, toggles and dialogs, and distinct little tunes for game start, saves backed up, a notice, a problem and the year recap. Rules:
+
+- Made for Geemo by a script in the repository (synthesised), so no licence or cost.
+- Settings: **Geemo sounds** (on by default), a volume, and a separate switch for click sounds, so notices can stay audible without clicks.
+- Silent while a game runs and while GameVault is not the focused window; no sound for hovering or typing; never the only signal of anything.
+- Loaded once and played without delaying the click.
+
+**Motion.** Buttons, tabs and menus get a small press or pop in Geemo's style, through `Motion`, so Reduce motion turns it off.
+
 ## Looks
 
 A theme supplies colours and, new, a shape (corner size) and accent type. Everything else is shared.
@@ -85,8 +106,10 @@ Installed copies (0.1.x) accept an update only as `GameVault-Setup-<version>-win
 4. Game page.
 5. Remaining screens and dialogs.
 6. Mascot states.
-7. Rename and handover.
-8. Whole-app check, then merge to `main` and release as **0.2.0**.
+7. Geemo's voice: messages, notices, dialogs and empty states.
+8. Sounds, sound settings and press effects.
+9. Rename and handover.
+10. Whole-app check, then merge to `main` and release as **0.2.0**.
 
 ## Testing
 
