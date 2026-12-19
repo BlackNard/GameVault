@@ -6,7 +6,7 @@ using GameVault.Infrastructure.Library;
 
 namespace GameVault.App;
 
-/// <summary>Lists the games found in an old Geemo folder and copies the chosen ones into this library (issue #53). The old folder is only read.</summary>
+/// <summary>Lists the games found in an old GameVault folder and copies the chosen ones into this library (issue #53). The old folder is only read.</summary>
 public sealed class ProfileImportView : UserControl
 {
     private readonly Func<IReadOnlyCollection<Guid>, Task<ImportResult>> import;
@@ -32,7 +32,7 @@ public sealed class ProfileImportView : UserControl
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var header = new StackPanel();
-        header.Children.Add(new TextBlock { Text = "Import from an old Geemo folder", FontSize = 26, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
+        header.Children.Add(new TextBlock { Text = "Import from an old GameVault folder", FontSize = 26, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap }.AsTitle());
         var ready = scan.Candidates.Count(c => c.Status == ImportStatus.Ready);
         var summary = Muted(scan.Candidates.Length == 0
             ? $"No game profiles were found in {scan.ProfilesFolder}."
