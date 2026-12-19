@@ -90,6 +90,8 @@ public partial class MainWindow : Window
         Loaded += StartUpdateCheckLater;
         Loaded += LoadLibrary;
         usedBefore = snapshot.Games.Any() || settings.WelcomeDismissed;
+        tourDue = !TourSeen.Read(paths);
+        Loaded += ShowTourOnFirstStart;
         Loaded += ShowWhatsNewAfterUpdate;
         InitializePerformanceFeatures();
         InitializeRedesign();

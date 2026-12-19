@@ -1,6 +1,6 @@
 namespace GameVault.Core;
 
-public enum GeemoSound { Click, Tab, Toggle, Dialog, GameStart, SavesBackedUp, Notice, Problem, Recap }
+public enum GeemoSound { Click, Tab, Toggle, Dialog, GameStart, SavesBackedUp, Notice, Problem, Recap, Talk }
 
 /// <summary>The player's sound settings. On, with click sounds, at a middle volume until changed.</summary>
 public sealed record SoundSettings(bool On = true, bool Clicks = true, int Volume = 60);

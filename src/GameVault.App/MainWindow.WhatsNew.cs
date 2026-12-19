@@ -26,7 +26,7 @@ public partial class MainWindow
         if (notes.Length > 0) await ShowWhatsNewAsync(notes);
     }
 
-    private bool CanShowWhatsNew() => !(busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this));
+    private bool CanShowWhatsNew() => !(tourDue || tour is not null || busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this));
 
     private async void WhatsNewClicked(object sender, RoutedEventArgs e) => await ShowWhatsNewAsync(ReleaseNotes.UpTo(AppVersionInfo.Current));
 
