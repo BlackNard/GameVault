@@ -36,6 +36,23 @@ public sealed class StatisticsService(AppDataStore store, SteamHoursService stea
         return profile is null ? null : (await ReadAsync(profile, zone).ConfigureAwait(false)).Play;
     }
 
+    /// <summary>Only the dated play of these games, which is quick enough for the library page. Games that cannot be read are left out.</summary>
+    public async Task<GamePlay[]> LoadDaysAsync(IReadOnlyList<Guid> ids, TimeZoneInfo zone)
+    {
+        var games = new List<GamePlay>();
+        foreach (var id in ids)
+        {
+            try
+            {
+                var history = await store.LoadHistoryAsync(id, includeJournals: false).ConfigureAwait(false);
+                if (history.Game.Profile.Value is { } profile && history.Game.Statistics.Value is not null)
+                    games.Add(PlayStatistics.FromHistory(profile.Name, profile.IsArchived, history, zone, 0));
+            }
+            catch (Exception error) when (IsReadError(error)) { }
+        }
+        return [.. games];
+    }
+
     private async Task<(GamePlay? Play, long SteamSeconds)> ReadAsync(GameProfile profile, TimeZoneInfo zone)
     {
         var id = profile.Id;

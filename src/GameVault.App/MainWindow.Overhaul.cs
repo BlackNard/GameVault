@@ -31,12 +31,6 @@ public partial class MainWindow
             if ((string?)item.Tag == tag) { StatusFilter.SelectedItem = item; break; }
     }
 
-    private void RemovedChipChanged(object sender, RoutedEventArgs e)
-    {
-        if (initializing || syncingChips) return;
-        RemovedFilter.IsChecked = ChipRemoved.IsChecked;
-    }
-
     /// <summary>The chips for Backlog, Abandoned and Retired appear once a game has that status, so the row stays short.</summary>
     private void ShowStatusChips()
     {
@@ -54,7 +48,6 @@ public partial class MainWindow
         {
             var tag = (StatusFilter.SelectedItem as ComboBoxItem)?.Tag as string ?? "All";
             foreach (var chip in chips.Children.OfType<RadioButton>()) chip.IsChecked = (string?)chip.Tag == tag;
-            ChipRemoved.IsChecked = RemovedFilter.IsChecked == true;
         }
         finally { syncingChips = false; }
     }
@@ -185,24 +178,6 @@ public partial class MainWindow
     private readonly SavedViewList savedViews = new();
     private bool savedViewsReadOnly;
     private bool savedViewsLoaded;
-
-    // ---------- continue playing ----------
-    private void UpdateContinueRow()
-    {
-        if (ContinueRow is null) return;
-        var plain = Search.Text.Trim().Length == 0 && RemovedFilter.IsChecked != true && ratingFilter == RatingFilters.Any && ((StatusFilter.SelectedItem as ComboBoxItem)?.Tag as string ?? "All") == "All";
-        var picked = plain
-            ? ContinuePlaying.Pick(items.Where(i => i.Game.Profile is { IsArchived: false }).Select(i => i.LastPlayedAt is { } at ? new ContinuePlaying.Entry(i.Game.Id, at) : null)).Select(e => libraryRows[e.GameId]).ToArray()
-            : [];
-        ContinueList.ItemsSource = picked;
-        ContinueRow.Visibility = picked.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
-        foreach (var item in picked) _ = item.LoadRailIconAsync();
-    }
-
-    private async void ContinueOpenClicked(object sender, RoutedEventArgs e)
-    {
-        if (ItemOf(sender) is { } item) await NavigateToAsync(NavRoute.Game(item.Game.Id, "Overview"));
-    }
 
     // ---------- saved views ----------
     private async Task LoadSavedViewsAsync()

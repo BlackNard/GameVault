@@ -41,30 +41,59 @@ public partial class MainWindow
     // ---------- tag and sort filters ----------
     private void UpdateFilterButtons()
     {
-        TagsButton.Content = selectedTags.Count == 0 ? "Tags ▾" : $"Tags ({selectedTags.Count}) ▾";
+        var active = selectedTags.Count + (ratingFilter == RatingFilters.Any ? 0 : 1) + (RemovedFilter.IsChecked == true ? 1 : 0);
+        FilterButton.Content = active == 0 ? "Filter ▾" : $"Filter ({active}) ▾";
+        FilterButton.SetResourceReference(ForegroundProperty, active == 0 ? "AppMuted" : "AppText");
+        FilterButton.SetResourceReference(BorderBrushProperty, active == 0 ? "AppLine" : "AppAccent");
         SortButton.Content = "Sort: " + LibrarySortOrder.Label(sortOrder) + " ▾";
-        RatingButton.Content = (ratingFilter == RatingFilters.Any ? "Rating" : RatingFilters.Label(ratingFilter)) + " ▾";
-        RatingButton.Visibility = items.Any(i => i.Game.Rating > 0) || ratingFilter != RatingFilters.Any ? Visibility.Visible : Visibility.Collapsed;
-        TagsButton.Visibility = TagRules.AllTags(gameTags.Values).Length > 0 || selectedTags.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void TagsButtonClicked(object sender, RoutedEventArgs e)
+    /// <summary>Rating, tags and removed games in one menu. Ratings and tags are listed once there are any.</summary>
+    private void FilterButtonClicked(object sender, RoutedEventArgs e)
     {
-        var menu = new ContextMenu { PlacementTarget = TagsButton, Placement = PlacementMode.Bottom, StaysOpen = false };
-        foreach (var tag in TagRules.AllTags(gameTags.Values).Union(selectedTags, StringComparer.OrdinalIgnoreCase).OrderBy(t => t, StringComparer.OrdinalIgnoreCase))
+        var menu = new ContextMenu { PlacementTarget = FilterButton, Placement = PlacementMode.Bottom };
+        void Apply() => ApplyFilters((GameList.SelectedItem as LibraryItemView)?.Game.Id);
+        if (items.Any(i => i.Game.Rating > 0) || ratingFilter != RatingFilters.Any)
         {
-            var captured = tag;
-            var entry = new MenuItem { Header = tag, IsCheckable = true, IsChecked = selectedTags.Contains(tag), StaysOpenOnClick = true };
-            entry.Click += (_, _) =>
+            var rating = new MenuItem { Header = "Rating" };
+            foreach (var filter in RatingFilters.All)
             {
-                if (entry.IsChecked) selectedTags.Add(captured); else selectedTags.Remove(captured);
-                ApplyFilters((GameList.SelectedItem as LibraryItemView)?.Game.Id);
-            };
-            menu.Items.Add(entry);
+                var captured = filter;
+                var entry = new MenuItem { Header = RatingFilters.Label(filter), IsChecked = filter == ratingFilter };
+                entry.Click += (_, _) => { ratingFilter = captured; Apply(); };
+                rating.Items.Add(entry);
+            }
+            menu.Items.Add(rating);
         }
-        var clear = new MenuItem { Header = "Clear tag filter", IsEnabled = selectedTags.Count > 0 };
-        clear.Click += (_, _) => { selectedTags.Clear(); ApplyFilters((GameList.SelectedItem as LibraryItemView)?.Game.Id); };
-        menu.Items.Add(clear);
+        var all = TagRules.AllTags(gameTags.Values).Union(selectedTags, StringComparer.OrdinalIgnoreCase).OrderBy(t => t, StringComparer.OrdinalIgnoreCase).ToArray();
+        if (all.Length > 0)
+        {
+            var tags = new MenuItem { Header = "Tags" };
+            foreach (var tag in all)
+            {
+                var captured = tag;
+                var entry = new MenuItem { Header = tag, IsCheckable = true, IsChecked = selectedTags.Contains(tag), StaysOpenOnClick = true };
+                entry.Click += (_, _) => { if (entry.IsChecked) selectedTags.Add(captured); else selectedTags.Remove(captured); Apply(); };
+                tags.Items.Add(entry);
+            }
+            menu.Items.Add(tags);
+        }
+        var removed = new MenuItem { Header = "Removed games", IsChecked = RemovedFilter.IsChecked == true, ToolTip = "Show removed games (their data is kept)" };
+        removed.Click += (_, _) => RemovedFilter.IsChecked = RemovedFilter.IsChecked != true;
+        menu.Items.Add(removed);
+        if (selectedTags.Count > 0 || ratingFilter != RatingFilters.Any || RemovedFilter.IsChecked == true)
+        {
+            var clear = new MenuItem { Header = "Clear filters" };
+            clear.Click += (_, _) =>
+            {
+                initializing = true;
+                try { selectedTags.Clear(); ratingFilter = RatingFilters.Any; RemovedFilter.IsChecked = false; }
+                finally { initializing = false; }
+                Apply();
+            };
+            menu.Items.Add(new Separator());
+            menu.Items.Add(clear);
+        }
         menu.IsOpen = true;
     }
 
@@ -127,13 +156,12 @@ public partial class MainWindow
         if (ChipsPanel is null) return;
         foreach (var chip in presetChips) ChipsPanel.Children.Remove(chip);
         presetChips.Clear();
-        var insertAt = ChipsPanel.Children.IndexOf(ViewsButton);
         foreach (var view in savedViews.Views)
         {
             var captured = view;
             var chip = new Button { Content = view.Name, Style = (Style)FindResource("ChipButton"), ToolTip = "Saved view: " + view.Name };
             chip.Click += (_, _) => ApplySavedView(captured);
-            ChipsPanel.Children.Insert(insertAt++, chip);
+            ChipsPanel.Children.Add(chip);
             presetChips.Add(chip);
         }
     }
