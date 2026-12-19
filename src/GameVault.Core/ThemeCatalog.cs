@@ -1,5 +1,8 @@
 namespace GameVault.Core;
 
+/// <summary>Corner style: rounded, or square like pixel art.</summary>
+public enum ThemeShape { Soft, Square }
+
 /// <summary>
 /// One colour theme as plain data: adding a theme means adding one entry to <see cref="ThemeCatalog.All"/>.
 /// Colours are "#rrggbb". When <see cref="BackgroundGradient"/> is set (three stops, top to bottom) it replaces the flat
@@ -9,7 +12,7 @@ public sealed record ThemeDefinition(
     string Id, string Name, string Tagline,
     string Chrome, string Background, string Text, string Muted, string Surface, string Raised,
     string Line, string Accent, string Primary, string PrimaryText, string Warning,
-    IReadOnlyList<string>? BackgroundGradient = null, string? Glow = null)
+    IReadOnlyList<string>? BackgroundGradient = null, string? Glow = null, ThemeShape Shape = ThemeShape.Soft)
 {
     /// <summary>The colour of the light around a hovered game card: the theme's own, or its accent.</summary>
     public string GlowColor => Glow ?? Accent;
@@ -18,11 +21,20 @@ public sealed record ThemeDefinition(
 /// <summary>Every theme the app offers, in the order the picker shows them. The saved theme name is the <see cref="ThemeDefinition.Id"/>.</summary>
 public static class ThemeCatalog
 {
-    public const string DefaultId = "Midnight";
+    public const string DefaultId = "Retro night";
 
     public static IReadOnlyList<ThemeDefinition> All { get; } =
     [
-        new("Midnight", "Midnight", "Calm navy blue. The default.",
+        new("Retro night", "Retro night", "Geemo's own: deep plum, cream and coral. The default.",
+            Chrome: "#1b1528", Background: "#241c33", Text: "#fff7e8", Muted: "#cfc3e0", Surface: "#2e2442", Raised: "#3b2f4f",
+            Line: "#6a5a8a", Accent: "#ffd36e", Primary: "#ff8a70", PrimaryText: "#241c33", Warning: "#ffc5aa", Glow: "#ff8a70"),
+        new("Cosy cream", "Cosy cream", "Warm paper, terracotta and sage. A light look.",
+            Chrome: "#efe2c6", Background: "#f8efdc", Text: "#2b1d15", Muted: "#574336", Surface: "#fff7e8", Raised: "#eadcc0",
+            Line: "#b59f7c", Accent: "#8f3420", Primary: "#a8432c", PrimaryText: "#fff7e8", Warning: "#7c3308"),
+        new("Arcade", "Arcade", "Navy with bright pink and mint, square like pixels.",
+            Chrome: "#0b1126", Background: "#0f1730", Text: "#f2f5ff", Muted: "#b6c2e6", Surface: "#17213f", Raised: "#1d2a52",
+            Line: "#47589a", Accent: "#5cf2c4", Primary: "#ff5d8f", PrimaryText: "#160a14", Warning: "#ffc93c", Shape: ThemeShape.Square),
+        new("Midnight", "Midnight", "Calm navy blue.",
             Chrome: "#111822", Background: "#131b26", Text: "#edf2f8", Muted: "#adbdcf", Surface: "#1c2838", Raised: "#26364a",
             Line: "#48607d", Accent: "#b6ceff", Primary: "#b6ceff", PrimaryText: "#131b26", Warning: "#ffc6ab"),
         new("Crimson", "Crimson", "Red and black.",

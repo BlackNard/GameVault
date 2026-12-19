@@ -25,7 +25,7 @@ public sealed class SplashRulesTests : IDisposable
     }
 
     [Fact]
-    public void Preferences_are_read_tolerantly_and_default_to_shown_midnight_and_animated()
+    public void Preferences_are_read_tolerantly_and_default_to_shown_retro_night_and_animated()
     {
         Assert.Equal(SplashPreferences.Default, SplashPreferences.Parse(null));
         Assert.Equal(SplashPreferences.Default, SplashPreferences.Parse(""));
@@ -34,8 +34,8 @@ public sealed class SplashRulesTests : IDisposable
         Assert.Equal(SplashPreferences.Default, SplashPreferences.Parse("{\"schemaVersion\":1}"));
         var full = SplashPreferences.Parse("{\"schemaVersion\":1,\"theme\":\"Vice City\",\"reduceMotion\":true,\"showSplash\":false}");
         Assert.Equal(new SplashPreferences("Vice City", true), full);      // an old "showSplash": false is ignored
-        Assert.Equal("Midnight", SplashPreferences.Parse("{\"theme\":\"No such theme\"}").Theme);
-        Assert.Equal("Midnight", SplashPreferences.Parse("{\"theme\":5}").Theme);
+        Assert.Equal("Retro night", SplashPreferences.Parse("{\"theme\":\"No such theme\"}").Theme);
+        Assert.Equal("Retro night", SplashPreferences.Parse("{\"theme\":5}").Theme);
     }
 
     [Fact]
