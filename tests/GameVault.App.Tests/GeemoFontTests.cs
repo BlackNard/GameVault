@@ -48,6 +48,7 @@ public sealed class GeemoFontTests
     [Theory]
     [InlineData(ThemeFonts.Pixel, "Pixelify")]
     [InlineData(ThemeFonts.Round, "Nunito")]
+    [InlineData(ThemeFonts.Mono, "Space Mono")]
     public void TheBundledFontIsReallyUsedNotItsFallback(string font, string name) => Sta(() =>
     {
         Styles();
@@ -66,7 +67,8 @@ public sealed class GeemoFontTests
             var resources = new ResourceDictionary();
             AppFonts.Apply(resources, ThemeCatalog.Find("Retro night"));
             Assert.Contains("Nunito", ((FontFamily)resources["AppBodyFont"]).Source);
-            foreach (var key in new[] { "AppTitleFont", "AppControlFont", "AppGeemoFont" }) Assert.Contains("Pixelify", ((FontFamily)resources[key]).Source);
+            foreach (var key in new[] { "AppTitleFont", "AppGeemoFont" }) Assert.Contains("Pixelify", ((FontFamily)resources[key]).Source);
+            Assert.Contains("Space Mono", ((FontFamily)resources["AppControlFont"]).Source);
         }
         finally { AppFonts.Plain = before; }
     });
@@ -95,7 +97,7 @@ public sealed class GeemoFontTests
     {
         var project = File.ReadAllText(Path.Combine(Root(), "src", "GameVault.App", "GameVault.App.csproj"));
         var notices = File.ReadAllText(Path.Combine(Root(), "THIRD-PARTY-NOTICES.txt"));
-        foreach (var file in new[] { "OFL-Nunito.txt", "OFL-PixelifySans.txt" }) Assert.Contains("licenses/fonts/" + file, project);
+        foreach (var file in new[] { "OFL-Nunito.txt", "OFL-PixelifySans.txt", "OFL-SpaceMono.txt" }) Assert.Contains("licenses/fonts/" + file, project);
         Assert.Contains("Nunito", notices); Assert.Contains("Pixelify Sans", notices); Assert.Contains("SIL Open Font License", notices);
     }
 }

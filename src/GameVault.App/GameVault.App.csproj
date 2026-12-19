@@ -39,6 +39,7 @@
   <ItemGroup><Resource Include="Assets/Fonts/*.ttf" /></ItemGroup>
   <!-- The fonts' licence texts travel with the app. -->
   <ItemGroup>
+    <Content Include="Assets/Fonts/OFL-SpaceMono.txt" Link="licenses/fonts/OFL-SpaceMono.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Assets/Fonts/OFL-Nunito.txt" Link="licenses/fonts/OFL-Nunito.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Assets/Fonts/OFL-PixelifySans.txt" Link="licenses/fonts/OFL-PixelifySans.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

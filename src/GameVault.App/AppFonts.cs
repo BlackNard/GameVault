@@ -20,15 +20,17 @@ internal static class AppFonts
     {
         ThemeFonts.Pixel => new FontFamily(Bundled, "./#Pixelify Sans" + Fallback),
         ThemeFonts.Round => new FontFamily(Bundled, "./#Nunito" + Fallback),
+        ThemeFonts.Mono => new FontFamily(Bundled, "./#Space Mono" + Fallback),
         _ => new FontFamily(name + Fallback),
     };
 
     public static void Apply(ResourceDictionary resources, ThemeDefinition theme)
     {
         var own = Family(theme.Font);
+        var text = theme.TextFont is { } named ? Family(named) : own;   // retro themes read in an easier font than their titles
         var plain = Family(ThemeFonts.Round);
         foreach (var (area, key) in new[] { (FontArea.Titles, "AppTitleFont"), (FontArea.Controls, "AppControlFont"), (FontArea.Text, "AppBodyFont"), (FontArea.Geemo, "AppGeemoFont") })
-            resources[key] = Plain.Contains(area) ? plain : own;
+            resources[key] = Plain.Contains(area) ? plain : area is FontArea.Text or FontArea.Controls ? text : own;
     }
 
     public static TextBlock AsTitle(this TextBlock text)
