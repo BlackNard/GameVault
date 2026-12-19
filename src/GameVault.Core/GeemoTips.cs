@@ -24,6 +24,7 @@ public static class GeemoTips
         new("volume", "Too loud, or too shy? You can set my volume.", "SoundVolumeChoice"),
         new("capture", "Screenshots and recordings have shortcuts. Pick your own.", "CaptureSettings"),
         new("text-font", "Pixel letters tiring your eyes? Text can use a plain font.", "FontTextChoice"),
+        new("movement", "Am I too bouncy? You can calm me down.", "GeemoMovementChoice"),
         new("motion", "Prefer things still? Reduce motion calms me down.", "ReduceMotionChoice"),
     ];
 

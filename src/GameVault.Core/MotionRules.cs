@@ -1,7 +1,7 @@
 namespace GameVault.Core;
 
 /// <summary>What is appearing; each kind has one short transition (issue #55).</summary>
-public enum MotionKind { None, Page, Section, Fade, Drawer, Dialog, Toast, Theme, Lift, Grow, Pop, Hop }
+public enum MotionKind { None, Page, Section, Fade, Drawer, Dialog, Toast, Theme, Lift, Grow, Pop }
 
 /// <summary>How long a transition takes and where the element comes from, in screen units.</summary>
 public sealed record MotionSpec(int Milliseconds, double OffsetX = 0, double OffsetY = 0);
@@ -26,7 +26,6 @@ public static class MotionRules
         MotionKind.Lift => new(150, 0, -4),
         MotionKind.Grow => new(220),
         MotionKind.Pop => new(120),
-        MotionKind.Hop => new(240, 0, -8),
         _ => new(0)
     };
 }

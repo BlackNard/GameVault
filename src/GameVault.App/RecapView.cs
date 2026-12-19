@@ -41,11 +41,12 @@ public sealed class RecapView : UserControl
         DockPanel.SetDock(close, Dock.Top);
         close.ToolTip = "Close the recap (Esc)";
         close.Margin = new Thickness(0, 0, 0, 8);
-        var party = new Image { Width = 56, Height = 64, HorizontalAlignment = HorizontalAlignment.Left };
-        party.SetResourceReference(Image.SourceProperty, GeemoArt.Key(GeemoMood.Party));
+        var party = new Image { Width = 112, Height = 128, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 16, 0, 0), IsHitTestVisible = false };
+        GeemoLife.SetMood(party, GeemoMood.Party);
         var head = new Grid();
         head.Children.Add(party);
         head.Children.Add(close);
+        close.VerticalAlignment = VerticalAlignment.Top;
         DockPanel.SetDock(head, Dock.Top);
         root.Children.Add(head);
 

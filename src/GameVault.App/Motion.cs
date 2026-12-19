@@ -73,16 +73,6 @@ public static class Motion
         scale.BeginAnimation(ScaleTransform.ScaleYProperty, Ease(0.94, spec));
     }
 
-    /// <summary>Up a little and down again.</summary>
-    public static void Hop(FrameworkElement element)
-    {
-        if (!Enabled || element.RenderTransform is { } other && other != Transform.Identity && other is not TranslateTransform) return;
-        if (element.RenderTransform is not TranslateTransform { IsFrozen: false } move) element.RenderTransform = move = new TranslateTransform();
-        var spec = MotionRules.For(MotionKind.Hop);
-        move.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(spec.OffsetY, TimeSpan.FromMilliseconds(spec.Milliseconds / 2))
-        { AutoReverse = true, FillBehavior = FillBehavior.Stop, EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
-    }
-
     // ---------- covers ----------
     /// <summary>Use instead of <c>Image.Source</c>: a picture that arrives fades in.</summary>
     public static readonly DependencyProperty SourceProperty = DependencyProperty.RegisterAttached("Source", typeof(ImageSource), typeof(Motion),

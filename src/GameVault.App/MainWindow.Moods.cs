@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
 using GameVault.Core;
+using GameVault.Infrastructure.Storage;
 
 namespace GameVault.App;
 
@@ -26,10 +27,20 @@ public partial class MainWindow
             EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler((s, _) => Motion.Pop((FrameworkElement)s)));
             EventManager.RegisterClassHandler(typeof(TabItem), Selector.SelectedEvent, new RoutedEventHandler((s, e) => { if (ReferenceEquals(s, e.OriginalSource) && ((TabItem)s).IsLoaded) Motion.Pop((FrameworkElement)s); }));
         }
-        var blink = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(5) };
-        blink.Tick += (_, _) => { blink.Interval = TimeSpan.FromSeconds(4 + Random.Shared.Next(5)); Blink(); };
-        blink.Start();
-        Closed += (_, _) => blink.Stop();
+        GeemoLife.Chosen = MovementPreference.Load(paths);
+        Activated += (_, _) => GeemoLife.Refresh();
+        Deactivated += (_, _) => GeemoLife.Refresh();
+        var was = initializing; initializing = true;
+        GeemoMovementChoice.SelectedIndex = (int)GeemoLife.Chosen;
+        initializing = was;
+    }
+
+    private void MovementChoiceChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (initializing) return;
+        var chosen = (GeemoMovement)Math.Max(0, GeemoMovementChoice.SelectedIndex);
+        try { MovementPreference.Save(paths, chosen); GeemoLife.Chosen = chosen; GeemoLife.Refresh(); }
+        catch (Exception error) when (IsExpected(error) || error is System.IO.IOException) { ShowToast("Could not save the setting", error.Message, true); }
     }
 
     /// <summary>Called each second and when something happens; the picture only changes when the mood does.</summary>
@@ -42,32 +53,18 @@ public partial class MainWindow
         if (mood == shownMood) return;
         var changed = shownMood is not null;
         shownMood = mood;
-        ShowFace(GeemoArt.Key(mood));
-        if (changed) { Motion.Play(RailGeemo, MotionKind.Fade); }
-    }
-
-    private void ShowFace(string key)
-    {
-        RailGeemo.SetResourceReference(Image.SourceProperty, key);
-        LibraryGeemo.Face(key);
-        GameGeemo.Face(key);
-    }
-
-    /// <summary>The one thing that moves while nothing happens. Not while a game runs, in the background, or with Reduce motion.</summary>
-    private async void Blink()
-    {
-        if (shownMood is not { } mood || !GeemoMoods.Blinks(mood) || !Motion.Enabled || !IsActive || launches.GetActiveStates().Length > 0) return;
-        ShowFace(GeemoArt.BlinkKey(mood));
-        await Task.Delay(140);
-        if (shownMood == mood) ShowFace(GeemoArt.Key(mood));
+        GeemoLife.SetMood(RailGeemo, mood);
+        LibraryGeemo.Face(mood);
+        GameGeemo.Face(mood);
+        if (changed) Motion.Play(RailGeemo, MotionKind.Fade);
     }
 
     /// <summary>A short hop when something went well.</summary>
     private void HopForSuccess()
     {
         if (launches.GetActiveStates().Length > 0) return;
-        Motion.Hop(RailGeemo);
-        Motion.Hop(LibraryGeemo);
+        GeemoLife.Hop(RailGeemo);
+        if (LibraryGeemo.Picture is { } face) GeemoLife.Hop(face);
     }
 
     private void MoodForBackup(BackupResult result)

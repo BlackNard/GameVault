@@ -35,6 +35,7 @@ public static class SettingsCatalog
     [
         new(Appearance, "Color theme", "BrowseThemesButton", "themes colour look dark skin appearance preview every theme"),
         new(Appearance, "Reduce motion", "ReduceMotionChoice", "animation animations motion transitions fade slide windows accessibility"),
+        new(Appearance, "Geemo movement", "GeemoMovementChoice", "geemo animation animations movement moves lively calm still bounce blink motion"),
         new(Appearance, "Geemo sounds", "SoundsChoice", "sound sounds audio mute quiet silent geemo retro"),
         new(Appearance, "Click sounds", "ClickSoundsChoice", "sound click clicks buttons tabs blip annoying mute"),
         new(Appearance, "Sound volume", "SoundVolumeChoice", "sound volume loud quiet audio"),
