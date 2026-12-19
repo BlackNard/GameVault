@@ -141,15 +141,15 @@
     <Grid x:Name="GamePage" local:Motion.Appear="Page" Visibility="Collapsed"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
      <StackPanel>
       <local:RoundedBorder CornerRadius="{DynamicResource AppRadiusLarge}" BorderBrush="{DynamicResource AppLine}" BorderThickness="1" Background="{DynamicResource AppSurface}">
-       <Grid Height="250" SizeChanged="GameBannerSizeChanged">
+       <Grid Height="272" SizeChanged="GameBannerSizeChanged">
         <Image x:Name="GameHeroBanner" Stretch="UniformToFill" Opacity="0.7" VerticalAlignment="Center" Visibility="Collapsed"/>
         <Image x:Name="GameHeroBackdrop" Source="{Binding Source, ElementName=GameHeroCover}" Stretch="UniformToFill" Opacity="0.32" VerticalAlignment="Center"/>
         <!-- The theme's own colour fades the artwork under the words, so they read in light themes too. -->
         <Border Background="{DynamicResource AppSurface}"><Border.OpacityMask><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#40000000" Offset="0"/><GradientStop Color="#E0000000" Offset="0.5"/><GradientStop Color="#F5000000" Offset="1"/></LinearGradientBrush></Border.OpacityMask></Border>
-        <local:GeemoScreen x:Name="GameGeemo" Margin="0,18,20,0" MaxWidth="360" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <local:GeemoScreen x:Name="GameGeemo" Panel.ZIndex="1" Margin="0,0,20,18" MaxWidth="340" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
         <Grid Margin="26,24,26,22"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
          <local:RoundedBorder Width="96" Height="144" Background="{DynamicResource AppSurface}" CornerRadius="{DynamicResource AppRadius}" VerticalAlignment="Bottom" BorderBrush="{DynamicResource AppLine}" BorderThickness="1"><Image x:Name="GameHeroCover" Stretch="Uniform"/></local:RoundedBorder>
-         <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Bottom"><TextBlock FontFamily="{DynamicResource AppTitleFont}" x:Name="DetailTitle" FontSize="34" FontWeight="SemiBold" TextWrapping="Wrap"/>
+         <StackPanel Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Bottom"><TextBlock FontFamily="{DynamicResource AppTitleFont}" x:Name="DetailTitle" FontSize="34" FontWeight="SemiBold" TextWrapping="Wrap" MaxHeight="96" TextTrimming="CharacterEllipsis"/>
           <WrapPanel Margin="0,6,0,2"><Button x:Name="HeroStatusButton" Content="Not started ▾" Style="{StaticResource ChipButton}" HorizontalAlignment="Left" Click="HeroStatusClicked" Visibility="Collapsed" ToolTip="Change this game's status" AutomationProperties.Name="Change status"/><Button x:Name="HeroFavouriteButton" Content="♡ Favourite" Style="{StaticResource ChipButton}" Margin="8,0,0,0" Click="HeroFavouriteClicked" Visibility="Collapsed" ToolTip="Add to or remove from your favourites" AutomationProperties.Name="Favourite"/><StackPanel x:Name="HeroRatingCard" Orientation="Horizontal" Margin="16,0,0,0" VerticalAlignment="Center"><local:StarRatingControl x:Name="HeroRating" ToolTip="Click a star to rate; click the same rating again to clear it"/></StackPanel></WrapPanel>
           <TextBlock x:Name="DetailState" Foreground="{DynamicResource AppMuted}" TextWrapping="Wrap" Margin="0,6,0,16"/>
           <WrapPanel><Button x:Name="PlayButton" Content="Play" Width="150" Height="44" Style="{StaticResource PrimaryButton}" Click="PlayGame" Margin="0,0,10,0" ToolTip="Play"/><Button x:Name="PlayMenuButton" Content="▾" Width="40" Height="44" Visibility="Collapsed" Click="PlayMenuClicked" Margin="-6,0,10,0" ToolTip="Play with…" AutomationProperties.Name="Choose how to play"/>

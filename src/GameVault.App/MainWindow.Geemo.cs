@@ -17,7 +17,7 @@ public partial class MainWindow
 
     // The screens give way to the search box and the title when there is not room for both.
     private void GameBannerSizeChanged(object sender, SizeChangedEventArgs e) =>
-        GameGeemo.Visibility = e.NewSize.Width >= 700 ? Visibility.Visible : Visibility.Collapsed;
+        GameGeemo.Visibility = e.NewSize.Width >= 1000 ? Visibility.Visible : Visibility.Collapsed;
 
     private bool IsRunning(LibraryItemView item) => item.Game.Profile is { } profile && launches.GetState(profile.Id).Phase == LaunchPhase.Running;
 }
