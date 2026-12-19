@@ -86,7 +86,8 @@ public partial class MainWindow
         if (!Equals(ContinuePlayButton.Content, text)) { ContinuePlayButton.Content = text; AutomationProperties.SetName(ContinuePlayButton, text); }
         var usable = !editorOpen && !stoppingObservation && !quitPreparing && !stoppingGames.Contains(id);
         ContinuePlayButton.IsEnabled = usable && (phase == LaunchPhase.Running || !busy && phase != LaunchPhase.Starting && item.Game is { ExecutableMissing: false, IsReadOnly: false });
-        var when = phase == LaunchPhase.Running ? "Playing now" : item.LastPlayedText;
+        // A greyed Play button needs its reason beside it.
+        var when = phase == LaunchPhase.Running ? "Playing now" : item.Game.ExecutableMissing ? "Game not found · edit its location" : item.LastPlayedText;
         if (ContinueWhen.Text != when) ContinueWhen.Text = when;
     }
 
