@@ -110,6 +110,7 @@ public partial class MainWindow
         var name = route.GameId is Guid id ? items.FirstOrDefault(i => i.Game.Id == id)?.Name : null;
         BreadcrumbText.Text = NavBreadcrumb.Text(route, name);
         UpdateRailSelection(route);
+        PlaythroughHost.Visibility = notesView is not null ? Visibility.Visible : Visibility.Collapsed;
         UpdateRecent();
     }
 
