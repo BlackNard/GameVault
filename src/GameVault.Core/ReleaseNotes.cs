@@ -11,6 +11,12 @@ public static class ReleaseNotes
 {
     public static IReadOnlyList<ReleaseNote> All { get; } =
     [
+        new("1.0.2",
+            [],
+            [
+                "The bottom of the window no longer hides under the taskbar on some screens: the window now fits the free part of the screen, with a little room at the bottom.",
+                "A restored window is never taller or wider than the screen leaves room for."
+            ]),
         new("1.0.1",
             [
                 "Statistics now shows shares as rings. Point at a slice and Geemo gives his opinion.",
