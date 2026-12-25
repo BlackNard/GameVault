@@ -85,6 +85,7 @@ public partial class MainWindow : Window
         UpdateButtons();
         Closing += BeforeClosing;
         Closed += (_, _) => StopAutoInfo();
+        Loaded += (_, _) => KeepInsideScreen();
         Loaded += InitializeTray;
         Loaded += ShowPreviousRunNotice;
         Loaded += StartUpdateCheckLater;

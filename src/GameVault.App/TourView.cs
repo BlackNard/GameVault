@@ -99,25 +99,39 @@ internal sealed class TourView : Canvas
 
         talk.Measure(new Size(BubbleWidth, double.PositiveInfinity));
         var words = Math.Max(talk.DesiredSize.Height, 120);
-        double left, top, talkLeft, talkTop;
-        if (target is { } place)
-        {
-            left = place.Right + Edge * 2;
-            top = Math.Clamp(place.Y + place.Height / 2 - Size / 2, Edge, Math.Max(Edge, ActualHeight - Size - Edge));
-            talkLeft = left + Size + Edge;
-            talkTop = Math.Clamp(top + Size / 2 - words / 2, Edge, Math.Max(Edge, ActualHeight - words - Edge));
-        }
-        else
-        {
-            left = (ActualWidth - Size) / 2;
-            top = Math.Max(Edge, (ActualHeight - Size - words) / 2);
-            talkLeft = (ActualWidth - BubbleWidth) / 2;
-            talkTop = top + Size + Edge;
-        }
+        var (left, top, talkLeft, talkTop) = Place(target, new Size(ActualWidth, ActualHeight), words);
         SetLeft(talk, talkLeft); SetTop(talk, talkTop);
         skip.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         SetLeft(skip, ActualWidth - skip.DesiredSize.Width - Edge); SetTop(skip, ActualHeight - skip.DesiredSize.Height - Edge);
         MoveGeemo(left, top, animate);
+    }
+
+    /// <summary>Where he and his words stand: beside the lit place on the side with room (right first), or in the middle without one. Always inside the window.</summary>
+    internal static (double Left, double Top, double TalkLeft, double TalkTop) Place(Rect? target, Size area, double words)
+    {
+        var across = Size + Edge + BubbleWidth;
+        double left, top, talkLeft, talkTop;
+        if (target is { } place)
+        {
+            top = Math.Clamp(place.Y + place.Height / 2 - Size / 2, Edge, Math.Max(Edge, area.Height - Size - Edge));
+            talkTop = Math.Clamp(top + Size / 2 - words / 2, Edge, Math.Max(Edge, area.Height - words - Edge));
+            if (place.Right + Edge * 2 + across + Edge <= area.Width) { left = place.Right + Edge * 2; talkLeft = left + Size + Edge; }
+            else if (place.Left - Edge * 2 - across >= Edge) { talkLeft = place.Left - Edge * 2 - across; left = talkLeft + BubbleWidth + Edge; }
+            else
+            {
+                // No side has room (a small window): stand against the right edge, the words to his left.
+                left = Math.Max(Edge, area.Width - Size - Edge);
+                talkLeft = Math.Max(Edge, left - Edge - BubbleWidth);
+            }
+        }
+        else
+        {
+            left = (area.Width - Size) / 2;
+            top = Math.Max(Edge, (area.Height - Size - words) / 2);
+            talkLeft = (area.Width - BubbleWidth) / 2;
+            talkTop = top + Size + Edge;
+        }
+        return (left, top, talkLeft, talkTop);
     }
 
     private void MoveGeemo(double left, double top, bool animate)
