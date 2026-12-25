@@ -130,7 +130,7 @@ public partial class MainWindow
         var since = DateTimeOffset.Now.AddDays(-9);
         var recent = items.Where(i => i.LastPlayedAt >= since).Select(i => i.Game.Id).ToArray();
         GamePlay[] played;
-        try { played = await Task.Run(() => new StatisticsService(store, SteamHoursLinks).LoadDaysAsync(recent, TimeZoneInfo.Local)); }
+        try { played = await Task.Run(() => new StatisticsService(store).LoadDaysAsync(recent, TimeZoneInfo.Local)); }
         catch (Exception error) when (IsExpected(error)) { if (weekKey == key) weekKey = null; return; }
         if (weekKey != key) return;
         ShowWeek(PlayStatistics.Chart(played, ActivityGrouping.Day, today, DayOfWeek.Monday, 7));

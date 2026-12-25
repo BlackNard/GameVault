@@ -4,7 +4,7 @@ public enum StatsPeriod { Today, Week, Month, Year, AllTime }
 
 /// <summary>One session: when it started (local time) and how long it counted.</summary>
 public sealed record PlaySpan(DateTime Start, long Seconds);
-/// <summary>One game's play: seconds per local day, the day each session started, and time that has no date (typed-in adjustments, Steam hours).</summary>
+/// <summary>One game's play: seconds per local day, the day each session started, and time that has no date (typed-in adjustments).</summary>
 public sealed record GamePlay(Guid GameId, string Name, bool Removed, ActivityBucket[] Days, DateOnly[] SessionDates, long UndatedSeconds,
     PlaySpan[]? Spans = null, string[]? Genres = null, GameStatus Status = GameStatus.NotStarted, DateOnly? CompletedOn = null, int HalfStars = 0, GameStatusDetail? Detail = null, DateOnly[]? FinishedRuns = null);
 /// <param name="NewGames">Games first played in the period.</param>
@@ -22,14 +22,14 @@ public sealed record ChartBar(DateOnly Start, long Seconds);
 public static class PlayStatistics
 {
     /// <summary>Sessions are split at local midnight and use the player's time corrections.</summary>
-    public static GamePlay FromHistory(string name, bool removed, HistoryData data, TimeZoneInfo zone, long steamSeconds)
+    public static GamePlay FromHistory(string name, bool removed, HistoryData data, TimeZoneInfo zone)
     {
         var summary = SessionHistory.Build(data, zone);
         var dated = summary.Days.Sum(d => d.Seconds);
         var spans = summary.Sessions.Where(s => s.AdjustedSeconds > 0)
             .Select(s => new PlaySpan(TimeZoneInfo.ConvertTime(s.Session.StartedAt, zone).DateTime, s.AdjustedSeconds)).ToArray();
         return new(data.Game.Id, name, removed, summary.Days, [.. spans.Select(s => DateOnly.FromDateTime(s.Start))],
-            (summary.TotalSeconds ?? dated) - dated + steamSeconds, spans);
+            (summary.TotalSeconds ?? dated) - dated, spans);
     }
 
     /// <summary>The first and last day of the running period; null means all time.</summary>

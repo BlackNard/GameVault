@@ -32,7 +32,7 @@ public partial class MainWindow
         var revision = ++statisticsRevision;
         try
         {
-            var service = new StatisticsService(store, SteamHoursLinks);
+            var service = new StatisticsService(store);
             var data = await Task.Run(() => service.LoadAsync(TimeZoneInfo.Local));
             // The first day of the week is the one Windows is set to.
             if (revision == statisticsRevision) statisticsView.Show(data, DateOnly.FromDateTime(DateTime.Now), CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek);
@@ -60,7 +60,7 @@ public partial class MainWindow
     {
         try
         {
-            var service = new StatisticsService(store, SteamHoursLinks);
+            var service = new StatisticsService(store);
             var game = await Task.Run(() => service.LoadGameAsync(id, TimeZoneInfo.Local));
             if (gameStatsFor != id || game is null) return;
             GameStatsHost.Content = StatisticsView.GameSummary(game, DateOnly.FromDateTime(DateTime.Now), CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek);

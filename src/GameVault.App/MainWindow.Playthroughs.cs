@@ -24,7 +24,7 @@ public partial class MainWindow
             var stored = await store.LoadPlaythroughsAsync(id);
             var average = (await store.LoadMetadataAsync(id)).Value?.Get(MetadataField.TimeToBeat)?.Times?.MainSeconds;
             var history = await store.LoadHistoryAsync(id, includeJournals: false);
-            var sessions = PlayStatistics.FromHistory(item!.Name, false, history, TimeZoneInfo.Local, 0).Spans ?? [];
+            var sessions = PlayStatistics.FromHistory(item!.Name, false, history, TimeZoneInfo.Local).Spans ?? [];
             if (request != runsRequest) return;
             var runs = stored.Value?.Runs ?? [];
             PlaythroughSection.Header = runs.Length == 0 ? "Playthroughs" : $"Playthroughs ({runs.Length})";

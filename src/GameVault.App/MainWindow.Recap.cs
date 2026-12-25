@@ -16,7 +16,7 @@ public partial class MainWindow
         if (!CanShowWhatsNew()) return;
         try
         {
-            var data = await Task.Run(() => new StatisticsService(store, SteamHoursLinks).LoadAsync(TimeZoneInfo.Local));
+            var data = await Task.Run(() => new StatisticsService(store).LoadAsync(TimeZoneInfo.Local));
             var today = DateOnly.FromDateTime(DateTime.Now);
             var chosen = year ?? YearRecap.Years(data.Games, today).Cast<int?>().FirstOrDefault();
             if (chosen is not { } shown) { ShowToast("No recap yet", "Play a game from Geemo and its recap appears here."); return; }
@@ -52,7 +52,7 @@ public partial class MainWindow
         try
         {
             var seen = RecapSeen.Read(paths.Root);
-            var data = await Task.Run(() => new StatisticsService(store, SteamHoursLinks).LoadAsync(TimeZoneInfo.Local));
+            var data = await Task.Run(() => new StatisticsService(store).LoadAsync(TimeZoneInfo.Local));
             if (stoppingObservation || YearRecap.AnnounceYear(data.Games, today, seen) is not { } year) return;
             PostNotice(new Notice(RecapIdPrefix + year, NoticeKind.Recap, $"Your {year} recap is ready", "A look back at your year in games.", DateTimeOffset.UtcNow, false, "Open"),
                 () => _ = ShowRecapAsync(year));

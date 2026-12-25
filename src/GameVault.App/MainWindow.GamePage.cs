@@ -26,7 +26,7 @@ public partial class MainWindow
         try
         {
             var history = await store.LoadHistoryAsync(item.Game.Id, includeJournals: false);
-            var sessions = PlayStatistics.FromHistory(item.Name, false, history, TimeZoneInfo.Local, 0).Spans ?? [];
+            var sessions = PlayStatistics.FromHistory(item.Name, false, history, TimeZoneInfo.Local).Spans ?? [];
             if (request != recentRequest) return;
             RecentSessionRows.Children.Clear();
             foreach (var session in sessions.OrderByDescending(s => s.Start).Take(4))

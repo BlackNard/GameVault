@@ -15,7 +15,7 @@ public sealed class StatisticsLayoutTests
         GamePlay Game(string name, string genre, long seconds, int hour) => new(Guid.NewGuid(), name, false,
             [new ActivityBucket(today, seconds)], [today], 0, [new PlaySpan(today.ToDateTime(new TimeOnly(hour, 0)), seconds)], [genre], GameStatus.Playing);
         return new StatisticsData([Game("Blender 5.2", "Tool", 3600, 21), Game("Dragons Dogma 2", "RPG", 5400, 9), Game("Signalis", "Horror", 1800, 14),
-            Game("Game four", "RPG", 900, 22), Game("Game five", "Racing", 600, 23), Game("Game six", "Puzzle", 300, 8), Game("Game seven", "Puzzle", 200, 8)], false, []);
+            Game("Game four", "RPG", 900, 22), Game("Game five", "Racing", 600, 23), Game("Game six", "Puzzle", 300, 8), Game("Game seven", "Puzzle", 200, 8)], []);
     }
 
     private static void OnSta(Action work)

@@ -155,12 +155,12 @@ public sealed class YearRecapTests
     }
 
     [Fact]
-    public void TheClosingSaysSteamHoursAreLeftOutOnlyWhenThereAreSome()
+    public void TheClosingSaysAddedTimeIsLeftOutOnlyWhenThereIsSome()
     {
         var without = Of(YearRecap.Slides(Year(), 2026, D(2026, 12, 17), En), RecapKind.Closing);
         Assert.DoesNotContain("Steam", without.Caption);
         var games = Year().Select(g => g with { UndatedSeconds = 5 * Hour }).ToArray();
-        Assert.Contains("Time with no date (Steam hours, added time) is not counted.", Of(YearRecap.Slides(games, 2026, D(2026, 12, 17), En), RecapKind.Closing).Caption);
+        Assert.Contains("Time with no date (added time) is not counted.", Of(YearRecap.Slides(games, 2026, D(2026, 12, 17), En), RecapKind.Closing).Caption);
     }
 
     [Fact]

@@ -160,7 +160,7 @@ public sealed partial class StatisticsView : UserControl
         figures.Children.Add(Card("Days played", stats.DaysPlayed.ToString(CultureInfo.CurrentCulture)));
         var hasUndated = games.Any(g => g.UndatedSeconds != 0);
         undated.Visibility = hasUndated ? Visibility.Visible : Visibility.Collapsed;
-        undated.Text = period == StatsPeriod.AllTime ? "Includes time without a date (Steam hours and typed-in time)." : "Steam hours and typed-in time have no date, so they count only in All time.";
+        undated.Text = period == StatsPeriod.AllTime ? "Includes time without a date (time you typed in)." : "Time you typed in has no date, so it counts only in All time.";
 
         most.Children.Clear();
         if (stats.Top.Length == 0) most.Children.Add(Muted("Nothing played in this period."));

@@ -25,7 +25,7 @@ public sealed class PlayStatisticsTests
     public void ASessionAcrossMidnightIsSplitAndCountedOnceOnTheDayItStarted()
     {
         var zone = TimeZoneInfo.CreateCustomTimeZone("plus2", TimeSpan.FromHours(2), "plus2", "plus2");
-        var game = PlayStatistics.FromHistory("Game", false, History(Session(new(2026, 3, 1, 21, 0, 0, TimeSpan.Zero), 7200)), zone, 0);
+        var game = PlayStatistics.FromHistory("Game", false, History(Session(new(2026, 3, 1, 21, 0, 0, TimeSpan.Zero), 7200)), zone);
         Assert.Equal([(D(2026, 3, 1), 3600L), (D(2026, 3, 2), 3600L)], game.Days.OrderBy(d => d.Date).Select(d => (d.Date, d.Seconds)));
         Assert.Equal([D(2026, 3, 1)], game.SessionDates);
         Assert.Equal(500, game.UndatedSeconds);
@@ -36,22 +36,22 @@ public sealed class PlayStatisticsTests
     {
         var zone = TimeZoneInfo.FindSystemTimeZoneById("W. Europe Standard Time");
         // 29 March 2026: clocks jump from 02:00 to 03:00 local.
-        var game = PlayStatistics.FromHistory("Game", false, History(Session(new(2026, 3, 28, 22, 0, 0, TimeSpan.Zero), 6 * 3600)), zone, 0);
+        var game = PlayStatistics.FromHistory("Game", false, History(Session(new(2026, 3, 28, 22, 0, 0, TimeSpan.Zero), 6 * 3600)), zone);
         Assert.Equal(6 * 3600, game.Days.Sum(d => d.Seconds));
         Assert.Equal(D(2026, 3, 28), Assert.Single(game.SessionDates));
     }
 
     [Fact]
-    public void SteamAndTypedTimeCountOnlyInAllTime()
+    public void TypedTimeCountsOnlyInAllTime()
     {
         var today = D(2026, 11, 27);
         var zone = TimeZoneInfo.Utc;
-        var game = PlayStatistics.FromHistory("Game", false, History(Session(new(2026, 11, 27, 10, 0, 0, TimeSpan.Zero), 100)), zone, 9000);
+        var game = PlayStatistics.FromHistory("Game", false, History(Session(new(2026, 11, 27, 10, 0, 0, TimeSpan.Zero), 100)), zone);
         var day = PlayStatistics.Summarize([game], PlayStatistics.Range(StatsPeriod.Today, today, DayOfWeek.Monday));
         Assert.Equal((100L, 1, 1, 1), (day.Seconds, day.Sessions, day.Games, day.DaysPlayed));
         var all = PlayStatistics.Summarize([game], null);
-        Assert.Equal(100 + 500 + 9000, all.Seconds);
-        Assert.Equal(9600, Assert.Single(all.Top).Seconds);
+        Assert.Equal(100 + 500, all.Seconds);
+        Assert.Equal(600, Assert.Single(all.Top).Seconds);
     }
 
     [Fact]
@@ -134,15 +134,12 @@ public sealed class PlayStatisticsTests
             var id = (await library.SaveAsync(new(null, "Kept history", exe, Path.GetDirectoryName(exe)!, []))).Profile.Id;
             await store.SaveStatisticsAsync(new(1, id, [Session(new(2026, 11, 20, 10, 0, 0, TimeSpan.Zero), 300)], []));
             await library.SetArchivedAsync(id, true);
-            var steam = new SteamHoursService(store, new SteamLocalData(null), new GameVault.Infrastructure.Launching.StoreGameLauncher(Path.Combine(root, "none")),
-                (_, _) => Task.FromResult<SteamAppSummary?>(null));
-            var data = await new StatisticsService(store, steam).LoadAsync(TimeZoneInfo.Utc);
+            var data = await new StatisticsService(store).LoadAsync(TimeZoneInfo.Utc);
             var game = Assert.Single(data.Games);
             Assert.True(game.Removed);
             Assert.Equal(300, game.Days.Sum(d => d.Seconds));
-            Assert.False(data.HasSteamTime);
             // The library banner reads only the days of the games it asks for; an unknown game is left out.
-            var days = await new StatisticsService(store, steam).LoadDaysAsync([id, Guid.NewGuid()], TimeZoneInfo.Utc);
+            var days = await new StatisticsService(store).LoadDaysAsync([id, Guid.NewGuid()], TimeZoneInfo.Utc);
             Assert.Equal(300, Assert.Single(days).Days.Sum(d => d.Seconds));
         }
         finally { try { Directory.Delete(root, true); } catch (IOException) { } }
