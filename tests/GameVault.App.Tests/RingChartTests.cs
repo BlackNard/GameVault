@@ -38,28 +38,42 @@ public sealed class RingChartTests
         element.RaiseEvent(new System.Windows.Input.MouseEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0) { RoutedEvent = kind });
 
     [Fact]
-    public void ARingShowsTheTotalUntilASliceIsHoveredThenThatSlicesFigures() => OnSta(() =>
+    public void ARingKeepsItsTotalAndListAndOpensGeemosCardOnHover() => OnSta(() =>
     {
         var ring = RingChart.Build([new("Blender", 60, "1h 00m"), new("Dogma", 40, "40m")], "1h 40m", "played", 160);
         ring.Measure(new Size(800, 400));
         var words = RingChart.Text(ring);
         Assert.Contains("1h 40m", words);
-        Assert.DoesNotContain("Blender", words); // no standing list beside the ring
+        Assert.Contains("Blender", words);   // the list stays beside the ring
+        Assert.Contains("60%", words);
+        Assert.False(RingChart.CardOf(ring).Open);
         var slices = RingChart.Slices(ring);
         Assert.Equal(2, slices.Length);
         Hover(slices[0], System.Windows.Input.Mouse.MouseEnterEvent);
-        words = RingChart.Text(ring);
-        Assert.Contains("Blender", words);
-        Assert.Contains("1h 00m", words);
-        Assert.Contains("60%", words);
+        var (open, card) = RingChart.CardOf(ring);
+        Assert.True(open);
+        Assert.Contains("Blender · 1h 00m · 60%", card);
+        Assert.Contains(GeemoOpinions.OnShare("Blender", 0.6, 0, GeemoOpinions.Pick("Blender")), card);
+        Assert.Contains("1h 40m", RingChart.Text(ring)); // the middle does not change
         Assert.Equal(1, slices[0].Opacity, 6);
         Assert.True(slices[1].Opacity < 0.5, "the other slices step back");
         Assert.True(slices[0].RenderTransform.Value.M11 > 1, "the hovered slice grows");
         Hover(slices[0], System.Windows.Input.Mouse.MouseLeaveEvent);
-        Assert.DoesNotContain("Blender", RingChart.Text(ring));
-        Assert.Contains("1h 40m", RingChart.Text(ring));
+        Assert.False(RingChart.CardOf(ring).Open);
         Assert.True(slices[1].Opacity > 0.9);
         Assert.Contains("Blender: 1h 00m", System.Windows.Automation.AutomationProperties.GetName(ring));
+    });
+
+    [Fact]
+    public void HoveringAGameInTheListLightsItsSliceAndOpensTheSameCard() => OnSta(() =>
+    {
+        var ring = RingChart.Build([new("Blender", 60, "1h 00m"), new("Dogma", 40, "40m")], "1h 40m", "played", 160);
+        var row = LogicalTreeHelper.GetChildren(((StackPanel)ring).Children.OfType<StackPanel>().Single()).OfType<DockPanel>().ElementAt(1);
+        Hover(row, System.Windows.Input.Mouse.MouseEnterEvent);
+        Assert.Contains("Dogma · 40m · 40%", RingChart.CardOf(ring).Words);
+        Assert.True(RingChart.Slices(ring)[0].Opacity < 0.5);
+        Hover(row, System.Windows.Input.Mouse.MouseLeaveEvent);
+        Assert.False(RingChart.CardOf(ring).Open);
     });
 
     [Fact]
@@ -74,9 +88,12 @@ public sealed class RingChartTests
         var hours24 = RingChart.Slices(clock);
         Assert.Equal(24, hours24.Length);
         Hover(hours24[9], System.Windows.Input.Mouse.MouseEnterEvent);
-        Assert.Contains("09:00", RingChart.Text(clock));
-        Assert.Contains("15m", RingChart.Text(clock));
+        var (open, card) = RingChart.CardOf(clock);
+        Assert.True(open);
+        Assert.Contains("09:00 to 10:00 · 15m", card);
+        Assert.Contains(GeemoOpinions.OnHour(9, 900, false), card);
         Hover(hours24[9], System.Windows.Input.Mouse.MouseLeaveEvent);
+        Assert.False(RingChart.CardOf(clock).Open);
         Assert.Contains("Busiest", RingChart.Text(clock));
     });
 }

@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Shapes;
 using GameVault.Core;
@@ -72,86 +74,140 @@ internal static class RingChart
         return block;
     }
 
-    /// <summary>The middle of a ring: a figure with up to two lines under it. It shows the total until a part is hovered.</summary>
-    private sealed class Centre
+    private static Grid Disc(double size, string top, string bottom)
     {
-        private readonly TextBlock top, middle, low;
-        private readonly (string, string, string) resting;
-        public Centre(Grid disc, double size, string topText, string middleText)
-        {
-            top = Text(topText, Math.Max(14, size / 8), false, FontWeights.SemiBold);
-            middle = Text(middleText, 11, true);
-            low = Text("", 11, true);
-            resting = (topText, middleText, "");
-            var panel = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, MaxWidth = size * 0.6, IsHitTestVisible = false };
-            panel.Children.Add(top);
-            panel.Children.Add(middle);
-            panel.Children.Add(low);
-            disc.Children.Add(panel);
-            Show(resting);
-        }
-        public void Show((string Top, string Middle, string Low) lines)
-        {
-            top.Text = lines.Top;
-            middle.Text = lines.Middle;
-            low.Text = lines.Low;
-            middle.Visibility = lines.Middle.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-            low.Visibility = lines.Low.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
-        }
-        public void Reset() => Show(resting);
+        var grid = new Grid { Width = size, Height = size };
+        var centre = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, MaxWidth = size * 0.58, IsHitTestVisible = false };
+        centre.Children.Add(Text(top, Math.Max(14, size / 8), false, FontWeights.SemiBold));
+        if (bottom.Length > 0) centre.Children.Add(Text(bottom, 11, true));
+        grid.Children.Add(centre);
+        return grid;
     }
 
-    /// <summary>Hovering a part lifts it, steps the others back and writes its figures in the middle; leaving restores the ring.</summary>
-    private static void Wire(IReadOnlyList<Path> parts, IReadOnlyList<double> resting, Centre centre, Func<int, (string, string, string)> figures)
+    /// <summary>What hovering a part shows: the figures, Geemo's opinion and the mood he has about it.</summary>
+    private sealed record Figures(string Headline, string Opinion, GeemoMood Mood);
+
+    /// <summary>A small card with Geemo's face that follows the pointer while a part is hovered. It never takes the pointer, so it cannot make the part flicker.</summary>
+    private static Popup Card()
     {
+        var face = new Image { Width = 40, Height = 40, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Top, Name = "Face" };
+        var headline = new TextBlock { FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, MaxWidth = 240, Name = "Headline" };
+        var opinion = new TextBlock { TextWrapping = TextWrapping.Wrap, MaxWidth = 240, Margin = new Thickness(0, 2, 0, 0), FontSize = 13, Name = "Opinion" };
+        opinion.SetResourceReference(TextBlock.ForegroundProperty, "AppMuted");
+        var texts = new StackPanel();
+        texts.Children.Add(headline);
+        texts.Children.Add(opinion);
+        var row = new StackPanel { Orientation = Orientation.Horizontal };
+        row.Children.Add(face);
+        row.Children.Add(texts);
+        var card = new Border { Child = row, Padding = new Thickness(12, 10, 14, 10), BorderThickness = new Thickness(1), IsHitTestVisible = false, Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 14, ShadowDepth = 3, Opacity = 0.5 } }.Rounded();
+        card.SetResourceReference(Border.BackgroundProperty, "AppSurface");
+        card.SetResourceReference(Border.BorderBrushProperty, "AppAccent");
+        card.SetResourceReference(TextElement.ForegroundProperty, "AppText");
+        return new Popup { Child = card, AllowsTransparency = true, Placement = PlacementMode.Relative, StaysOpen = true, IsHitTestVisible = false };
+    }
+
+    private static void Fill(Popup card, Figures figures)
+    {
+        var row = (StackPanel)((Border)card.Child).Child;
+        ((Image)row.Children[0]).SetResourceReference(Image.SourceProperty, GeemoArt.Key(figures.Mood));
+        var texts = (StackPanel)row.Children[1];
+        ((TextBlock)texts.Children[0]).Text = figures.Headline;
+        ((TextBlock)texts.Children[1]).Text = figures.Opinion;
+    }
+
+    /// <summary>Hovering a part (or its name in the list) lifts it, steps the others back and opens Geemo's card beside the pointer; leaving restores the ring.</summary>
+    private static void Wire(Grid disc, IReadOnlyList<Path> parts, IReadOnlyList<double> resting, IReadOnlyList<IReadOnlyList<FrameworkElement>> regions, Func<int, Figures> figures)
+    {
+        var card = Card();
+        disc.Children.Add(card);
+        void Follow(FrameworkElement region, System.Windows.Input.MouseEventArgs e)
+        {
+            var at = e.GetPosition(region);
+            card.PlacementTarget = region;
+            card.HorizontalOffset = at.X + 18;
+            card.VerticalOffset = at.Y + 18;
+        }
         for (var i = 0; i < parts.Count; i++)
         {
             var at = i;
-            parts[i].MouseEnter += (_, _) =>
+            foreach (var region in regions[i])
             {
-                for (var j = 0; j < parts.Count; j++)
+                region.MouseEnter += (_, e) =>
                 {
-                    parts[j].Opacity = j == at ? 1 : resting[j] * 0.3;
-                    var scale = (ScaleTransform)parts[j].RenderTransform;
-                    scale.ScaleX = scale.ScaleY = j == at ? 1.06 : 1;
-                }
-                centre.Show(figures(at));
-            };
-            parts[i].MouseLeave += (_, _) =>
-            {
-                for (var j = 0; j < parts.Count; j++)
+                    for (var j = 0; j < parts.Count; j++)
+                    {
+                        parts[j].Opacity = j == at ? 1 : resting[j] * 0.3;
+                        var scale = (ScaleTransform)parts[j].RenderTransform;
+                        scale.ScaleX = scale.ScaleY = j == at ? 1.06 : 1;
+                    }
+                    Fill(card, figures(at));
+                    Follow(region, e);
+                    card.IsOpen = true;
+                    card.Tag = true;
+                };
+                region.MouseMove += (_, e) => Follow(region, e);
+                region.MouseLeave += (_, _) =>
                 {
-                    parts[j].Opacity = resting[j];
-                    var scale = (ScaleTransform)parts[j].RenderTransform;
-                    scale.ScaleX = scale.ScaleY = 1;
-                }
-                centre.Reset();
-            };
+                    for (var j = 0; j < parts.Count; j++)
+                    {
+                        parts[j].Opacity = resting[j];
+                        var scale = (ScaleTransform)parts[j].RenderTransform;
+                        scale.ScaleX = scale.ScaleY = 1;
+                    }
+                    card.IsOpen = false;
+                    card.Tag = false;
+                };
+            }
         }
     }
 
-    /// <summary>A ring of the parts, the figure in the middle. Hover a part to see its name, time and share there.</summary>
+    /// <summary>A ring of the parts with the total in the middle and a list beside it. Hover a part, or its name, for the figures and Geemo's opinion.</summary>
     internal static FrameworkElement Build(IReadOnlyList<RingSlice> slices, string centreTop, string centreBottom, double size)
     {
         var parts = slices.Where(s => s.Weight > 0).ToArray();
         var total = parts.Sum(s => s.Weight);
         var angles = Angles(parts.Select(s => s.Weight).ToArray(), gap: 2);
         var thickness = Math.Max(14, size * 0.17);
-        var disc = new Grid { Width = size, Height = size, Margin = new Thickness(0, 0, 28, 14), HorizontalAlignment = HorizontalAlignment.Left };
+        var disc = Disc(size, parts.Length == 0 ? "—" : centreTop, parts.Length == 0 ? "Nothing played." : centreBottom);
+        var legend = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(18, 0, 0, 0), MinWidth = 170, MaxWidth = 260 };
         var paths = new List<Path>();
         var resting = new List<double>();
+        var regions = new List<IReadOnlyList<FrameworkElement>>();
         for (var i = 0; i < parts.Length; i++)
         {
             var (key, opacity) = Palette[i % Palette.Length];
+            var share = (parts[i].Weight / total).ToString("P0", CultureInfo.CurrentCulture);
             var path = Segment(size, thickness, angles[i], key, opacity, $"{parts[i].Name}: {parts[i].Detail}");
-            disc.Children.Add(path);
+            disc.Children.Insert(i, path);
             paths.Add(path);
             resting.Add(opacity);
+            var swatch = new Border { Width = 10, Height = 10, CornerRadius = new CornerRadius(5), Opacity = opacity, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+            swatch.SetResourceReference(Border.BackgroundProperty, key);
+            var line = new DockPanel { Margin = new Thickness(0, 0, 0, 6), Background = Brushes.Transparent };
+            line.Children.Add(swatch);
+            var percent = Text(share, 13, true);
+            percent.Margin = new Thickness(10, 0, 0, 0);
+            DockPanel.SetDock(percent, Dock.Right);
+            line.Children.Add(percent);
+            var name = Text(parts[i].Name, 13, false);
+            name.TextAlignment = TextAlignment.Left;
+            line.Children.Add(name);
+            legend.Children.Add(line);
+            regions.Add([path, line]);
         }
-        var centre = new Centre(disc, size, parts.Length == 0 ? "—" : centreTop, parts.Length == 0 ? "Nothing played." : centreBottom);
-        Wire(paths, resting, centre, i => (parts[i].Detail, parts[i].Name, (parts[i].Weight / total).ToString("P0", CultureInfo.CurrentCulture)));
-        AutomationProperties.SetName(disc, string.Join("; ", parts.Select(s => $"{s.Name}: {s.Detail}")));
-        return disc;
+        Wire(disc, paths, resting, regions, i =>
+        {
+            var fraction = parts[i].Weight / total;
+            return new Figures($"{parts[i].Name} · {parts[i].Detail} · {fraction.ToString("P0", CultureInfo.CurrentCulture)}",
+                GeemoOpinions.OnShare(parts[i].Name, fraction, i, GeemoOpinions.Pick(parts[i].Name)),
+                fraction >= 0.5 ? GeemoMood.Party : fraction >= 0.1 ? GeemoMood.Hello : GeemoMood.Cheeky);
+        });
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 28, 14), HorizontalAlignment = HorizontalAlignment.Left };
+        row.Children.Add(disc);
+        row.Children.Add(legend);
+        AutomationProperties.SetName(row, string.Join("; ", parts.Select(s => $"{s.Name}: {s.Detail}")));
+        return row;
     }
 
     /// <summary>The 24 hours of the day as a ring, the hour of midnight at the top; the busier an hour, the stronger its colour.</summary>
@@ -160,20 +216,24 @@ internal static class RingChart
         var busiest = hours.Count == 0 ? 0 : hours.Max();
         var peak = busiest == 0 ? -1 : hours.ToList().IndexOf(busiest);
         var thickness = Math.Max(16, size * 0.2);
-        var disc = new Grid { Width = size, Height = size, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        var disc = Disc(size, peak < 0 ? "—" : $"{peak:00}:00", peak < 0 ? "" : "Busiest hour");
+        disc.HorizontalAlignment = HorizontalAlignment.Center;
+        disc.VerticalAlignment = VerticalAlignment.Center;
         var paths = new List<Path>();
         var resting = new List<double>();
+        var regions = new List<IReadOnlyList<FrameworkElement>>();
         for (var hour = 0; hour < hours.Count; hour++)
         {
             var level = PlayStatistics.Level(hours[hour], busiest);
             var opacity = level switch { 0 => 0.7, 1 => 0.3, 2 => 0.5, 3 => 0.75, _ => 1 };
             var path = Segment(size, thickness, (hour * 15 + 0.75, 13.5), level == 0 ? "AppLine" : "AppAccent", opacity, $"{hour:00}:00 to {(hour + 1) % 24:00}:00: {StatisticsView.Duration(hours[hour])}");
-            disc.Children.Add(path);
+            disc.Children.Insert(hour, path);
             paths.Add(path);
             resting.Add(opacity);
+            regions.Add([path]);
         }
-        var centre = new Centre(disc, size, peak < 0 ? "—" : $"{peak:00}:00", peak < 0 ? "" : "Busiest hour");
-        Wire(paths, resting, centre, h => (StatisticsView.Duration(hours[h]), $"{h:00}:00 to {(h + 1) % 24:00}:00", ""));
+        Wire(disc, paths, resting, regions, h => new Figures($"{h:00}:00 to {(h + 1) % 24:00}:00 · {StatisticsView.Duration(hours[h])}",
+            GeemoOpinions.OnHour(h, hours[h], h == peak), hours[h] == 0 ? GeemoMood.Resting : h == peak ? GeemoMood.Party : GeemoMood.Hello));
         var frame = new Grid { Width = size + 44, Height = size + 30, Margin = new Thickness(0, 0, 28, 14), HorizontalAlignment = HorizontalAlignment.Left };
         frame.Children.Add(disc);
         foreach (var (label, h, v) in new[] { ("00", HorizontalAlignment.Center, VerticalAlignment.Top), ("06", HorizontalAlignment.Right, VerticalAlignment.Center), ("12", HorizontalAlignment.Center, VerticalAlignment.Bottom), ("18", HorizontalAlignment.Left, VerticalAlignment.Center) })
@@ -188,6 +248,20 @@ internal static class RingChart
         return frame;
     }
 
+    /// <summary>The words on Geemo's card of a ring, and whether it is open (for tests).</summary>
+    internal static (bool Open, string Words) CardOf(DependencyObject root)
+    {
+        var popup = Descendants(root).OfType<Popup>().Single();
+        return (popup.Tag is true, string.Join(" | ", Descendants(popup.Child).OfType<TextBlock>().Select(t => t.Text)));
+    }
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject node)
+    {
+        yield return node;
+        foreach (var child in LogicalTreeHelper.GetChildren(node).OfType<DependencyObject>())
+            foreach (var deeper in Descendants(child)) yield return deeper;
+    }
+
     /// <summary>All the words a ring shows (for tests).</summary>
     internal static string Text(DependencyObject root)
     {
@@ -195,6 +269,7 @@ internal static class RingChart
         void Walk(DependencyObject node)
         {
             if (node is TextBlock text) words.Add(text.Text);
+            if (node is Popup) return;
             foreach (var child in LogicalTreeHelper.GetChildren(node).OfType<DependencyObject>()) Walk(child);
         }
         Walk(root);
