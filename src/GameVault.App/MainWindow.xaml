@@ -11,7 +11,7 @@
   </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
  </Style>
  </Window.Resources>
- <Grid>
+ <Grid x:Name="WindowRoot">
   <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="*"/></Grid.RowDefinitions>
   <Border Background="{DynamicResource AppChrome}"><DockPanel LastChildFill="True">
    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">

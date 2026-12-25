@@ -27,6 +27,9 @@ public static class WindowChromeBehavior
         _ => 0u
     };
 
+    /// <summary>Margin that keeps a maximized window's content on the screen: Windows grows such a window by its resize border on every side.</summary>
+    internal static Thickness MaximizedInset(WindowState state, Thickness resizeBorder) => state == WindowState.Maximized ? resizeBorder : new Thickness(0);
+
     public static void Apply(Window window) => Apply(window, null);
 
     public static void Apply(Window window, Button? maximizeButton)

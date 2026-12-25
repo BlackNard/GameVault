@@ -48,7 +48,9 @@ public partial class MainWindow
     {
         base.OnStateChanged(e);
         if(WindowState!=WindowState.Minimized)restoreState=WindowState;
+        KeepInsideScreen();
     }
+    private void KeepInsideScreen()=>WindowRoot.Margin=WindowChromeBehavior.MaximizedInset(WindowState,SystemParameters.WindowResizeBorderThickness);
     private async void BeforeClosing(object? sender,CancelEventArgs e)
     {
         if(observationStopped)return;e.Cancel=true;if(InlinePrompts.IsOpen(this))return;
