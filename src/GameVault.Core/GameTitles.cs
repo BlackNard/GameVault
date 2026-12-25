@@ -15,7 +15,7 @@ public static class GameTitles
     private static readonly HashSet<string> EditionWords = new(StringComparer.Ordinal)
     {
         "remake", "remastered", "remaster", "definitive", "complete", "ultimate", "deluxe", "gold", "goty", "edition", "anniversary", "enhanced", "hd",
-        "redux", "directors", "cut", "special", "collectors", "standard", "pc", "version", "intergrade", "premium", "legendary", "the"
+        "redux", "directors", "cut", "special", "collectors", "standard", "pc", "version", "intergrade", "premium", "legendary", "legacy", "the"
     };
 
     private static readonly Dictionary<string, string> ShortNames = new(StringComparer.Ordinal)

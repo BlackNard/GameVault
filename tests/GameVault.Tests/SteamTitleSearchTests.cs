@@ -31,6 +31,16 @@ public sealed class SteamTitleSearchTests
     private static string Steam(string term) => term.Contains(" - ", StringComparison.Ordinal) ? Result() :
         term.StartsWith("Grand Theft Auto IV", StringComparison.OrdinalIgnoreCase) ? Result((12210, "Grand Theft Auto IV: The Complete Edition")) : Result();
 
+    /// <summary>Regression: a friend added the BioShock Infinite exe and got no information or cover. Steam lists the game as "BioShock Infinite: Legacy Edition".</summary>
+    [Fact]
+    public async Task BioShock_Infinite_finds_steams_legacy_edition_listing()
+    {
+        var handler = new Handler(term => term.Contains("infinite", StringComparison.OrdinalIgnoreCase) ? Result((8870, "BioShock Infinite: Legacy Edition")) : Result());
+        using var provider = new SteamStoreProvider(handler, minimumGap: TimeSpan.Zero);
+        Assert.Equal("8870", await provider.FindAppIdAsync("Bioshock Infinite", CancellationToken.None));
+        Assert.Null(await provider.FindAppIdAsync("Win32", CancellationToken.None));
+    }
+
     [Fact]
     public async Task A_title_with_a_dash_subtitle_finds_steams_colon_title_and_the_first_query_has_no_dash()
     {
