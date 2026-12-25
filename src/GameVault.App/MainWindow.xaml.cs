@@ -86,6 +86,8 @@ public partial class MainWindow : Window
         Closing += BeforeClosing;
         Closed += (_, _) => StopAutoInfo();
         Loaded += (_, _) => KeepInsideScreen();
+        SizeChanged += (_, _) => { if (WindowState == WindowState.Maximized) KeepInsideScreen(); };
+        DpiChanged += (_, _) => KeepInsideScreen();
         Loaded += InitializeTray;
         Loaded += ShowPreviousRunNotice;
         Loaded += StartUpdateCheckLater;
