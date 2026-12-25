@@ -28,4 +28,44 @@ public sealed class MaximizedWindowTests
         Assert.Contains("WindowRoot.Margin", tray);
         Assert.Contains("Loaded +=", Source("MainWindow.xaml.cs"));
     }
+
+    [Fact]
+    public void WhatReachesPastTheUsableScreenIsMeasuredNotGuessed()
+    {
+        // 1080p at 125 % scaling with a taskbar of 48 px along the bottom: Windows grows the window by 10 px on every side.
+        var work = new ScreenFit.PixelBox(0, 0, 1920, 1032);
+        var window = new ScreenFit.PixelBox(-10, -10, 1930, 1042);
+        var over = ScreenFit.Overflow(window, work, 1.25, 1.25);
+        Assert.Equal(new Thickness(8, 8, 8, 8), over);
+        Assert.Equal(new Thickness(8, 8, 8, 8 + ScreenFit.BottomBreath), ScreenFit.MaximizedMargin(over));
+    }
+
+    [Fact]
+    public void AWindowThatFitsNeedsNoMarginAndATaskbarOnTheSideIsHandled()
+    {
+        Assert.Equal(new Thickness(0), ScreenFit.Overflow(new(0, 0, 1920, 1032), new(0, 0, 1920, 1032), 1, 1));
+        Assert.Equal(new Thickness(0, 0, 0, 0), ScreenFit.Overflow(new(100, 100, 900, 700), new(0, 0, 1920, 1032), 1, 1));
+        // Taskbar on the left (work area starts at 60): the left edge is the one that spills.
+        Assert.Equal(new Thickness(70, 0, 0, 0), ScreenFit.Overflow(new(-10, 0, 1920, 1080), new(60, 0, 1920, 1080), 1, 1));
+        // A window that does not move or has a bad scale never divides by zero.
+        Assert.Equal(new Thickness(0, 0, 0, 0), ScreenFit.Overflow(new(0, 0, 10, 10), new(0, 0, 10, 10), 0, 0));
+    }
+
+    [Theory]
+    [InlineData(0, 0, 1280, 850, 0, 0, 1536, 826, 0, 0, 1280, 826)]       // taller than the room under 125 % scaling: shorter
+    [InlineData(300, 200, 1280, 850, 0, 0, 1536, 826, 256, 0, 1280, 826)]  // and moved back inside
+    [InlineData(0, 0, 1280, 850, 0, 0, 1920, 1032, 0, 0, 1280, 850)]       // plenty of room: untouched
+    [InlineData(0, 0, 2000, 900, 0, 0, 1536, 826, 0, 0, 1536, 826)]
+    public void ARestoredWindowIsKeptInsideTheUsableArea(double l, double t, double w, double h, double wl, double wt, double ww, double wh, double el, double et, double ew, double eh) =>
+        Assert.Equal(new Rect(el, et, ew, eh), ScreenFit.FitInside(new Rect(l, t, w, h), new Rect(wl, wt, ww, wh)));
+
+    [Fact]
+    public void TheMainWindowMeasuresTheScreenWhenItsStateOrSizeChanges()
+    {
+        var tray = Source("MainWindow.Tray.cs");
+        Assert.Contains("ScreenFit.TryMeasure", tray);
+        Assert.Contains("FitRestoredWindow", tray);
+        Assert.Contains("SizeChanged +=", Source("MainWindow.xaml.cs"));
+        Assert.Contains("DpiChanged +=", Source("MainWindow.xaml.cs"));
+    }
 }

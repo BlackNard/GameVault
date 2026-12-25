@@ -48,9 +48,29 @@ public partial class MainWindow
     {
         base.OnStateChanged(e);
         if(WindowState!=WindowState.Minimized)restoreState=WindowState;
+        if(WindowState==WindowState.Normal)FitRestoredWindow();
         KeepInsideScreen();
     }
-    private void KeepInsideScreen()=>WindowRoot.Margin=WindowChromeBehavior.MaximizedInset(WindowState,SystemParameters.WindowResizeBorderThickness);
+    // A maximized window spills over the screen edge by an amount that differs between PCs, so it is measured: the content is pulled back by
+    // exactly what reaches past the taskbar-free area, plus a little air at the bottom.
+    private void KeepInsideScreen()
+    {
+        if(WindowState!=WindowState.Maximized){WindowRoot.Margin=new Thickness(0);return;}
+        var dpi=System.Windows.Media.VisualTreeHelper.GetDpi(this);
+        WindowRoot.Margin=ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var window,out var work)
+            ?ScreenFit.MaximizedMargin(ScreenFit.Overflow(window,work,dpi.DpiScaleX,dpi.DpiScaleY))
+            :ScreenFit.MaximizedMargin(WindowChromeBehavior.MaximizedInset(WindowState,SystemParameters.WindowResizeBorderThickness));
+    }
+    // The restored window (1280 x 850 by default) can be taller than a small screen leaves room for once the taskbar is counted.
+    private void FitRestoredWindow()
+    {
+        var dpi=System.Windows.Media.VisualTreeHelper.GetDpi(this);
+        if(!ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out _,out var work))return;
+        var area=new Rect(work.Left/dpi.DpiScaleX,work.Top/dpi.DpiScaleY,(work.Right-work.Left)/dpi.DpiScaleX,(work.Bottom-work.Top)/dpi.DpiScaleY);
+        var fitted=ScreenFit.FitInside(new Rect(Left,Top,Width,Height),area);
+        if(fitted==new Rect(Left,Top,Width,Height))return;
+        Left=fitted.Left;Top=fitted.Top;Width=fitted.Width;Height=fitted.Height;
+    }
     private async void BeforeClosing(object? sender,CancelEventArgs e)
     {
         if(observationStopped)return;e.Cancel=true;if(InlinePrompts.IsOpen(this))return;
