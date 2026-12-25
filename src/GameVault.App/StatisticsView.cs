@@ -17,6 +17,7 @@ public sealed partial class StatisticsView : UserControl
     private readonly WrapPanel figures = new();
     private readonly TextBlock undated = Muted("");
     private readonly StackPanel most = new() { Margin = new Thickness(0, 0, 0, 8) };
+    private readonly Border gameRing = new() { MinHeight = 190 };
     private readonly Button showAll = new() { HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 0) };
     private readonly WrapPanel streaks = new();
     private readonly WrapPanel chartTabs = new() { Margin = new Thickness(0, 0, 0, 10) };
@@ -46,7 +47,7 @@ public sealed partial class StatisticsView : UserControl
 
     public StatisticsView()
     {
-        var page = new StackPanel { MaxWidth = 960, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 32) };
+        var page = new StackPanel { MaxWidth = 1500, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 32) };
         page.Children.Add(new TextBlock { Text = "Statistics", FontSize = 30, FontWeight = FontWeights.SemiBold }.AsTitle());
         notice.Margin = new Thickness(0, 6, 0, 16);
         page.Children.Add(notice);
@@ -61,10 +62,19 @@ public sealed partial class StatisticsView : UserControl
         body.Children.Add(figures);
         undated.Margin = new Thickness(0, 0, 0, 8);
         body.Children.Add(undated);
-        body.Children.Add(Heading("Most played"));
-        body.Children.Add(most);
+        // The list and the ring sit side by side, and the ring drops below the list when the window is too narrow for both.
+        var overview = new WrapPanel();
+        var list = new StackPanel { Margin = new Thickness(0, 0, 36, 0) };
+        list.Children.Add(Heading("Most played"));
+        list.Children.Add(most);
         showAll.Click += (_, _) => { everyGame = !everyGame; RenderPeriod(); };
-        body.Children.Add(showAll);
+        list.Children.Add(showAll);
+        overview.Children.Add(list);
+        var ringBlock = new StackPanel();
+        ringBlock.Children.Add(Heading("Time by game"));
+        ringBlock.Children.Add(gameRing);
+        overview.Children.Add(ringBlock);
+        body.Children.Add(overview);
         AddPeriodSections();
 
         body.Children.Add(Heading("Streaks"));
@@ -101,7 +111,10 @@ public sealed partial class StatisticsView : UserControl
         page.Children.Add(body);
         body.Visibility = Visibility.Collapsed;
 
-        Content = new ScrollViewer { Content = page, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        var scroll = new ScrollViewer { Content = page, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
+        // The page takes the width of the window (up to its largest size), less room for the scroll bar.
+        scroll.SizeChanged += (_, _) => page.Width = Math.Max(300, Math.Min(page.MaxWidth, scroll.ActualWidth - 36));
+        Content = scroll;
     }
 
     public static string Duration(long seconds) => seconds >= 3600 ? $"{seconds / 3600}h {seconds % 3600 / 60:00}m" : seconds >= 60 ? $"{seconds / 60}m" : seconds > 0 ? "under 1m" : "0m";
@@ -153,6 +166,8 @@ public sealed partial class StatisticsView : UserControl
         if (stats.Top.Length == 0) most.Children.Add(Muted("Nothing played in this period."));
         var largest = stats.Top.Length == 0 ? 1 : stats.Top[0].Seconds;
         foreach (var entry in everyGame ? stats.Top : stats.Top.Take(TopShown)) most.Children.Add(Row(entry, (double)entry.Seconds / largest));
+        var shares = PlayStatistics.GameShares(games, PlayStatistics.Range(period, today, weekStart), 6);
+        gameRing.Child = RingChart.Build([.. shares.Select(s => new RingSlice(s.Name, s.Seconds, Duration(s.Seconds)))], Duration(stats.Seconds), "played", 190);
         showAll.Visibility = stats.Top.Length > TopShown ? Visibility.Visible : Visibility.Collapsed;
         showAll.Content = everyGame ? "Show fewer" : $"Show all {stats.Top.Length} games";
         var label = (string)periodTabs.Children.OfType<Button>().First(b => period.Equals(b.Tag)).Content;
@@ -205,14 +220,14 @@ public sealed partial class StatisticsView : UserControl
         var bars = PlayStatistics.Chart(games, grouping, today, weekStart, grouping == ActivityGrouping.Day ? 30 : 12);
         var peak = bars.Max(b => b.Seconds);
         chartPeak.Text = peak == 0 ? "Nothing played in this time." : "Tallest bar: " + Duration(peak);
-        Bars(chart, 720, 140, [.. bars.Select((item, i) =>
+        Bars(chart, 1400, 140, [.. bars.Select((item, i) =>
         {
             var label = grouping == ActivityGrouping.Month ? item.Start.ToString("MMM", CultureInfo.CurrentCulture)
                 : grouping == ActivityGrouping.Week ? item.Start.ToString("d MMM", CultureInfo.CurrentCulture) : item.Start.Day.ToString(CultureInfo.CurrentCulture);
             var full = grouping == ActivityGrouping.Month ? item.Start.ToString("MMMM yyyy", CultureInfo.CurrentCulture) : grouping == ActivityGrouping.Week ? "Week of " + Day(item.Start) : Day(item.Start);
             // Thirty day numbers do not all fit: every fifth one is written, counted back from today.
             return (grouping != ActivityGrouping.Day || (bars.Length - 1 - i) % 5 == 0 ? label : " ", full, item.Seconds);
-        })]);
+        })], stretch: true);
     }
 
     private sealed record Choice(DateOnly Start, string Label) { public override string ToString() => Label; }

@@ -13,7 +13,7 @@ public sealed partial class StatisticsView
     private readonly TextBlock completedNames = Muted("");
     private readonly WrapPanel shares = new();
     private readonly Grid weekdayChart = new() { Height = 130 };
-    private readonly Grid hourChart = new() { Height = 130 };
+    private readonly Border hourRing = new();
     private readonly TextBlock patternNote = Muted("");
     private readonly Grid calendar = new() { HorizontalAlignment = HorizontalAlignment.Left };
     private readonly ComboBox reviewYear = new() { Width = 130, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 10) };
@@ -44,15 +44,19 @@ public sealed partial class StatisticsView
         shareSection = Section("Where the time went", shares);
         body.Children.Add(shareSection);
 
-        var patterns = new StackPanel();
-        patterns.Children.Add(Muted("By day of the week", new Thickness(0, 0, 0, 6)));
-        patterns.Children.Add(weekdayChart);
-        var byTime = Muted("By time of day", new Thickness(0, 14, 0, 6));
-        byTime.HorizontalAlignment = HorizontalAlignment.Left;
-        SettingHelp.SetText(byTime, "Counted at the times your sessions ran.");
+        var patterns = new WrapPanel();
+        var byDay = new StackPanel { MinWidth = 380, Width = 560, Margin = new Thickness(0, 0, 36, 12) };
+        byDay.Children.Add(Muted("By day of the week", new Thickness(0, 0, 0, 6)));
+        byDay.Children.Add(weekdayChart);
+        patterns.Children.Add(byDay);
+        var byTime = new StackPanel();
+        var byTimeTitle = Muted("By time of day", new Thickness(0, 0, 0, 6));
+        byTimeTitle.HorizontalAlignment = HorizontalAlignment.Left;
+        SettingHelp.SetText(byTimeTitle, "Counted at the times your sessions ran.");
+        byTime.Children.Add(byTimeTitle);
+        byTime.Children.Add(hourRing);
+        byTime.Children.Add(patternNote);
         patterns.Children.Add(byTime);
-        patterns.Children.Add(hourChart);
-        patterns.Children.Add(patternNote);
         patternSection = Section("When you play", patterns);
         body.Children.Add(patternSection);
     }
@@ -91,46 +95,34 @@ public sealed partial class StatisticsView
                 .Where(s => s.Count > 0).Select(s => $"{s.Count} {PlayStatuses.Label(s.Status).ToLower(CultureInfo.CurrentCulture)}"));
 
         shares.Children.Clear();
-        shares.Children.Add(ShareList("By game", PlayStatistics.GameShares(games, range, 6)));
         shares.Children.Add(ShareList("By genre", PlayStatistics.GenreShares(games, range).Take(8).ToArray()));
         shares.Children.Add(ShareList("By status now", PlayStatistics.StatusShares(games, range)));
 
         var week = PlayStatistics.Weekdays(games, range);
         var names = CultureInfo.CurrentCulture.DateTimeFormat;
-        Bars(weekdayChart, 420, 90, [.. Enumerable.Range(0, 7).Select(i => (DayOfWeek)(((int)weekStart + i) % 7))
-            .Select(d => (names.GetAbbreviatedDayName(d), names.GetDayName(d), week[(int)d]))]);
+        Bars(weekdayChart, 560, 90, [.. Enumerable.Range(0, 7).Select(i => (DayOfWeek)(((int)weekStart + i) % 7))
+            .Select(d => (names.GetAbbreviatedDayName(d), names.GetDayName(d), week[(int)d]))], stretch: true);
         var hours = PlayStatistics.Hours(games, range);
-        Bars(hourChart, 720, 90, [.. Enumerable.Range(0, 24).Select(h => (h % 3 == 0 ? $"{h:00}" : " ", $"{h:00}:00 to {(h + 1) % 24:00}:00", hours[h]))]);
+        hourRing.Child = RingChart.Clock(hours, 170);
         patternNote.Text = hours.Sum() == 0 ? "Nothing played in this period." : "";
     }
 
     private static FrameworkElement ShareList(string title, PlayShare[] parts)
     {
-        var list = new StackPanel { Width = 290, Margin = new Thickness(0, 0, 24, 12) };
+        var list = new StackPanel { Margin = new Thickness(0, 0, 24, 12) };
         list.Children.Add(new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 8) });
-        if (parts.Length == 0) list.Children.Add(Muted("Nothing played."));
-        foreach (var part in parts)
-        {
-            var line = new DockPanel { ToolTip = $"{part.Name}: {Duration(part.Seconds)}" };
-            var percent = Muted(part.Fraction.ToString("P0", CultureInfo.CurrentCulture));
-            DockPanel.SetDock(percent, Dock.Right);
-            line.Children.Add(percent);
-            line.Children.Add(new TextBlock { Text = part.Name, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(0, 0, 8, 0) });
-            list.Children.Add(line);
-            var bar = new Border { Height = 6, CornerRadius = new CornerRadius(3), Width = Math.Max(3, 290 * part.Fraction), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 3, 0, 8) };
-            bar.SetResourceReference(Border.BackgroundProperty, "AppAccent");
-            list.Children.Add(bar);
-        }
+        list.Children.Add(RingChart.Build([.. parts.Select(p => new RingSlice(p.Name, p.Seconds, Duration(p.Seconds)))], Duration(parts.Sum(p => p.Seconds)), "played", 150));
         return list;
     }
 
     /// <summary>Columns of equal width; the tallest one is the largest value. Hovering a column shows its figure.</summary>
-    internal static void Bars(Grid chart, double width, double height, IReadOnlyList<(string Caption, string Name, long Seconds)> items)
+    internal static void Bars(Grid chart, double width, double height, IReadOnlyList<(string Caption, string Name, long Seconds)> items, bool stretch = false)
     {
         chart.Children.Clear();
         chart.ColumnDefinitions.Clear();
-        chart.Width = width;
-        chart.HorizontalAlignment = HorizontalAlignment.Left;
+        // A fixed width, or (stretch) the width there is, up to the given one.
+        if (stretch) { chart.Width = double.NaN; chart.MaxWidth = width; chart.HorizontalAlignment = HorizontalAlignment.Stretch; }
+        else { chart.Width = width; chart.HorizontalAlignment = HorizontalAlignment.Left; }
         var peak = items.Count == 0 ? 0 : items.Max(i => i.Seconds);
         for (var i = 0; i < items.Count; i++)
         {
