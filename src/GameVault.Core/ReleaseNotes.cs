@@ -11,6 +11,16 @@ public static class ReleaseNotes
 {
     public static IReadOnlyList<ReleaseNote> All { get; } =
     [
+        new("1.0.1",
+            [
+                "Statistics now shows shares as rings. Point at a slice and Geemo gives his opinion.",
+                "The Statistics page uses the whole window."
+            ],
+            [
+                "The bottom of the window was cut off on some screens when maximised, and the tour could place Geemo off screen.",
+                "BioShock Infinite, and games whose exe sits in a folder like Win32 or Binaries, now get their name, cover and details.",
+                "Statistics no longer count hours linked from Steam."
+            ]),
         new("1.0.0",
             [
                 "A new name, Geemo, and a new look: new layout, new side bar and three new themes beside the fifteen you know.",
