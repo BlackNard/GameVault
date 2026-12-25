@@ -12,6 +12,14 @@ namespace GameVault.Tests;
 /// </summary>
 public sealed class GameTitlesTests
 {
+    [Fact]
+    public void ALegacyEditionIsTheSameGame()
+    {
+        Assert.Equal(3, GameTitles.Fit("Bioshock Infinite", "BioShock Infinite: Legacy Edition"));
+        Assert.Null(GameTitles.Fit("Bioshock Infinite", "BioShock Infinite: Burial at Sea"));
+        Assert.Null(GameTitles.Fit("Bioshock", "BioShock Infinite: Legacy Edition"));
+    }
+
     [Theory]
     [InlineData("Grand Theft Auto IV - The Complete Edition", "Grand Theft Auto IV: The Complete Edition", 0)]
     [InlineData("Grand Theft Auto 4 Complete Edition", "Grand Theft Auto IV: The Complete Edition", 1)]
