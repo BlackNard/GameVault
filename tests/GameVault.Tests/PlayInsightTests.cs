@@ -133,13 +133,11 @@ public sealed class PlayInsightTests
             var done = (await library.SaveAsync(new(null, "Old win", other, folder, [], GameStatus.Completed))).Profile.Id;
             Assert.Null((await store.LoadCompletionAsync(done)).Value);
 
-            var steam = new SteamHoursService(store, new SteamLocalData(null), new GameVault.Infrastructure.Launching.StoreGameLauncher(Path.Combine(root, "none")),
-                (_, _) => Task.FromResult<SteamAppSummary?>(null));
             await store.SaveMetadataAsync(GameMetadataDocument.Empty(id) with
             { Fields = new() { [nameof(MetadataField.Genres)] = new("owner", true, DateTimeOffset.UtcNow, Items: ["Puzzle"]) } });
             await store.SaveRatingAsync(id, 9);
-            var read = (await new StatisticsService(store, steam).LoadAsync(TimeZoneInfo.Utc)).Games.Single(g => g.GameId == id);
-            var single = await new StatisticsService(store, steam).LoadGameAsync(id, TimeZoneInfo.Utc);
+            var read = (await new StatisticsService(store).LoadAsync(TimeZoneInfo.Utc)).Games.Single(g => g.GameId == id);
+            var single = await new StatisticsService(store).LoadGameAsync(id, TimeZoneInfo.Utc);
             Assert.Equal((id, 9), (single!.GameId, single.HalfStars));
             Assert.Equal(GameStatus.Completed, read.Status);
             Assert.Equal(["Puzzle"], read.Genres!);

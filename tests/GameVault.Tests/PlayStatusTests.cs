@@ -120,9 +120,7 @@ public sealed class PlayStatusTests : IDisposable
     {
         var id = await AddAsync(PlayStatus.Abandoned);
         await store.SaveStatisticsAsync(new(1, id, [new(Guid.NewGuid(), DateTimeOffset.UnixEpoch.AddYears(50), DateTimeOffset.UnixEpoch.AddYears(50).AddHours(1), 3600)], []));
-        var steam = new SteamHoursService(store, new SteamLocalData(null), new GameVault.Infrastructure.Launching.StoreGameLauncher(Path.Combine(root, "none")),
-            (_, _) => Task.FromResult<SteamAppSummary?>(null));
-        var game = Assert.Single((await new StatisticsService(store, steam).LoadAsync(TimeZoneInfo.Utc)).Games);
+        var game = Assert.Single((await new StatisticsService(store).LoadAsync(TimeZoneInfo.Utc)).Games);
         Assert.Equal("Abandoned", Assert.Single(PlayStatistics.StatusShares([game], null)).Name);
     }
 }

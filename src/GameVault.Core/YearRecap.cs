@@ -82,7 +82,7 @@ public static class YearRecap
 
         var undated = games.Sum(g => g.UndatedSeconds) > 0;
         slides.Add(new(RecapKind.Closing, $"That was {year}", "Thanks for playing", "Made on this PC from the play Geemo recorded." +
-            (undated ? " Time with no date (Steam hours, added time) is not counted." : ""), []));
+            (undated ? " Time with no date (added time) is not counted." : ""), []));
         return [.. slides];
     }
 
