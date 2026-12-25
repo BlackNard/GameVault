@@ -57,10 +57,11 @@ internal static class RingChart
         return geometry;
     }
 
-    private static Path Segment(double size, double thickness, (double Start, double Sweep) angle, string key, double opacity, string tip)
+    private static Path Segment(double size, double thickness, (double Start, double Sweep) angle, string key, double opacity, string name)
     {
-        var path = new Path { Data = Sector(size, thickness, angle.Start, angle.Sweep), Opacity = opacity, ToolTip = tip };
+        var path = new Path { Data = Sector(size, thickness, angle.Start, angle.Sweep), Opacity = opacity, RenderTransformOrigin = new Point(0.5, 0.5), RenderTransform = new ScaleTransform(1, 1) };
         path.SetResourceReference(Shape.FillProperty, key);
+        AutomationProperties.SetName(path, name);
         return path;
     }
 
@@ -71,49 +72,86 @@ internal static class RingChart
         return block;
     }
 
-    private static Grid Disc(double size, string top, string bottom)
+    /// <summary>The middle of a ring: a figure with up to two lines under it. It shows the total until a part is hovered.</summary>
+    private sealed class Centre
     {
-        var grid = new Grid { Width = size, Height = size };
-        var centre = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, MaxWidth = size * 0.58 };
-        centre.Children.Add(Text(top, Math.Max(14, size / 8), false, FontWeights.SemiBold));
-        if (bottom.Length > 0) centre.Children.Add(Text(bottom, 11, true));
-        grid.Children.Add(centre);
-        return grid;
+        private readonly TextBlock top, middle, low;
+        private readonly (string, string, string) resting;
+        public Centre(Grid disc, double size, string topText, string middleText)
+        {
+            top = Text(topText, Math.Max(14, size / 8), false, FontWeights.SemiBold);
+            middle = Text(middleText, 11, true);
+            low = Text("", 11, true);
+            resting = (topText, middleText, "");
+            var panel = new StackPanel { VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Center, MaxWidth = size * 0.6, IsHitTestVisible = false };
+            panel.Children.Add(top);
+            panel.Children.Add(middle);
+            panel.Children.Add(low);
+            disc.Children.Add(panel);
+            Show(resting);
+        }
+        public void Show((string Top, string Middle, string Low) lines)
+        {
+            top.Text = lines.Top;
+            middle.Text = lines.Middle;
+            low.Text = lines.Low;
+            middle.Visibility = lines.Middle.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            low.Visibility = lines.Low.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+        public void Reset() => Show(resting);
     }
 
-    /// <summary>A ring with its legend: a swatch, the name, the share and the detail for every part, and the figure in the middle.</summary>
+    /// <summary>Hovering a part lifts it, steps the others back and writes its figures in the middle; leaving restores the ring.</summary>
+    private static void Wire(IReadOnlyList<Path> parts, IReadOnlyList<double> resting, Centre centre, Func<int, (string, string, string)> figures)
+    {
+        for (var i = 0; i < parts.Count; i++)
+        {
+            var at = i;
+            parts[i].MouseEnter += (_, _) =>
+            {
+                for (var j = 0; j < parts.Count; j++)
+                {
+                    parts[j].Opacity = j == at ? 1 : resting[j] * 0.3;
+                    var scale = (ScaleTransform)parts[j].RenderTransform;
+                    scale.ScaleX = scale.ScaleY = j == at ? 1.06 : 1;
+                }
+                centre.Show(figures(at));
+            };
+            parts[i].MouseLeave += (_, _) =>
+            {
+                for (var j = 0; j < parts.Count; j++)
+                {
+                    parts[j].Opacity = resting[j];
+                    var scale = (ScaleTransform)parts[j].RenderTransform;
+                    scale.ScaleX = scale.ScaleY = 1;
+                }
+                centre.Reset();
+            };
+        }
+    }
+
+    /// <summary>A ring of the parts, the figure in the middle. Hover a part to see its name, time and share there.</summary>
     internal static FrameworkElement Build(IReadOnlyList<RingSlice> slices, string centreTop, string centreBottom, double size)
     {
         var parts = slices.Where(s => s.Weight > 0).ToArray();
         var total = parts.Sum(s => s.Weight);
         var angles = Angles(parts.Select(s => s.Weight).ToArray(), gap: 2);
         var thickness = Math.Max(14, size * 0.17);
-        var disc = Disc(size, centreTop, centreBottom);
-        var legend = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(18, 0, 0, 0), MinWidth = 170, MaxWidth = 260 };
+        var disc = new Grid { Width = size, Height = size, Margin = new Thickness(0, 0, 28, 14), HorizontalAlignment = HorizontalAlignment.Left };
+        var paths = new List<Path>();
+        var resting = new List<double>();
         for (var i = 0; i < parts.Length; i++)
         {
             var (key, opacity) = Palette[i % Palette.Length];
-            var share = (parts[i].Weight / total).ToString("P0", CultureInfo.CurrentCulture);
-            disc.Children.Insert(i, Segment(size, thickness, angles[i], key, opacity, $"{parts[i].Name}: {parts[i].Detail} ({share})"));
-            var swatch = new Border { Width = 10, Height = 10, CornerRadius = new CornerRadius(5), Opacity = opacity, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
-            swatch.SetResourceReference(Border.BackgroundProperty, key);
-            var line = new DockPanel { Margin = new Thickness(0, 0, 0, 6), ToolTip = $"{parts[i].Name}: {parts[i].Detail}" };
-            line.Children.Add(swatch);
-            var percent = Text(share, 13, true);
-            percent.Margin = new Thickness(10, 0, 0, 0);
-            DockPanel.SetDock(percent, Dock.Right);
-            line.Children.Add(percent);
-            var name = Text(parts[i].Name, 13, false);
-            name.TextAlignment = TextAlignment.Left;
-            line.Children.Add(name);
-            legend.Children.Add(line);
+            var path = Segment(size, thickness, angles[i], key, opacity, $"{parts[i].Name}: {parts[i].Detail}");
+            disc.Children.Add(path);
+            paths.Add(path);
+            resting.Add(opacity);
         }
-        if (parts.Length == 0) legend.Children.Add(Text("Nothing played.", 13, true));
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 28, 14), HorizontalAlignment = HorizontalAlignment.Left };
-        row.Children.Add(disc);
-        row.Children.Add(legend);
-        AutomationProperties.SetName(row, string.Join("; ", parts.Select(s => $"{s.Name}: {s.Detail}")));
-        return row;
+        var centre = new Centre(disc, size, parts.Length == 0 ? "—" : centreTop, parts.Length == 0 ? "Nothing played." : centreBottom);
+        Wire(paths, resting, centre, i => (parts[i].Detail, parts[i].Name, (parts[i].Weight / total).ToString("P0", CultureInfo.CurrentCulture)));
+        AutomationProperties.SetName(disc, string.Join("; ", parts.Select(s => $"{s.Name}: {s.Detail}")));
+        return disc;
     }
 
     /// <summary>The 24 hours of the day as a ring, the hour of midnight at the top; the busier an hour, the stronger its colour.</summary>
@@ -121,25 +159,29 @@ internal static class RingChart
     {
         var busiest = hours.Count == 0 ? 0 : hours.Max();
         var peak = busiest == 0 ? -1 : hours.ToList().IndexOf(busiest);
-        var disc = Disc(size, peak < 0 ? "—" : $"{peak:00}:00", peak < 0 ? "" : "Busiest hour");
         var thickness = Math.Max(16, size * 0.2);
+        var disc = new Grid { Width = size, Height = size, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        var paths = new List<Path>();
+        var resting = new List<double>();
         for (var hour = 0; hour < hours.Count; hour++)
         {
             var level = PlayStatistics.Level(hours[hour], busiest);
-            var tip = $"{hour:00}:00 to {(hour + 1) % 24:00}:00: {StatisticsView.Duration(hours[hour])}";
-            var segment = Segment(size, thickness, (hour * 15 + 0.75, 13.5), level == 0 ? "AppLine" : "AppAccent", level switch { 0 => 0.7, 1 => 0.3, 2 => 0.5, 3 => 0.75, _ => 1 }, tip);
-            AutomationProperties.SetName(segment, tip);
-            disc.Children.Insert(hour, segment);
+            var opacity = level switch { 0 => 0.7, 1 => 0.3, 2 => 0.5, 3 => 0.75, _ => 1 };
+            var path = Segment(size, thickness, (hour * 15 + 0.75, 13.5), level == 0 ? "AppLine" : "AppAccent", opacity, $"{hour:00}:00 to {(hour + 1) % 24:00}:00: {StatisticsView.Duration(hours[hour])}");
+            disc.Children.Add(path);
+            paths.Add(path);
+            resting.Add(opacity);
         }
+        var centre = new Centre(disc, size, peak < 0 ? "—" : $"{peak:00}:00", peak < 0 ? "" : "Busiest hour");
+        Wire(paths, resting, centre, h => (StatisticsView.Duration(hours[h]), $"{h:00}:00 to {(h + 1) % 24:00}:00", ""));
         var frame = new Grid { Width = size + 44, Height = size + 30, Margin = new Thickness(0, 0, 28, 14), HorizontalAlignment = HorizontalAlignment.Left };
-        disc.HorizontalAlignment = HorizontalAlignment.Center;
-        disc.VerticalAlignment = VerticalAlignment.Center;
         frame.Children.Add(disc);
         foreach (var (label, h, v) in new[] { ("00", HorizontalAlignment.Center, VerticalAlignment.Top), ("06", HorizontalAlignment.Right, VerticalAlignment.Center), ("12", HorizontalAlignment.Center, VerticalAlignment.Bottom), ("18", HorizontalAlignment.Left, VerticalAlignment.Center) })
         {
             var mark = Text(label, 11, true);
             mark.HorizontalAlignment = h;
             mark.VerticalAlignment = v;
+            mark.IsHitTestVisible = false;
             frame.Children.Add(mark);
         }
         AutomationProperties.SetName(frame, peak < 0 ? "Nothing played in this period." : $"Busiest hour {peak:00}:00 ({StatisticsView.Duration(busiest)})");
@@ -159,5 +201,6 @@ internal static class RingChart
         return string.Join(" | ", words);
     }
 
-    internal static int Segments(DependencyObject root) => LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>().Sum(c => c is Path ? 1 : Segments(c));
+    /// <summary>The coloured parts of a ring, in order (for tests).</summary>
+    internal static Path[] Slices(DependencyObject root) => [.. LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>().SelectMany(c => c is Path path ? [path] : Slices(c))];
 }
