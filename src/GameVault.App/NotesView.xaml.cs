@@ -25,9 +25,9 @@ public partial class NotesView : UserControl
     public NotesView(ApplicationPaths paths,AppDataStore store,Guid gameId,string theme,Func<bool>? isGameActive=null)
     {
         this.paths=paths;this.store=store;this.gameId=gameId;this.theme=theme;this.isGameActive=isGameActive??(()=>false);
-        InitializeComponent();Rating.Chosen+=RatingChosen;StatusChoice.SelectedValuePath="Tag";StatusChoice.ItemsSource=PlayStatuses.All.Select(s=>new ComboBoxItem{Tag=s,Content=PlayStatuses.Label(s)}).ToArray();
+        InitializeComponent();NoteText.Prepare(NoteBody);Rating.Chosen+=RatingChosen;StatusChoice.SelectedValuePath="Tag";StatusChoice.ItemsSource=PlayStatuses.All.Select(s=>new ComboBoxItem{Tag=s,Content=PlayStatuses.Label(s)}).ToArray();
         Loaded+=async(_,_)=>await Reload();
-        PreviewKeyDown+=async(_,e)=>{if(e.Key==Key.S&&Keyboard.Modifiers.HasFlag(ModifierKeys.Control)){e.Handled=true;if(!busy&&CanEdit)await Save();}};
+        PreviewKeyDown+=async(_,e)=>{if(e.Key==Key.Escape&&SessionsOverlay.Visibility==Visibility.Visible){e.Handled=true;CloseSessions(null,null);return;}if(e.Key==Key.S&&Keyboard.Modifiers.HasFlag(ModifierKeys.Control)){e.Handled=true;if(!busy&&CanEdit)await Save();}};
     }
     private bool CanEdit=>catalog is not null&&(review?catalog.CanReview:selected?.Row.CanEdit==true);
     private StoredDocument<NoteDocument>? Document=>review?catalog?.Review:selected?.Row.Note;
@@ -59,12 +59,12 @@ public partial class NotesView : UserControl
     private void LoadEntry(bool preserveDraft=false)
     {
         changing=true;if(!preserveDraft)editor=new(Document?.Value);
-        ListColumn.MinWidth=review?0:380;ListColumn.Width=review?new GridLength(0):new GridLength(2,GridUnitType.Star);SessionsPane.Visibility=review?Visibility.Collapsed:Visibility.Visible;
+        SessionsToggle.Visibility=review?Visibility.Collapsed:Visibility.Visible;SessionsOverlay.Visibility=Visibility.Collapsed;
         EntryHeading.Text=review?"Your game review":selected?.Date??"No recorded sessions yet";
         EntryContext.Text=review?catalog?.CanReview==true?"Your review stays when you replay or change status.":Document?.Value is null?
             "Mark this game Completed to write your first review.":"This review is protected; see the warning.":selected is null?
             "Play a session, then refresh to write a note.":selected.Started+" → "+selected.Ended+" · "+selected.Duration+"\n"+selected.Context;
-        NoteTitle.Text=editor.Title;NoteBody.Text=editor.Body;if(!CanEdit)editor.IsReadMode=true;
+        NoteTitle.Text=editor.Title;NoteTitle.FlowDirection=NoteText.DirectionOf(editor.Title);NoteText.Set(NoteBody,editor.Body);if(!CanEdit)editor.IsReadMode=true;
         SaveStatus.Text=editor.IsDirty?"Unsaved changes":Document?.Message??(editor.Saved is null?"No saved note":$"Saved · {editor.Saved.UpdatedAt.ToLocalTime():g}");
         SaveButton.Content=review?"Save review":"Save note";RatingPanel.Visibility=review?Visibility.Visible:Visibility.Collapsed;changing=false;Render();
     }
@@ -72,7 +72,7 @@ public partial class NotesView : UserControl
     {
         Fields.Visibility=activity?Visibility.Collapsed:Visibility.Visible;ActivityPanel.Visibility=activity?Visibility.Visible:Visibility.Collapsed;
         EditPanel.Visibility=editor.IsReadMode?Visibility.Collapsed:Visibility.Visible;ReadPanel.Visibility=editor.IsReadMode?Visibility.Visible:Visibility.Collapsed;
-        ReadTitle.Text=editor.Title;ReadBody.Text=editor.Body.Length==0?"No note written yet.":editor.Body;
+        ReadTitle.Text=editor.Title;if(editor.IsReadMode)NoteText.Set(ReadBody,editor.Body.Length==0?"No note written yet.":editor.Body);ReadTitle.FlowDirection=NoteText.DirectionOf(editor.Title);
         EditButton.IsEnabled=CanEdit;SaveButton.Visibility=editor.IsReadMode?Visibility.Collapsed:Visibility.Visible;SaveButton.IsEnabled=CanEdit&&editor.IsDirty;
         ReadButton.SetResourceReference(BorderBrushProperty,editor.IsReadMode?"AppAccent":"AppLine");EditButton.SetResourceReference(BorderBrushProperty,editor.IsReadMode?"AppLine":"AppAccent");
         SessionsTab.SetResourceReference(BorderBrushProperty,review||activity?"AppLine":"AppAccent");ReviewTab.SetResourceReference(BorderBrushProperty,review&&!activity?"AppAccent":"AppLine");
@@ -80,7 +80,7 @@ public partial class NotesView : UserControl
     }
     private void DraftChanged(object sender,TextChangedEventArgs e)
     {
-        if(changing)return;editor.Title=NoteTitle.Text;editor.Body=NoteBody.Text;SaveStatus.Text=editor.IsDirty?"Unsaved changes":"Saved";Render();
+        if(changing)return;NoteTitle.FlowDirection=NoteText.DirectionOf(NoteTitle.Text);editor.Title=NoteTitle.Text;editor.Body=NoteText.Get(NoteBody);NoteText.ApplyDirections(NoteBody);SaveStatus.Text=editor.IsDirty?"Unsaved changes":"Saved";Render();
     }
     private async Task LoadRating()
     {
@@ -122,6 +122,17 @@ public partial class NotesView : UserControl
         var answer=await InlinePrompts.ShowAsync(this,"Save changes before leaving this entry?\n\nYes: save changes.\nNo: discard changes.\nCancel: keep editing.","Unsaved note",MessageBoxButton.YesNoCancel,MessageBoxResult.Cancel);
         return await editor.TryLeaveAsync(()=>answer switch{MessageBoxResult.No=>NoteLeaveChoice.Discard,MessageBoxResult.Yes=>NoteLeaveChoice.Save,_=>NoteLeaveChoice.Cancel},Save);
     }
+    private void ToggleSessions(object sender,RoutedEventArgs e)
+    {
+        if(SessionsOverlay.Visibility==Visibility.Visible){CloseSessions(null,null);return;}
+        SessionsOverlay.Visibility=Visibility.Visible;SessionList.Focus();
+    }
+    private void SessionRowClicked(object sender,MouseButtonEventArgs e)
+    {
+        for(var node=e.OriginalSource as DependencyObject;node is not null&&node!=SessionList;node=System.Windows.Media.VisualTreeHelper.GetParent(node))
+            if(node is DataGridRow row){if(ReferenceEquals(row.Item,selected))CloseSessions(null,null);return;}
+    }
+    private void CloseSessions(object? sender,RoutedEventArgs? e){SessionsOverlay.Visibility=Visibility.Collapsed;SessionsToggle.Focus();}
     private async void SessionChanged(object sender,SelectionChangedEventArgs e)
     {
         if(changing||review||activity||busy)return;var next=SessionList.SelectedItem as SessionRow;
