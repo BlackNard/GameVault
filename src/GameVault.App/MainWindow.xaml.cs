@@ -86,6 +86,7 @@ public partial class MainWindow : Window
         Closing += BeforeClosing;
         Closed += (_, _) => StopAutoInfo();
         SourceInitialized += HookMaximizedSize;
+        Activated += (_, _) => { if (WindowState == WindowState.Maximized) KeepInsideScreen(); };   // the taskbar setting may have changed meanwhile
         Loaded += (_, _) => { KeepInsideScreen(); Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(KeepInsideScreen)); };
         SizeChanged += (_, _) => { if (WindowState == WindowState.Maximized) KeepInsideScreen(); };
         DpiChanged += (_, _) => KeepInsideScreen();

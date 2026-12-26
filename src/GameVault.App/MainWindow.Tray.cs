@@ -61,10 +61,15 @@ public partial class MainWindow
         var margin=measured
             ?ScreenFit.MaximizedMargin(ScreenFit.Overflow(window,work,dpi.DpiScaleX,dpi.DpiScaleY))
             :ScreenFit.MaximizedMargin(WindowChromeBehavior.MaximizedInset(WindowState,SystemParameters.WindowResizeBorderThickness));
+        // A taskbar that hides itself covers the bottom when the mouse reaches for it: keep that strip free of buttons.
+        var reserve=new Thickness(0);
+        if(ScreenFit.TryTaskbar(out var autoHide,out var edge,out var bar)&&ScreenFit.TryWorkArea(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var monitor,out _))
+            reserve=ScreenFit.AutoHideReserve(autoHide,edge,bar,monitor,dpi.DpiScaleX,dpi.DpiScaleY);
+        margin=new Thickness(margin.Left+reserve.Left,margin.Top+reserve.Top,margin.Right+reserve.Right,margin.Bottom+reserve.Bottom);
         WindowRoot.Margin=margin;
         // One line per change, so a PC where the bottom is still hidden can be read from the log (Settings, Diagnostics).
         GameVault.Infrastructure.Diagnostics.AppLog.Info(measured
-            ?$"Window fit: window {window.Left},{window.Top},{window.Right},{window.Bottom}; usable {work.Left},{work.Top},{work.Right},{work.Bottom}; scale {dpi.DpiScaleX:0.##}; margin {margin.Left:0.#},{margin.Top:0.#},{margin.Right:0.#},{margin.Bottom:0.#}"
+            ?$"Window fit: window {window.Left},{window.Top},{window.Right},{window.Bottom}; usable {work.Left},{work.Top},{work.Right},{work.Bottom}; scale {dpi.DpiScaleX:0.##}; margin {margin.Left:0.#},{margin.Top:0.#},{margin.Right:0.#},{margin.Bottom:0.#} (taskbar hides itself: {(reserve==new Thickness(0)?"no":"yes")})"
             :"Window fit: the screen could not be measured; the border size was used");
     }
     // Windows asks every window how large it is when maximized. A window with its own title bar is otherwise sized from the border it

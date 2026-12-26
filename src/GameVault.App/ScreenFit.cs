@@ -26,6 +26,32 @@ internal static class ScreenFit
     /// <summary>The margin for a maximized window: what spills over, plus a little air at the bottom.</summary>
     internal static Thickness MaximizedMargin(Thickness overflow) => new(overflow.Left, overflow.Top, overflow.Right, overflow.Bottom + BottomBreath);
 
+    /// <summary>
+    /// A taskbar that hides itself gives the window the whole screen and then slides over its edge when the mouse touches it, covering whatever is
+    /// there. Room the size of the bar is kept free on that side (edge: 0 left, 1 top, 2 right, 3 bottom), so the last row stays reachable.
+    /// </summary>
+    internal static Thickness AutoHideReserve(bool autoHide, uint edge, PixelBox bar, PixelBox monitor, double dpiScaleX, double dpiScaleY)
+    {
+        if (!autoHide || bar.Right <= bar.Left || bar.Bottom <= bar.Top) return new Thickness(0);
+        // A bar on another monitor does not cover this window.
+        if (bar.Right <= monitor.Left || bar.Left >= monitor.Right || bar.Bottom <= monitor.Top || bar.Top >= monitor.Bottom) return new Thickness(0);
+        var width = (bar.Right - bar.Left) / (dpiScaleX > 0 ? dpiScaleX : 1);
+        var height = (bar.Bottom - bar.Top) / (dpiScaleY > 0 ? dpiScaleY : 1);
+        return edge switch { 0 => new Thickness(width, 0, 0, 0), 1 => new Thickness(0, height, 0, 0), 2 => new Thickness(0, 0, width, 0), 3 => new Thickness(0, 0, 0, height), _ => new Thickness(0) };
+    }
+
+    /// <summary>Whether the taskbar hides itself, and where its bar is (it keeps its place while hidden).</summary>
+    internal static bool TryTaskbar(out bool autoHide, out uint edge, out PixelBox bar)
+    {
+        autoHide = false; edge = 3; bar = default;
+        var data = new AppBarData { Size = Marshal.SizeOf<AppBarData>() };
+        autoHide = ((nuint)SHAppBarMessage(4, ref data) & 1) != 0;      // ABM_GETSTATE, ABS_AUTOHIDE
+        data = new AppBarData { Size = Marshal.SizeOf<AppBarData>() };
+        if (SHAppBarMessage(5, ref data) == 0) return false;             // ABM_GETTASKBARPOS
+        edge = data.Edge; bar = new(data.Bar.Left, data.Bar.Top, data.Bar.Right, data.Bar.Bottom);
+        return true;
+    }
+
     /// <summary>The same rectangle, made no larger than the usable area and moved so that all of it is inside.</summary>
     internal static Rect FitInside(Rect bounds, Rect work)
     {
@@ -79,6 +105,10 @@ internal static class ScreenFit
 
     [StructLayout(LayoutKind.Sequential)]
     private struct NativeRect { public int Left; public int Top; public int Right; public int Bottom; }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct AppBarData { public int Size; public nint Window; public uint CallbackMessage; public uint Edge; public NativeRect Bar; public nint Param; }
+    [DllImport("shell32.dll", ExactSpelling = true)]
+    private static extern nuint SHAppBarMessage(uint message, ref AppBarData data);
     [StructLayout(LayoutKind.Sequential)]
     private struct MonitorInfo { public int Size; public NativeRect Monitor; public NativeRect Work; public uint Flags; }
     [DllImport("user32.dll", ExactSpelling = true)]

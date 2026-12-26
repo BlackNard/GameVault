@@ -46,6 +46,21 @@ public sealed class MaximizedWindowTests
     }
 
     [Fact]
+    public void ATaskbarThatHidesItselfLeavesItsOwnHeightFreeOnItsSide()
+    {
+        var monitor = new ScreenFit.PixelBox(0, 0, 2560, 1440);
+        var bottom = new ScreenFit.PixelBox(0, 1392, 2560, 1440);                // 48 px bar, scaling 100 %
+        Assert.Equal(new Thickness(0, 0, 0, 48), ScreenFit.AutoHideReserve(true, 3, bottom, monitor, 1, 1));
+        Assert.Equal(new Thickness(0, 0, 0, 38.4), ScreenFit.AutoHideReserve(true, 3, new(0, 1380, 2560, 1440), monitor, 1.5625, 1.5625));
+        Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(false, 3, bottom, monitor, 1, 1));            // a bar that stays does not need it
+        Assert.Equal(new Thickness(0, 48, 0, 0), ScreenFit.AutoHideReserve(true, 1, new(0, 0, 2560, 48), monitor, 1, 1));
+        Assert.Equal(new Thickness(60, 0, 0, 0), ScreenFit.AutoHideReserve(true, 0, new(0, 0, 60, 1440), monitor, 1, 1));
+        Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(true, 3, new(2560, 1392, 5120, 1440), monitor, 1, 1)); // the bar is on another monitor
+        Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(true, 3, default, monitor, 1, 1));
+        Assert.Contains("ScreenFit.AutoHideReserve", Source("MainWindow.Tray.cs"));
+    }
+
+    [Fact]
     public void TheMainWindowAppliesTheInsetWhenItsStateChanges()
     {
         Assert.Contains("x:Name=\"WindowRoot\"", Source("MainWindow.xaml"));
