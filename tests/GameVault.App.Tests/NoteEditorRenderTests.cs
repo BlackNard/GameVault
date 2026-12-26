@@ -2,6 +2,7 @@ using System.Runtime.ExceptionServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using GameVault.App;
@@ -55,6 +56,47 @@ public sealed class NoteEditorRenderTests
             }
         }
     });
+
+    /// <summary>WPF stamps typed runs with the direction the line had when they were typed; the line then changes side and the runs must follow it.</summary>
+    [Fact]
+    public void An_Arabic_line_typed_through_the_real_input_route_starts_from_the_right_edge() => InSta(() =>
+    {
+        var box = new RichTextBox { Width = 600, Height = 200, FontSize = 16, Background = Brushes.White, Foreground = Brushes.Black, BorderThickness = new Thickness(0), Padding = new Thickness(0) };
+        NoteText.Prepare(box);
+        NoteText.Set(box, "");
+        var source = new System.Windows.Interop.HwndSource(new System.Windows.Interop.HwndSourceParameters("note-test") { ParentWindow = new IntPtr(-3), Width = 600, Height = 200 }) { RootVisual = box };
+        try
+        {
+            box.Measure(new Size(600, 200)); box.Arrange(new Rect(0, 0, 600, 200)); box.UpdateLayout();
+            box.Focus(); Keyboard.Focus(box);
+            Assert.True(box.IsKeyboardFocused);
+            Enter(box, "أهلا سيجنالس");
+            box.UpdateLayout();
+
+            var line = box.Document.Blocks.OfType<Paragraph>().Single();
+            var first = line.ContentStart.GetCharacterRect(LogicalDirection.Forward).Left;
+            Assert.Equal("أهلا سيجنالس", TextOf(line));
+            Assert.Equal(FlowDirection.RightToLeft, line.FlowDirection);
+            Assert.True(first > 400, $"the line starts at x={first}, it should start at the right edge");
+            Assert.All(line.Inlines.OfType<Run>(), run => Assert.Equal(DependencyProperty.UnsetValue, run.ReadLocalValue(Inline.FlowDirectionProperty)));
+        }
+        finally { source.Dispose(); }
+    });
+
+    private static string TextOf(Paragraph paragraph) => new TextRange(paragraph.ContentStart, paragraph.ContentEnd).Text.TrimEnd('\r', '\n');
+
+    private static void Enter(RichTextBox box, string text)
+    {
+        foreach (var letter in text)
+        {
+            var composition = new TextComposition(InputManager.Current, box, letter.ToString());
+            var args = new TextCompositionEventArgs(Keyboard.PrimaryDevice, composition) { RoutedEvent = TextCompositionManager.PreviewTextInputEvent };
+            box.RaiseEvent(args);
+            if (!args.Handled) box.RaiseEvent(new TextCompositionEventArgs(Keyboard.PrimaryDevice, composition) { RoutedEvent = TextCompositionManager.TextInputEvent });
+            box.UpdateLayout();
+            box.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+        }
+    }
 
     [Fact]
     public void Deleting_the_first_letter_of_a_line_changes_its_side() => InSta(() =>

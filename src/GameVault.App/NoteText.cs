@@ -60,8 +60,22 @@ public static class NoteText
             var wanted = TextDirection.Of(ParagraphText(paragraph)) is { } rightToLeft ? (rightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight) : current;
             current = wanted;
             if (paragraph.FlowDirection != wanted) paragraph.FlowDirection = wanted;
+            ClearRunDirections(paragraph.Inlines);
         }
         } finally { applying = false; }
+    }
+
+    /// <summary>
+    /// WPF stamps every run it types with the direction the line had at that moment, and that stays on the run when the line later changes side,
+    /// so the text would keep drawing from the old edge. Runs must follow their line.
+    /// </summary>
+    private static void ClearRunDirections(InlineCollection inlines)
+    {
+        foreach (var inline in inlines)
+        {
+            if (inline.ReadLocalValue(Inline.FlowDirectionProperty) != DependencyProperty.UnsetValue) inline.ClearValue(Inline.FlowDirectionProperty);
+            if (inline is Span span) ClearRunDirections(span.Inlines);
+        }
     }
 
     [ThreadStatic] private static bool applying;
