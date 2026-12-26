@@ -8,14 +8,21 @@ public sealed class TextDirectionTests
     [Theory]
     [InlineData("The game starts well", false)]
     [InlineData("اللعبة تبدأ بشعور جيد", true)]
-    [InlineData("  12. اللعبة", true)]
-    [InlineData("Level 3 اللعبة", false)]
-    [InlineData("שלום", true)]
-    [InlineData("", false)]
-    [InlineData("123 !?", false)]
-    public void The_first_letter_decides_the_side(string text, bool rightToLeft) =>
-        Assert.Equal(rightToLeft, TextDirection.IsRightToLeft(text));
+    [InlineData("لعبة طفلة ترمز إلى البراءة.", true)]
+    [InlineData("A child's toy.", false)]
+    [InlineData("1. Diana ترمز إلى المستقبل والبراءة", true)]
+    [InlineData("The word بيت means home in this chapter", false)]
+    [InlineData("שלום עולם", true)]
+    public void The_script_most_letters_are_in_decides_the_side(string text, bool rightToLeft) =>
+        Assert.Equal(rightToLeft, TextDirection.Of(text));
 
-    [Fact]
-    public void Nothing_is_right_to_left_without_text() => Assert.False(TextDirection.IsRightToLeft(null));
+    [Theory]
+    [InlineData("")]
+    [InlineData("12 / 07 — ***")]
+    [InlineData(null)]
+    public void Text_without_letters_has_no_direction_of_its_own(string? text)
+    {
+        Assert.Null(TextDirection.Of(text));
+        Assert.False(TextDirection.IsRightToLeft(text));
+    }
 }

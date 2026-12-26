@@ -34,7 +34,7 @@ public partial class NotesView
         var longest=summary.Sessions.FirstOrDefault(s=>s.Session.Id==summary.LongestSessionId);
         LongestButton.Content=longest is null?"None":Duration(longest.AdjustedSeconds);LongestButton.IsEnabled=longest is not null&&!busy;
         LastPlayed.Text=summary.LastPlayed?.ToLocalTime().ToString("g")??"Not yet";
-        TimezoneNotice.Text="Times: "+TimeZoneInfo.Local.Id+" (offsets shown per session)";
+        TimezoneNotice.Text=(rows.Length==0?"No recorded sessions yet. Play a session, then choose Refresh.\n":"")+"Times: "+TimeZoneInfo.Local.Id+" (offsets shown per session)";
         UpdateHistoryButtons();
     }
     private void UpdateHistoryButtons()
@@ -49,7 +49,7 @@ public partial class NotesView
     private async void SelectLongest(object sender,RoutedEventArgs e)
     {
         var id=summary?.LongestSessionId;if(id is null||!await LeaveDraft())return;
-        review=activity=false;BindRows(id);LoadEntry();if(selected is not null)SessionList.ScrollIntoView(selected);
+        review=activity=false;BindRows(id);open=selected is not null;LoadEntry();if(selected is not null)SessionList.ScrollIntoView(selected);
     }
     private void GroupChanged(object sender,SelectionChangedEventArgs e){if(!changing)UpdateActivity();}
     private void UpdateActivity()

@@ -35,8 +35,13 @@ public static class NoteText
     public static void Set(RichTextBox box, string text)
     {
         var document = new FlowDocument { PagePadding = new Thickness(0) };
+        var current = FlowDirection.LeftToRight;
         foreach (var line in (text ?? "").Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'))
-            document.Blocks.Add(Line(line));
+        {
+            var paragraph = Line(line, current);
+            current = paragraph.FlowDirection;
+            document.Blocks.Add(paragraph);
+        }
         box.Document = document;
     }
 
@@ -49,9 +54,11 @@ public static class NoteText
         if (applying) return;
         applying = true;
         try {
+        var current = FlowDirection.LeftToRight;                // a line with no letters yet carries on from the line above
         foreach (var paragraph in box.Document.Blocks.OfType<Paragraph>())
         {
-            var wanted = DirectionOf(ParagraphText(paragraph));
+            var wanted = TextDirection.Of(ParagraphText(paragraph)) is { } rightToLeft ? (rightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight) : current;
+            current = wanted;
             if (paragraph.FlowDirection != wanted) paragraph.FlowDirection = wanted;
         }
         } finally { applying = false; }
@@ -62,9 +69,9 @@ public static class NoteText
     public static FlowDirection DirectionOf(string text) =>
         TextDirection.IsRightToLeft(text) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
-    private static Paragraph Line(string text)
+    private static Paragraph Line(string text, FlowDirection fallback)
     {
-        var paragraph = new Paragraph { Margin = new Thickness(0), FlowDirection = DirectionOf(text) };
+        var paragraph = new Paragraph { Margin = new Thickness(0), FlowDirection = TextDirection.Of(text) is { } rightToLeft ? (rightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight) : fallback };
         if (text.Length > 0) paragraph.Inlines.Add(new Run(text));
         return paragraph;
     }

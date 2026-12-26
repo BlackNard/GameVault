@@ -17,7 +17,7 @@ public partial class NotesView : UserControl
     private GameNotes? catalog;
     private NoteEditorState editor=new(null);
     private SessionRow? selected;
-    private bool review,activity,changing=true,busy;
+    private bool review,activity,open,changing=true,busy;
     private NoteExportWindow? exportView;
     private TaskCompletionSource? idle;
     public event EventHandler? BackRequested;
@@ -27,7 +27,7 @@ public partial class NotesView : UserControl
         this.paths=paths;this.store=store;this.gameId=gameId;this.theme=theme;this.isGameActive=isGameActive??(()=>false);
         InitializeComponent();NoteText.Prepare(NoteBody);Rating.Chosen+=RatingChosen;StatusChoice.SelectedValuePath="Tag";StatusChoice.ItemsSource=PlayStatuses.All.Select(s=>new ComboBoxItem{Tag=s,Content=PlayStatuses.Label(s)}).ToArray();
         Loaded+=async(_,_)=>await Reload();
-        PreviewKeyDown+=async(_,e)=>{if(e.Key==Key.Escape&&SessionsOverlay.Visibility==Visibility.Visible){e.Handled=true;CloseSessions(null,null);return;}if(e.Key==Key.S&&Keyboard.Modifiers.HasFlag(ModifierKeys.Control)){e.Handled=true;if(!busy&&CanEdit)await Save();}};
+        PreviewKeyDown+=async(_,e)=>{if(e.Key==Key.S&&Keyboard.Modifiers.HasFlag(ModifierKeys.Control)){e.Handled=true;if(!busy&&CanEdit)await Save();}};
     }
     private bool CanEdit=>catalog is not null&&(review?catalog.CanReview:selected?.Row.CanEdit==true);
     private StoredDocument<NoteDocument>? Document=>review?catalog?.Review:selected?.Row.Note;
@@ -59,7 +59,7 @@ public partial class NotesView : UserControl
     private void LoadEntry(bool preserveDraft=false)
     {
         changing=true;if(!preserveDraft)editor=new(Document?.Value);
-        SessionsToggle.Visibility=review?Visibility.Collapsed:Visibility.Visible;SessionsOverlay.Visibility=Visibility.Collapsed;
+        BackToListButton.Visibility=review?Visibility.Collapsed:Visibility.Visible;
         EntryHeading.Text=review?"Your game review":selected?.Date??"No recorded sessions yet";
         EntryContext.Text=review?catalog?.CanReview==true?"Your review stays when you replay or change status.":Document?.Value is null?
             "Mark this game Completed to write your first review.":"This review is protected; see the warning.":selected is null?
@@ -70,6 +70,9 @@ public partial class NotesView : UserControl
     }
     private void Render()
     {
+        var editorPage=review||(open&&!activity);
+        SessionsPane.Visibility=!review&&!open?Visibility.Visible:Visibility.Collapsed;EditorPage.Visibility=editorPage?Visibility.Visible:Visibility.Collapsed;
+        TopBar.Visibility=StatsBar.Visibility=open&&!review&&!activity?Visibility.Collapsed:Visibility.Visible;
         Fields.Visibility=activity?Visibility.Collapsed:Visibility.Visible;ActivityPanel.Visibility=activity?Visibility.Visible:Visibility.Collapsed;
         EditPanel.Visibility=editor.IsReadMode?Visibility.Collapsed:Visibility.Visible;ReadPanel.Visibility=editor.IsReadMode?Visibility.Visible:Visibility.Collapsed;
         ReadTitle.Text=editor.Title;if(editor.IsReadMode)NoteText.Set(ReadBody,editor.Body.Length==0?"No note written yet.":editor.Body);ReadTitle.FlowDirection=NoteText.DirectionOf(editor.Title);
@@ -122,24 +125,21 @@ public partial class NotesView : UserControl
         var answer=await InlinePrompts.ShowAsync(this,"Save changes before leaving this entry?\n\nYes: save changes.\nNo: discard changes.\nCancel: keep editing.","Unsaved note",MessageBoxButton.YesNoCancel,MessageBoxResult.Cancel);
         return await editor.TryLeaveAsync(()=>answer switch{MessageBoxResult.No=>NoteLeaveChoice.Discard,MessageBoxResult.Yes=>NoteLeaveChoice.Save,_=>NoteLeaveChoice.Cancel},Save);
     }
-    private void ToggleSessions(object sender,RoutedEventArgs e)
-    {
-        if(SessionsOverlay.Visibility==Visibility.Visible){CloseSessions(null,null);return;}
-        SessionsOverlay.Visibility=Visibility.Visible;SessionList.Focus();
-    }
     private void SessionRowClicked(object sender,MouseButtonEventArgs e)
     {
         for(var node=e.OriginalSource as DependencyObject;node is not null&&node!=SessionList;node=System.Windows.Media.VisualTreeHelper.GetParent(node))
-            if(node is DataGridRow row){if(ReferenceEquals(row.Item,selected))CloseSessions(null,null);return;}
+            if(node is DataGridRow row){if(row.Item is SessionRow item&&!busy)_=OpenSession(item);return;}
     }
-    private void CloseSessions(object? sender,RoutedEventArgs? e){SessionsOverlay.Visibility=Visibility.Collapsed;SessionsToggle.Focus();}
-    private async void SessionChanged(object sender,SelectionChangedEventArgs e)
+    private void SessionKeyDown(object sender,KeyEventArgs e){if(e.Key==Key.Enter&&SessionList.SelectedItem is SessionRow item&&!busy){e.Handled=true;_=OpenSession(item);}}
+    private async Task OpenSession(SessionRow item)
     {
-        if(changing||review||activity||busy)return;var next=SessionList.SelectedItem as SessionRow;
-        changing=true;SessionList.SelectedItem=selected;changing=false;if(!await LeaveDraft())return;
-        changing=true;selected=SessionList.Items.Cast<SessionRow>().FirstOrDefault(r=>r.Row.Id==next?.Row.Id);SessionList.SelectedItem=selected;changing=false;LoadEntry();
+        changing=true;selected=item;SessionList.SelectedItem=item;changing=false;
+        if(!await LeaveDraft())return;
+        open=true;LoadEntry();
     }
-    private async void ShowSessions(object sender,RoutedEventArgs e){if((review||activity)&&await LeaveDraft()){review=activity=false;LoadEntry();}}
+    private async void BackToSessions(object sender,RoutedEventArgs e){if(!await LeaveDraft())return;open=false;Render();SessionList.Focus();}
+    private void SessionChanged(object sender,SelectionChangedEventArgs e){}
+    private async void ShowSessions(object sender,RoutedEventArgs e){if((review||activity||open)&&await LeaveDraft()){review=activity=open=false;LoadEntry();}}
     private async void ShowReview(object sender,RoutedEventArgs e){if((!review||activity)&&await LeaveDraft()){review=true;activity=false;LoadEntry();}}
     private async void ShowActivity(object sender,RoutedEventArgs e){if(!activity&&await LeaveDraft()){LoadEntry();activity=true;Render();UpdateActivity();}}
     private async void RefreshSessions(object sender,RoutedEventArgs e){if(await LeaveDraft())await Reload();}

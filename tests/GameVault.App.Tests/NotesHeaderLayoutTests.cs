@@ -78,8 +78,7 @@ public sealed class NotesHeaderLayoutTests
         Assert.Same(Named("StatusChoice").Parent, Named("ExportButton").Parent);
         // The list is a full-height pane beside the note, not a fixed 160px strip.
         Assert.DoesNotContain(document.Descendants(), e => (string?)e.Attribute(x + "Name") == "SessionsRow");
-        Assert.DoesNotContain(Named("Fields").Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");   // the editor owns the page; the list is a slide-over
-        Assert.Contains(Named("SessionsPane").Ancestors(), e => (string?)e.Attribute(x + "Name") == "SessionsOverlay");
+        Assert.DoesNotContain(Named("Fields").Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");
         Assert.Same(Named("SessionsPane"), Named("SessionList").Parent);
         Assert.DoesNotContain(document.Descendants(), e => (string?)e.Attribute("Height") == "160");
         // Compact list columns; per-session detail (offsets, measured time) lives with the selected note.
@@ -89,19 +88,19 @@ public sealed class NotesHeaderLayoutTests
     }
 
     [Fact]
-    public void The_session_list_is_a_closed_slide_over_that_a_button_opens_and_the_title_follows_its_first_letter()
+    public void Sessions_open_on_a_list_page_and_a_session_opens_a_page_of_its_own_for_the_note()
     {
         var document = Source();
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
         XElement Named(string name) => document.Descendants().Single(e => (string?)e.Attribute(x + "Name") == name);
-        var overlay = Named("SessionsOverlay");
-        Assert.Equal("Collapsed", (string?)overlay.Attribute("Visibility"));
-        Assert.Equal("5", (string?)overlay.Attribute("{clr-namespace:System.Windows.Controls;assembly=PresentationFramework}ZIndex") ?? (string?)overlay.Attributes().Single(a => a.Name.LocalName == "Panel.ZIndex").Value);
-        Assert.NotNull(Named("SessionsScrim").Attribute("MouseLeftButtonDown"));
-        Assert.Equal("ToggleSessions", (string?)Named("SessionsToggle").Attribute("Click"));
-        Assert.Contains(Named("SessionsToggle").Attributes(), a => a.Name.LocalName == "SettingHelp.Text");
+        Assert.Equal(Named("SessionsPane").Parent, Named("EditorPage").Parent);          // two pages in the same place; code shows one at a time
+        Assert.Equal("BackToSessions", (string?)Named("BackToListButton").Attribute("Click"));
+        Assert.Contains(Named("BackToListButton").Attributes(), a => a.Name.LocalName == "SettingHelp.Text");
+        Assert.NotNull(Named("SessionList").Attribute("PreviewMouseLeftButtonUp"));
+        Assert.NotNull(Named("SessionList").Attribute("PreviewKeyDown"));
+        Assert.NotNull(Named("TopBar")); Assert.NotNull(Named("StatsBar"));
         var code = File.ReadAllText(Path.Combine(Path.GetDirectoryName(typeof(NotesView).Assembly.Location)!, "..", "..", "..", "..", "..", "src", "GameVault.App", "NotesView.xaml.cs"));
-        Assert.Contains("e.Key==Key.Escape&&SessionsOverlay.Visibility==Visibility.Visible", code);
+        Assert.Contains("TopBar.Visibility=StatsBar.Visibility=open&&!review&&!activity", code);   // the note page uses the whole height
         Assert.Contains("NoteTitle.FlowDirection=NoteText.DirectionOf(NoteTitle.Text)", code);
     }
 
