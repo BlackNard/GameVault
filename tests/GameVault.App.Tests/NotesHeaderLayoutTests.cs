@@ -78,13 +78,30 @@ public sealed class NotesHeaderLayoutTests
         Assert.Same(Named("StatusChoice").Parent, Named("ExportButton").Parent);
         // The list is a full-height pane beside the note, not a fixed 160px strip.
         Assert.DoesNotContain(document.Descendants(), e => (string?)e.Attribute(x + "Name") == "SessionsRow");
-        Assert.Equal(2, Named("Fields").Elements().Single(e => e.Name.LocalName == "Grid.ColumnDefinitions").Elements().Count());
+        Assert.DoesNotContain(Named("Fields").Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");
         Assert.Same(Named("SessionsPane"), Named("SessionList").Parent);
         Assert.DoesNotContain(document.Descendants(), e => (string?)e.Attribute("Height") == "160");
         // Compact list columns; per-session detail (offsets, measured time) lives with the selected note.
         var headers = Named("SessionList").Descendants().Where(e => e.Name.LocalName == "DataGridTextColumn").Select(e => (string?)e.Attribute("Header")).ToArray();
         Assert.Equal(new[] { "Date", "Time", "Played", "Note" }, headers);
         Assert.Equal("SortChoice", Named("TableToolbar").Descendants().First(e => e.Name.LocalName == "ComboBox").Attribute(x + "Name")!.Value);
+    }
+
+    [Fact]
+    public void Sessions_open_on_a_list_page_and_a_session_opens_a_page_of_its_own_for_the_note()
+    {
+        var document = Source();
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        XElement Named(string name) => document.Descendants().Single(e => (string?)e.Attribute(x + "Name") == name);
+        Assert.Equal(Named("SessionsPane").Parent, Named("EditorPage").Parent);          // two pages in the same place; code shows one at a time
+        Assert.Equal("BackToSessions", (string?)Named("BackToListButton").Attribute("Click"));
+        Assert.Contains(Named("BackToListButton").Attributes(), a => a.Name.LocalName == "SettingHelp.Text");
+        Assert.NotNull(Named("SessionList").Attribute("PreviewMouseLeftButtonUp"));
+        Assert.NotNull(Named("SessionList").Attribute("PreviewKeyDown"));
+        Assert.NotNull(Named("TopBar")); Assert.NotNull(Named("StatsBar"));
+        var code = File.ReadAllText(Path.Combine(Path.GetDirectoryName(typeof(NotesView).Assembly.Location)!, "..", "..", "..", "..", "..", "src", "GameVault.App", "NotesView.xaml.cs"));
+        Assert.Contains("TopBar.Visibility=StatsBar.Visibility=open&&!review&&!activity", code);   // the note page uses the whole height
+        Assert.Contains("NoteTitle.FlowDirection=NoteText.DirectionOf(NoteTitle.Text)", code);
     }
 
     private static FrameworkElement LoadHeader(string theme)
