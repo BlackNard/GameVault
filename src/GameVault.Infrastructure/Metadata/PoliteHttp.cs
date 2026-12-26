@@ -15,9 +15,12 @@ public sealed class PoliteHttp : IDisposable
     private readonly SemaphoreSlim gate = new(1, 1);
     private readonly TimeSpan minimumGap;
     private DateTime lastRequest = DateTime.MinValue;
+    private readonly bool preferHttp2;
 
-    public PoliteHttp(string serviceName, HttpMessageHandler? handler = null, TimeSpan? timeout = null, TimeSpan? minimumGap = null)
+    /// <param name="preferHttp2">Ask for HTTP/2 and fall back to HTTP/1.1 only when the server cannot. HowLongToBeat answers the same request with a browser-verification page over HTTP/1.1 and with the game page over HTTP/2 (see #152); the request still names Geemo and nothing is hidden.</param>
+    public PoliteHttp(string serviceName, HttpMessageHandler? handler = null, TimeSpan? timeout = null, TimeSpan? minimumGap = null, bool preferHttp2 = false)
     {
+        this.preferHttp2 = preferHttp2;
         ServiceName = serviceName;
         client = new HttpClient(handler ?? new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, UseProxy = true }) { Timeout = timeout ?? TimeSpan.FromSeconds(10) };
         client.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("Geemo", "1"));
@@ -40,6 +43,7 @@ public sealed class PoliteHttp : IDisposable
             if (wait > TimeSpan.Zero) await Task.Delay(wait, cancellationToken).ConfigureAwait(false);
             lastRequest = DateTime.UtcNow;
             using var message = new HttpRequestMessage(HttpMethod.Get, url);
+            if (preferHttp2) { message.Version = System.Net.HttpVersion.Version20; message.VersionPolicy = HttpVersionPolicy.RequestVersionOrLower; }
             if (accept is not null) { message.Headers.Accept.Clear(); message.Headers.Accept.ParseAdd(accept); }
             using var response = await client.SendAsync(message, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
             if (response.StatusCode == HttpStatusCode.TooManyRequests) throw new IOException($"{ServiceName} asked Geemo to slow down. Try again later.");
