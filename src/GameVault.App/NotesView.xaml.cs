@@ -72,15 +72,23 @@ public partial class NotesView : UserControl
     {
         Fields.Visibility=activity?Visibility.Collapsed:Visibility.Visible;ActivityPanel.Visibility=activity?Visibility.Visible:Visibility.Collapsed;
         EditPanel.Visibility=editor.IsReadMode?Visibility.Collapsed:Visibility.Visible;ReadPanel.Visibility=editor.IsReadMode?Visibility.Visible:Visibility.Collapsed;
-        ReadTitle.Text=editor.Title;ReadBody.Text=editor.Body.Length==0?"No note written yet.":editor.Body;
+        ReadTitle.Text=editor.Title;ReadBody.Text=editor.Body.Length==0?"No note written yet.":editor.Body;ApplyDirection();
         EditButton.IsEnabled=CanEdit;SaveButton.Visibility=editor.IsReadMode?Visibility.Collapsed:Visibility.Visible;SaveButton.IsEnabled=CanEdit&&editor.IsDirty;
         ReadButton.SetResourceReference(BorderBrushProperty,editor.IsReadMode?"AppAccent":"AppLine");EditButton.SetResourceReference(BorderBrushProperty,editor.IsReadMode?"AppLine":"AppAccent");
         SessionsTab.SetResourceReference(BorderBrushProperty,review||activity?"AppLine":"AppAccent");ReviewTab.SetResourceReference(BorderBrushProperty,review&&!activity?"AppAccent":"AppLine");
         ActivityTab.SetResourceReference(BorderBrushProperty,activity?"AppAccent":"AppLine");UpdateHistoryButtons();
     }
+    private void ApplyDirection()
+    {
+        var edit=TextDirection.IsRightToLeft(NoteBody.Text)?FlowDirection.RightToLeft:FlowDirection.LeftToRight;
+        var read=TextDirection.IsRightToLeft(editor.Body)?FlowDirection.RightToLeft:FlowDirection.LeftToRight;
+        if(NoteBody.FlowDirection!=edit)NoteBody.FlowDirection=edit;
+        if(ReadBody.FlowDirection!=read)ReadBody.FlowDirection=read;
+        ReadTitle.FlowDirection=TextDirection.IsRightToLeft(editor.Title)?FlowDirection.RightToLeft:FlowDirection.LeftToRight;
+    }
     private void DraftChanged(object sender,TextChangedEventArgs e)
     {
-        if(changing)return;editor.Title=NoteTitle.Text;editor.Body=NoteBody.Text;SaveStatus.Text=editor.IsDirty?"Unsaved changes":"Saved";Render();
+        if(changing)return;editor.Title=NoteTitle.Text;editor.Body=NoteBody.Text;ApplyDirection();SaveStatus.Text=editor.IsDirty?"Unsaved changes":"Saved";Render();
     }
     private async Task LoadRating()
     {
