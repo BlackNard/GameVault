@@ -78,13 +78,31 @@ public sealed class NotesHeaderLayoutTests
         Assert.Same(Named("StatusChoice").Parent, Named("ExportButton").Parent);
         // The list is a full-height pane beside the note, not a fixed 160px strip.
         Assert.DoesNotContain(document.Descendants(), e => (string?)e.Attribute(x + "Name") == "SessionsRow");
-        Assert.Equal(2, Named("Fields").Elements().Single(e => e.Name.LocalName == "Grid.ColumnDefinitions").Elements().Count());
+        Assert.DoesNotContain(Named("Fields").Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");   // the editor owns the page; the list is a slide-over
+        Assert.Contains(Named("SessionsPane").Ancestors(), e => (string?)e.Attribute(x + "Name") == "SessionsOverlay");
         Assert.Same(Named("SessionsPane"), Named("SessionList").Parent);
         Assert.DoesNotContain(document.Descendants(), e => (string?)e.Attribute("Height") == "160");
         // Compact list columns; per-session detail (offsets, measured time) lives with the selected note.
         var headers = Named("SessionList").Descendants().Where(e => e.Name.LocalName == "DataGridTextColumn").Select(e => (string?)e.Attribute("Header")).ToArray();
         Assert.Equal(new[] { "Date", "Time", "Played", "Note" }, headers);
         Assert.Equal("SortChoice", Named("TableToolbar").Descendants().First(e => e.Name.LocalName == "ComboBox").Attribute(x + "Name")!.Value);
+    }
+
+    [Fact]
+    public void The_session_list_is_a_closed_slide_over_that_a_button_opens_and_the_title_follows_its_first_letter()
+    {
+        var document = Source();
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        XElement Named(string name) => document.Descendants().Single(e => (string?)e.Attribute(x + "Name") == name);
+        var overlay = Named("SessionsOverlay");
+        Assert.Equal("Collapsed", (string?)overlay.Attribute("Visibility"));
+        Assert.Equal("5", (string?)overlay.Attribute("{clr-namespace:System.Windows.Controls;assembly=PresentationFramework}ZIndex") ?? (string?)overlay.Attributes().Single(a => a.Name.LocalName == "Panel.ZIndex").Value);
+        Assert.NotNull(Named("SessionsScrim").Attribute("MouseLeftButtonDown"));
+        Assert.Equal("ToggleSessions", (string?)Named("SessionsToggle").Attribute("Click"));
+        Assert.Contains(Named("SessionsToggle").Attributes(), a => a.Name.LocalName == "SettingHelp.Text");
+        var code = File.ReadAllText(Path.Combine(Path.GetDirectoryName(typeof(NotesView).Assembly.Location)!, "..", "..", "..", "..", "..", "src", "GameVault.App", "NotesView.xaml.cs"));
+        Assert.Contains("e.Key==Key.Escape&&SessionsOverlay.Visibility==Visibility.Visible", code);
+        Assert.Contains("NoteTitle.FlowDirection=NoteText.DirectionOf(NoteTitle.Text)", code);
     }
 
     private static FrameworkElement LoadHeader(string theme)

@@ -15,6 +15,10 @@ public static class NoteText
     public static void Prepare(RichTextBox box)
     {
         box.AcceptsTab = true;
+        // Keep every line on its own side, also when WPF itself changes a paragraph (a new line copies the previous one, keyboard layout changes).
+        box.TextChanged += (_, _) => ApplyDirections(box);
+        box.SelectionChanged += (_, _) => ApplyDirections(box);
+        box.PreviewTextInput += (_, _) => box.Dispatcher.BeginInvoke(new Action(() => ApplyDirections(box)), System.Windows.Threading.DispatcherPriority.Input);
         foreach (var command in new RoutedCommand[] { EditingCommands.ToggleBold, EditingCommands.ToggleItalic, EditingCommands.ToggleUnderline })
             box.CommandBindings.Add(new CommandBinding(command, (_, _) => { }, (_, e) => { e.CanExecute = false; e.Handled = true; }));
         DataObject.AddPastingHandler(box, (_, e) =>
@@ -42,12 +46,18 @@ public static class NoteText
     /// <summary>Gives every paragraph the direction of its own first letter; touches only those that differ.</summary>
     public static void ApplyDirections(RichTextBox box)
     {
+        if (applying) return;
+        applying = true;
+        try {
         foreach (var paragraph in box.Document.Blocks.OfType<Paragraph>())
         {
             var wanted = DirectionOf(ParagraphText(paragraph));
             if (paragraph.FlowDirection != wanted) paragraph.FlowDirection = wanted;
         }
+        } finally { applying = false; }
     }
+
+    [ThreadStatic] private static bool applying;
 
     public static FlowDirection DirectionOf(string text) =>
         TextDirection.IsRightToLeft(text) ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
