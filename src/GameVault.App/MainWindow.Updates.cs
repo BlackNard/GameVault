@@ -226,6 +226,8 @@ public partial class MainWindow
     private async Task BeginUpdateAsync(UpdateInfo update)
     {
         if (!CanUpdateInPlace(update) && !IsReady(update)) { OpenReleasePage(update); return; }
+        // The progress and the result are written on the Updates page: take the player there, whichever button (or notice) started this.
+        await NavigateToAsync(new NavRoute(NavKind.Settings, Section: SettingsCatalog.Updates));
         if (updatingInPlace) { UpdateStatusText.Text = "The update is still downloading. It will be ready in a moment."; return; }
         if (busy || editorOpen || quitPreparing || stoppingObservation || InlinePrompts.IsOpen(this))
         {
