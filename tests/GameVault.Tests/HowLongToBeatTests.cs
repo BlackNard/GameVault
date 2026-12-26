@@ -25,6 +25,34 @@ public sealed class HowLongToBeatTests
 
     private MetadataRequest Request(GameIdentity? identity = null, string? steam = null) => new(id, "Tekken 8", "x.exe", null, steam, null, null, true, false, identity);
 
+    /// <summary>See #152: over HTTP/1.1 the site answers the app with its browser-verification page; over HTTP/2 it sends the game page.</summary>
+    [Fact]
+    public async Task The_page_is_asked_for_over_http2_and_the_other_sources_keep_the_default()
+    {
+        Version? seen = null;
+        var handler = new Handler(r => { seen = r.Version; return Html(Page(Tekken)); });
+        using var wiki = new WikidataProvider(new Handler(_ => Json("{}")), minimumGap: TimeSpan.Zero);
+        using var provider = new HowLongToBeatProvider(wiki, handler, minimumGap: TimeSpan.Zero);
+        Assert.NotNull(await provider.GetAsync(Request(new GameIdentity(HltbId: "113569")), CancellationToken.None));
+        Assert.Equal(new Version(2, 0), seen);
+
+        Version? other = null;
+        using var plain = new PoliteHttp("Other", new Handler(r => { other = r.Version; return Json("{}"); }), minimumGap: TimeSpan.Zero);
+        await plain.GetBytesAsync("https://example.org/x", CancellationToken.None);
+        Assert.Equal(new Version(1, 1), other);
+    }
+
+    [Fact]
+    public async Task A_verification_page_is_never_answered_and_gives_no_times()
+    {
+        var challenge = Encoding.UTF8.GetBytes("<!doctype html><html><head><title>Client Challenge</title></head><body><noscript>JavaScript is disabled</noscript></body></html>");
+        var handler = new Handler(_ => Html(challenge));
+        using var wiki = new WikidataProvider(new Handler(_ => Json("{}")), minimumGap: TimeSpan.Zero);
+        using var provider = new HowLongToBeatProvider(wiki, handler, minimumGap: TimeSpan.Zero);
+        Assert.Null(await provider.GetAsync(Request(new GameIdentity(HltbId: "113569")), CancellationToken.None));
+        Assert.Single(handler.Urls);                                                          // one request, no second try with other settings
+    }
+
     [Fact]
     public void The_times_are_read_from_the_page_and_odd_pages_give_nothing()
     {
