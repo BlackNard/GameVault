@@ -11,6 +11,14 @@ public static class ReleaseNotes
 {
     public static IReadOnlyList<ReleaseNote> All { get; } =
     [
+        new("1.0.4",
+            [
+                "Session notes have a page of their own: Sessions shows the list, and choosing a session opens a roomy page for its note."
+            ],
+            [
+                "Notes in Arabic and English: every line and the title start from their own side, even when you mix the two in one note.",
+                "Update now takes you to the Updates page, where the download and install progress is shown."
+            ]),
         new("1.0.3",
             [],
             [
