@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 using System.Windows;
 
@@ -17,6 +18,51 @@ public sealed class MaximizedWindowTests
         Assert.Equal(border, WindowChromeBehavior.MaximizedInset(WindowState.Maximized, border));
         Assert.Equal(new Thickness(0), WindowChromeBehavior.MaximizedInset(WindowState.Normal, border));
         Assert.Equal(new Thickness(0), WindowChromeBehavior.MaximizedInset(WindowState.Minimized, border));
+    }
+
+    [Fact]
+    public void WindowsIsToldToMaximizeOnlyOverTheUsableArea()
+    {
+        // 2560 x 1440 with a 48 px taskbar along the bottom; and a second monitor to the left (negative origin) with the taskbar on the left.
+        Assert.Equal(new ScreenFit.PixelBox(0, 0, 2560, 1392), ScreenFit.MaximizedBox(new(0, 0, 2560, 1440), new(0, 0, 2560, 1392)));
+        Assert.Equal(new ScreenFit.PixelBox(48, 0, 1920, 1080), ScreenFit.MaximizedBox(new(-1920, 0, 0, 1080), new(-1872, 0, 0, 1080)));
+
+        var info = Marshal.AllocHGlobal(40);
+        try
+        {
+            for (var offset = 0; offset < 40; offset += 4) Marshal.WriteInt32(info, offset, 7);
+            // Not a real window, so nothing is measured and nothing is touched.
+            ScreenFit.LimitMaximized(0, info);
+            ScreenFit.LimitMaximized(12345, 0);
+            for (var offset = 0; offset < 40; offset += 4) Assert.Equal(7, Marshal.ReadInt32(info, offset));
+        }
+        finally { Marshal.FreeHGlobal(info); }
+
+        var source = Source("MainWindow.Tray.cs");
+        Assert.Contains("AddHook(LimitMaximizedSize)", source);
+        Assert.Contains("0x0024", source);                         // WM_GETMINMAXINFO
+        Assert.Contains("Window fit:", source);                   // what was measured goes to the log
+        Assert.Contains("SourceInitialized += HookMaximizedSize", Source("MainWindow.xaml.cs"));
+    }
+
+    [Fact]
+    public void ATaskbarThatHidesItselfLeavesItsOwnHeightFreeOnItsSide()
+    {
+        var monitor = new ScreenFit.PixelBox(0, 0, 2560, 1440);
+        var bottom = new ScreenFit.PixelBox(0, 1392, 2560, 1440);                // 48 px bar, scaling 100 %
+        Assert.Equal(new Thickness(0, 0, 0, 48), ScreenFit.AutoHideReserve(true, 3, bottom, monitor, 1, 1));
+        Assert.Equal(new Thickness(0, 0, 0, 38.4), ScreenFit.AutoHideReserve(true, 3, new(0, 1380, 2560, 1440), monitor, 1.5625, 1.5625));
+        Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(false, 3, bottom, monitor, 1, 1));            // a bar that stays does not need it
+        Assert.Equal(new Thickness(0, 48, 0, 0), ScreenFit.AutoHideReserve(true, 1, new(0, 0, 2560, 48), monitor, 1, 1));
+        Assert.Equal(new Thickness(60, 0, 0, 0), ScreenFit.AutoHideReserve(true, 0, new(0, 0, 60, 1440), monitor, 1, 1));
+        Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(true, 3, new(2560, 1392, 5120, 1440), monitor, 1, 1)); // the bar is on another monitor
+        Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(true, 3, default, monitor, 1, 1));
+        var tray = Source("MainWindow.Tray.cs");
+        Assert.Equal(2, tray.Split("ScreenFit.AutoHideReserve").Length - 1);     // the maximized window and the restored one
+        // MainWindow is the only window with its own title bar; everything else is drawn inside it (or is a native dialog), so one margin covers it.
+        var users = Directory.GetFiles(Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GameVault.App", "MainWindow.xaml")))!)), "*.cs", SearchOption.AllDirectories)
+            .Where(file => File.ReadAllText(file).Contains("WindowChromeBehavior.Apply(")).Select(Path.GetFileName).ToArray();
+        Assert.Equal(new[] { "MainWindow.Navigation.cs" }, users.Where(name => name != "WindowChromeBehavior.cs").ToArray());
     }
 
     [Fact]

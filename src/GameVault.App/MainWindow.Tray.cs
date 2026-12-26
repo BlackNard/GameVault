@@ -57,9 +57,34 @@ public partial class MainWindow
     {
         if(WindowState!=WindowState.Maximized){WindowRoot.Margin=new Thickness(0);return;}
         var dpi=System.Windows.Media.VisualTreeHelper.GetDpi(this);
-        WindowRoot.Margin=ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var window,out var work)
+        var measured=ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var window,out var work);
+        var margin=measured
             ?ScreenFit.MaximizedMargin(ScreenFit.Overflow(window,work,dpi.DpiScaleX,dpi.DpiScaleY))
             :ScreenFit.MaximizedMargin(WindowChromeBehavior.MaximizedInset(WindowState,SystemParameters.WindowResizeBorderThickness));
+        // A taskbar that hides itself covers the bottom when the mouse reaches for it: keep that strip free of buttons.
+        var reserve=new Thickness(0);
+        if(ScreenFit.TryTaskbar(out var autoHide,out var edge,out var bar)&&ScreenFit.TryWorkArea(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var monitor,out _))
+            reserve=ScreenFit.AutoHideReserve(autoHide,edge,bar,monitor,dpi.DpiScaleX,dpi.DpiScaleY);
+        margin=new Thickness(margin.Left+reserve.Left,margin.Top+reserve.Top,margin.Right+reserve.Right,margin.Bottom+reserve.Bottom);
+        WindowRoot.Margin=margin;
+        // One line per change, so a PC where the bottom is still hidden can be read from the log (Settings, Diagnostics).
+        GameVault.Infrastructure.Diagnostics.AppLog.Info(measured
+            ?$"Window fit: window {window.Left},{window.Top},{window.Right},{window.Bottom}; usable {work.Left},{work.Top},{work.Right},{work.Bottom}; scale {dpi.DpiScaleX:0.##}; margin {margin.Left:0.#},{margin.Top:0.#},{margin.Right:0.#},{margin.Bottom:0.#} (taskbar hides itself: {(reserve==new Thickness(0)?"no":"yes")})"
+            :"Window fit: the screen could not be measured; the border size was used");
+    }
+    // Windows asks every window how large it is when maximized. A window with its own title bar is otherwise sized from the border it
+    // lacks, which can reach under the taskbar: answer with the usable area, then the margin above only has to cover what is left.
+    private nint LimitMaximizedSize(nint hwnd,int message,nint wParam,nint lParam,ref bool handled)
+    {
+        if(message==0x0024)ScreenFit.LimitMaximized(hwnd,lParam); // WM_GETMINMAXINFO; WPF still adds its own minimum and maximum sizes
+        return 0;
+    }
+    private void HookMaximizedSize(object? sender,EventArgs e)
+    {
+        var source=System.Windows.Interop.HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(this).Handle);
+        source?.AddHook(LimitMaximizedSize);
+        // The window may still be settling when it first measures: look once more when the app is idle.
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(KeepInsideScreen));
     }
     // The restored window (1280 x 850 by default) can be taller than a small screen leaves room for once the taskbar is counted.
     private void FitRestoredWindow()
@@ -67,6 +92,12 @@ public partial class MainWindow
         var dpi=System.Windows.Media.VisualTreeHelper.GetDpi(this);
         if(!ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out _,out var work))return;
         var area=new Rect(work.Left/dpi.DpiScaleX,work.Top/dpi.DpiScaleY,(work.Right-work.Left)/dpi.DpiScaleX,(work.Bottom-work.Top)/dpi.DpiScaleY);
+        // A taskbar that hides itself is not subtracted from the work area, yet it slides over the window: keep its strip free here too.
+        if(ScreenFit.TryTaskbar(out var autoHide,out var edge,out var bar)&&ScreenFit.TryWorkArea(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var monitor,out _))
+        {
+            var reserve=ScreenFit.AutoHideReserve(autoHide,edge,bar,monitor,dpi.DpiScaleX,dpi.DpiScaleY);
+            area=new Rect(area.Left+reserve.Left,area.Top+reserve.Top,Math.Max(1,area.Width-reserve.Left-reserve.Right),Math.Max(1,area.Height-reserve.Top-reserve.Bottom));
+        }
         var fitted=ScreenFit.FitInside(new Rect(Left,Top,Width,Height),area);
         if(fitted==new Rect(Left,Top,Width,Height))return;
         Left=fitted.Left;Top=fitted.Top;Width=fitted.Width;Height=fitted.Height;
