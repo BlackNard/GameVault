@@ -11,6 +11,13 @@ public static class ReleaseNotes
 {
     public static IReadOnlyList<ReleaseNote> All { get; } =
     [
+        new("1.0.3",
+            [],
+            [
+                "How long to beat works again for games that had no times.",
+                "The bottom of the window stays clear of the taskbar, including a taskbar that hides itself.",
+                "Games that were looked up before are checked again, so missing details and times fill in."
+            ]),
         new("1.0.2",
             [],
             [
