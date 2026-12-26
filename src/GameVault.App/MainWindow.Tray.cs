@@ -92,6 +92,12 @@ public partial class MainWindow
         var dpi=System.Windows.Media.VisualTreeHelper.GetDpi(this);
         if(!ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out _,out var work))return;
         var area=new Rect(work.Left/dpi.DpiScaleX,work.Top/dpi.DpiScaleY,(work.Right-work.Left)/dpi.DpiScaleX,(work.Bottom-work.Top)/dpi.DpiScaleY);
+        // A taskbar that hides itself is not subtracted from the work area, yet it slides over the window: keep its strip free here too.
+        if(ScreenFit.TryTaskbar(out var autoHide,out var edge,out var bar)&&ScreenFit.TryWorkArea(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var monitor,out _))
+        {
+            var reserve=ScreenFit.AutoHideReserve(autoHide,edge,bar,monitor,dpi.DpiScaleX,dpi.DpiScaleY);
+            area=new Rect(area.Left+reserve.Left,area.Top+reserve.Top,Math.Max(1,area.Width-reserve.Left-reserve.Right),Math.Max(1,area.Height-reserve.Top-reserve.Bottom));
+        }
         var fitted=ScreenFit.FitInside(new Rect(Left,Top,Width,Height),area);
         if(fitted==new Rect(Left,Top,Width,Height))return;
         Left=fitted.Left;Top=fitted.Top;Width=fitted.Width;Height=fitted.Height;

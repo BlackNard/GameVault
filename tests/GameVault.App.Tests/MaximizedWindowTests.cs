@@ -57,7 +57,12 @@ public sealed class MaximizedWindowTests
         Assert.Equal(new Thickness(60, 0, 0, 0), ScreenFit.AutoHideReserve(true, 0, new(0, 0, 60, 1440), monitor, 1, 1));
         Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(true, 3, new(2560, 1392, 5120, 1440), monitor, 1, 1)); // the bar is on another monitor
         Assert.Equal(new Thickness(0), ScreenFit.AutoHideReserve(true, 3, default, monitor, 1, 1));
-        Assert.Contains("ScreenFit.AutoHideReserve", Source("MainWindow.Tray.cs"));
+        var tray = Source("MainWindow.Tray.cs");
+        Assert.Equal(2, tray.Split("ScreenFit.AutoHideReserve").Length - 1);     // the maximized window and the restored one
+        // MainWindow is the only window with its own title bar; everything else is drawn inside it (or is a native dialog), so one margin covers it.
+        var users = Directory.GetFiles(Path.GetFullPath(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "src", "GameVault.App", "MainWindow.xaml")))!)), "*.cs", SearchOption.AllDirectories)
+            .Where(file => File.ReadAllText(file).Contains("WindowChromeBehavior.Apply(")).Select(Path.GetFileName).ToArray();
+        Assert.Equal(new[] { "MainWindow.Navigation.cs" }, users.Where(name => name != "WindowChromeBehavior.cs").ToArray());
     }
 
     [Fact]
