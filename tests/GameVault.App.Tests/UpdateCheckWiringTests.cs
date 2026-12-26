@@ -15,6 +15,19 @@ public sealed class UpdateCheckWiringTests
     private static string Source(string name) => File.ReadAllText(Path.Combine(Root(), "src", "GameVault.App", name));
 
     [Fact]
+    public void Starting_an_update_from_anywhere_takes_the_player_to_the_Updates_page_before_any_progress_is_written()
+    {
+        var code = Source("MainWindow.Updates.cs");
+        var start = code.IndexOf("private async Task BeginUpdateAsync", StringComparison.Ordinal);
+        var body = code[start..];
+        var go = body.IndexOf("NavigateToAsync(new NavRoute(NavKind.Settings, Section: SettingsCatalog.Updates))", StringComparison.Ordinal);
+        Assert.True(go > 0, "BeginUpdateAsync must open the Updates settings page");
+        Assert.True(go < body.IndexOf("UpdateStatusText.Text", StringComparison.Ordinal), "the page opens before any status text is written");
+        Assert.True(go < body.IndexOf("DownloadAsync(update, quiet: false)", StringComparison.Ordinal), "the page opens before a download starts");
+        Assert.Contains("_ = BeginUpdateAsync(update)", Source("MainWindow.Notices.cs"));       // the notice uses the same path
+    }
+
+    [Fact]
     public void The_running_app_knows_its_version_from_the_build_properties()
     {
         var props = File.ReadAllText(Path.Combine(Root(), "Directory.Build.props"));
