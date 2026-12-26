@@ -37,17 +37,44 @@ internal static class ScreenFit
         return new Rect(left, top, width, height);
     }
 
+    /// <summary>Where Windows should put a maximized window, relative to its monitor: exactly the usable area, so the taskbar is never covered.</summary>
+    internal static PixelBox MaximizedBox(PixelBox monitor, PixelBox work) =>
+        new(work.Left - monitor.Left, work.Top - monitor.Top, work.Right - monitor.Left, work.Bottom - monitor.Top);
+
     /// <summary>The window's rectangle and the usable area of the screen it is on, in pixels.</summary>
     internal static bool TryMeasure(nint hwnd, out PixelBox window, out PixelBox work)
     {
-        window = work = default;
-        if (hwnd == 0 || !GetWindowRect(hwnd, out var rect)) return false;
-        var monitor = MonitorFromWindow(hwnd, 2); // MONITOR_DEFAULTTONEAREST
-        var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
-        if (monitor == 0 || !GetMonitorInfo(monitor, ref info)) return false;
+        window = default;
+        if (hwnd == 0 || !GetWindowRect(hwnd, out var rect)) { work = default; return false; }
         window = new(rect.Left, rect.Top, rect.Right, rect.Bottom);
+        return TryWorkArea(hwnd, out _, out work);
+    }
+
+    /// <summary>The whole monitor and its usable area (without the taskbar), in pixels.</summary>
+    internal static bool TryWorkArea(nint hwnd, out PixelBox monitor, out PixelBox work)
+    {
+        monitor = work = default;
+        if (hwnd == 0) return false;
+        var handle = MonitorFromWindow(hwnd, 2); // MONITOR_DEFAULTTONEAREST
+        var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+        if (handle == 0 || !GetMonitorInfo(handle, ref info)) return false;
+        monitor = new(info.Monitor.Left, info.Monitor.Top, info.Monitor.Right, info.Monitor.Bottom);
         work = new(info.Work.Left, info.Work.Top, info.Work.Right, info.Work.Bottom);
         return work.Right > work.Left && work.Bottom > work.Top;
+    }
+
+    /// <summary>
+    /// Answers Windows' WM_GETMINMAXINFO so a maximized window is exactly the usable area. The message carries a MINMAXINFO whose
+    /// maximized size (offset 8) and position (offset 16) are rewritten in place; the reserved point comes first, the track sizes last.
+    /// </summary>
+    internal static void LimitMaximized(nint hwnd, nint minMaxInfo)
+    {
+        if (minMaxInfo == 0 || !TryWorkArea(hwnd, out var monitor, out var work)) return;
+        var box = MaximizedBox(monitor, work);
+        Marshal.WriteInt32(minMaxInfo, 8, box.Right - box.Left);    // ptMaxSize.x
+        Marshal.WriteInt32(minMaxInfo, 12, box.Bottom - box.Top);   // ptMaxSize.y
+        Marshal.WriteInt32(minMaxInfo, 16, box.Left);               // ptMaxPosition.x
+        Marshal.WriteInt32(minMaxInfo, 20, box.Top);                // ptMaxPosition.y
     }
 
     [StructLayout(LayoutKind.Sequential)]

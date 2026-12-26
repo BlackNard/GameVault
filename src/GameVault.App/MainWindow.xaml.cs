@@ -85,7 +85,8 @@ public partial class MainWindow : Window
         UpdateButtons();
         Closing += BeforeClosing;
         Closed += (_, _) => StopAutoInfo();
-        Loaded += (_, _) => KeepInsideScreen();
+        SourceInitialized += HookMaximizedSize;
+        Loaded += (_, _) => { KeepInsideScreen(); Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(KeepInsideScreen)); };
         SizeChanged += (_, _) => { if (WindowState == WindowState.Maximized) KeepInsideScreen(); };
         DpiChanged += (_, _) => KeepInsideScreen();
         Loaded += InitializeTray;

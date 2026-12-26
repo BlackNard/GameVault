@@ -57,9 +57,29 @@ public partial class MainWindow
     {
         if(WindowState!=WindowState.Maximized){WindowRoot.Margin=new Thickness(0);return;}
         var dpi=System.Windows.Media.VisualTreeHelper.GetDpi(this);
-        WindowRoot.Margin=ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var window,out var work)
+        var measured=ScreenFit.TryMeasure(new System.Windows.Interop.WindowInteropHelper(this).Handle,out var window,out var work);
+        var margin=measured
             ?ScreenFit.MaximizedMargin(ScreenFit.Overflow(window,work,dpi.DpiScaleX,dpi.DpiScaleY))
             :ScreenFit.MaximizedMargin(WindowChromeBehavior.MaximizedInset(WindowState,SystemParameters.WindowResizeBorderThickness));
+        WindowRoot.Margin=margin;
+        // One line per change, so a PC where the bottom is still hidden can be read from the log (Settings, Diagnostics).
+        GameVault.Infrastructure.Diagnostics.AppLog.Info(measured
+            ?$"Window fit: window {window.Left},{window.Top},{window.Right},{window.Bottom}; usable {work.Left},{work.Top},{work.Right},{work.Bottom}; scale {dpi.DpiScaleX:0.##}; margin {margin.Left:0.#},{margin.Top:0.#},{margin.Right:0.#},{margin.Bottom:0.#}"
+            :"Window fit: the screen could not be measured; the border size was used");
+    }
+    // Windows asks every window how large it is when maximized. A window with its own title bar is otherwise sized from the border it
+    // lacks, which can reach under the taskbar: answer with the usable area, then the margin above only has to cover what is left.
+    private nint LimitMaximizedSize(nint hwnd,int message,nint wParam,nint lParam,ref bool handled)
+    {
+        if(message==0x0024)ScreenFit.LimitMaximized(hwnd,lParam); // WM_GETMINMAXINFO; WPF still adds its own minimum and maximum sizes
+        return 0;
+    }
+    private void HookMaximizedSize(object? sender,EventArgs e)
+    {
+        var source=System.Windows.Interop.HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(this).Handle);
+        source?.AddHook(LimitMaximizedSize);
+        // The window may still be settling when it first measures: look once more when the app is idle.
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(KeepInsideScreen));
     }
     // The restored window (1280 x 850 by default) can be taller than a small screen leaves room for once the taskbar is counted.
     private void FitRestoredWindow()

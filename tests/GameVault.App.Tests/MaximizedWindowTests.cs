@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Runtime.CompilerServices;
 using System.Windows;
 
@@ -17,6 +18,31 @@ public sealed class MaximizedWindowTests
         Assert.Equal(border, WindowChromeBehavior.MaximizedInset(WindowState.Maximized, border));
         Assert.Equal(new Thickness(0), WindowChromeBehavior.MaximizedInset(WindowState.Normal, border));
         Assert.Equal(new Thickness(0), WindowChromeBehavior.MaximizedInset(WindowState.Minimized, border));
+    }
+
+    [Fact]
+    public void WindowsIsToldToMaximizeOnlyOverTheUsableArea()
+    {
+        // 2560 x 1440 with a 48 px taskbar along the bottom; and a second monitor to the left (negative origin) with the taskbar on the left.
+        Assert.Equal(new ScreenFit.PixelBox(0, 0, 2560, 1392), ScreenFit.MaximizedBox(new(0, 0, 2560, 1440), new(0, 0, 2560, 1392)));
+        Assert.Equal(new ScreenFit.PixelBox(48, 0, 1920, 1080), ScreenFit.MaximizedBox(new(-1920, 0, 0, 1080), new(-1872, 0, 0, 1080)));
+
+        var info = Marshal.AllocHGlobal(40);
+        try
+        {
+            for (var offset = 0; offset < 40; offset += 4) Marshal.WriteInt32(info, offset, 7);
+            // Not a real window, so nothing is measured and nothing is touched.
+            ScreenFit.LimitMaximized(0, info);
+            ScreenFit.LimitMaximized(12345, 0);
+            for (var offset = 0; offset < 40; offset += 4) Assert.Equal(7, Marshal.ReadInt32(info, offset));
+        }
+        finally { Marshal.FreeHGlobal(info); }
+
+        var source = Source("MainWindow.Tray.cs");
+        Assert.Contains("AddHook(LimitMaximizedSize)", source);
+        Assert.Contains("0x0024", source);                         // WM_GETMINMAXINFO
+        Assert.Contains("Window fit:", source);                   // what was measured goes to the log
+        Assert.Contains("SourceInitialized += HookMaximizedSize", Source("MainWindow.xaml.cs"));
     }
 
     [Fact]
