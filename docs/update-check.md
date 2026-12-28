@@ -37,4 +37,4 @@ The app's own version is `GameVaultVersion` from `Directory.Build.props` (shown 
 
 If the repository is renamed again, update `UpdateChecker.DefaultRepository`.
 
-The repository may be renamed to `BlackNard/Geemo`: from 1.0.0 the app asks that name when `BlackNard/GameVault` has moved or is gone, and trusts links of both. Copies older than 1.0.0 do not follow a rename. Never create a new repository under either name once renamed.
+The repository is now `BlackNard/Geemo` (renamed on 2026-12-29): from 1.0.0 the app asks that name when `BlackNard/GameVault` has moved or is gone, and trusts links of both. Copies older than 1.0.0 do not follow a rename. Never create a new repository under either name once renamed.

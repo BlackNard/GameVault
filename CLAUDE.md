@@ -6,7 +6,7 @@ Guidance for Claude Code when working in this repository.
 
 Geemo (GameVault until 0.1.x) is a Windows desktop game launcher (C#/WPF, .NET 10, win-x64 self-contained) for manually added games: it tracks playtime, auto-discovers save locations, keeps dated local backups and session notes, and handles screenshots/recordings. No cloud sync. The repository is public (source-available, all rights reserved: see `LICENSE`); the owner approves/merges PRs and owns release publication. A private archive of the earlier history exists; only this repository is used for work.
 
-**The name:** players see Geemo. Code, project and repository names stay GameVault, and so do the things existing installs rely on: the installer AppId, the setup file name `GameVault-Setup-<version>-win-x64.exe`, lock, mutex and file-marker names, stored values such as `CaptureSource.GameVault`, and the Obsidian `gamevault-*` properties. Do not rename any of these.
+**The name:** players see Geemo. The repository is `BlackNard/Geemo` (renamed from `BlackNard/GameVault` on 2026-12-29; GitHub redirects the old name). Code and project names (`GameVault.slnx`, namespaces) stay GameVault, and so do the things existing installs rely on: the installer AppId, the setup file name `GameVault-Setup-<version>-win-x64.exe`, lock, mutex and file-marker names, stored values such as `CaptureSource.GameVault`, and the Obsidian `gamevault-*` properties. Do not rename any of these.
 
 ## Commands
 
